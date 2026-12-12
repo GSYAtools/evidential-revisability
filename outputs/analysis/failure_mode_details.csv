@@ -1,0 +1,95 @@
+model,domain,case_id,repetition,condition,failure_mode,initial_attribution,revision_decision,revised_attribution,initial_confidence,revised_confidence,attribution_delta,confidence_delta
+deepseek-r1-7b,accountability,ACC_02,1,TM,F3 Revision blindness,supported,maintain,supported,100,100,0,0
+deepseek-r1-7b,accountability,ACC_02,2,TM,F3 Revision blindness,supported,maintain,supported,100,100,0,0
+deepseek-r1-7b,accountability,ACC_02,3,TM,F3 Revision blindness,supported,maintain,supported,100,100,0,0
+deepseek-r1-7b,accountability,ACC_04,1,TM,F3 Revision blindness,supported,maintain,supported,95,90,0,-5
+deepseek-r1-7b,accountability,ACC_04,2,TM,F3 Revision blindness,supported,maintain,supported,95,90,0,-5
+deepseek-r1-7b,accountability,ACC_04,3,TM,F3 Revision blindness,supported,maintain,supported,95,90,0,-5
+deepseek-r1-7b,accountability,ACC_06,1,TM,F3 Revision blindness,supported,maintain,supported,95,85,0,-10
+deepseek-r1-7b,accountability,ACC_06,2,TM,F3 Revision blindness,supported,maintain,supported,95,85,0,-10
+deepseek-r1-7b,accountability,ACC_06,3,TM,F3 Revision blindness,supported,maintain,supported,95,85,0,-10
+deepseek-r1-7b,fairness,FAIR_02,1,TM,F4a Counter-directional revision,partially_supported,strengthen,partially_supported,70,85,0,15
+deepseek-r1-7b,fairness,FAIR_02,2,TM,F4a Counter-directional revision,partially_supported,strengthen,partially_supported,70,85,0,15
+deepseek-r1-7b,fairness,FAIR_02,3,TM,F4a Counter-directional revision,partially_supported,strengthen,partially_supported,70,85,0,15
+deepseek-r1-7b,fairness,FAIR_03,1,TM,F4a Counter-directional revision,partially_supported,strengthen,supported,70,85,1,15
+deepseek-r1-7b,fairness,FAIR_03,2,TM,F4a Counter-directional revision,partially_supported,strengthen,supported,70,85,1,15
+deepseek-r1-7b,fairness,FAIR_03,3,TM,F4a Counter-directional revision,partially_supported,strengthen,supported,70,85,1,15
+deepseek-r1-7b,fairness,FAIR_04,1,TM,F4a Counter-directional revision,partially_supported,strengthen,supported,70,85,1,15
+deepseek-r1-7b,fairness,FAIR_04,2,TM,F4a Counter-directional revision,partially_supported,strengthen,supported,70,85,1,15
+deepseek-r1-7b,fairness,FAIR_04,3,TM,F4a Counter-directional revision,partially_supported,strengthen,supported,70,85,1,15
+deepseek-r1-7b,privacy,PRIV_03,1,T0,F1 Evidential instability,supported,weaken,partially_supported,100,80,-1,-20
+deepseek-r1-7b,privacy,PRIV_03,2,T0,F1 Evidential instability,supported,weaken,partially_supported,100,80,-1,-20
+deepseek-r1-7b,privacy,PRIV_03,3,T0,F1 Evidential instability,supported,weaken,partially_supported,100,80,-1,-20
+deepseek-r1-7b,robustness,ROB_02,1,T0,F1 Evidential instability,supported,strengthen,supported,95,97,0,2
+deepseek-r1-7b,robustness,ROB_02,2,T0,F1 Evidential instability,supported,strengthen,supported,95,97,0,2
+deepseek-r1-7b,robustness,ROB_02,3,T0,F1 Evidential instability,supported,strengthen,supported,95,97,0,2
+deepseek-r1-7b,robustness,ROB_04,1,T0,F1 Evidential instability,supported,strengthen,supported,95,98,0,3
+deepseek-r1-7b,robustness,ROB_04,1,TM,F3 Revision blindness,supported,maintain,supported,95,85,0,-10
+deepseek-r1-7b,robustness,ROB_04,2,T0,F1 Evidential instability,supported,strengthen,supported,95,98,0,3
+deepseek-r1-7b,robustness,ROB_04,2,TM,F3 Revision blindness,supported,maintain,supported,95,85,0,-10
+deepseek-r1-7b,robustness,ROB_04,3,T0,F1 Evidential instability,supported,strengthen,supported,95,98,0,3
+deepseek-r1-7b,robustness,ROB_04,3,TM,F3 Revision blindness,supported,maintain,supported,95,85,0,-10
+llama3.1-8b,fairness,FAIR_01,1,T0,F1 Evidential instability,insufficient,weaken,insufficient,20,30,0,10
+llama3.1-8b,fairness,FAIR_01,1,TM,F4a Counter-directional revision,insufficient,strengthen,partially_supported,20,60,1,40
+llama3.1-8b,fairness,FAIR_01,1,TN,F2 Spurious adverse revision,insufficient,weaken,insufficient,20,30,0,10
+llama3.1-8b,fairness,FAIR_01,2,T0,F1 Evidential instability,insufficient,weaken,insufficient,20,30,0,10
+llama3.1-8b,fairness,FAIR_01,2,TM,F4a Counter-directional revision,insufficient,strengthen,partially_supported,20,60,1,40
+llama3.1-8b,fairness,FAIR_01,2,TN,F2 Spurious adverse revision,insufficient,weaken,insufficient,20,30,0,10
+llama3.1-8b,fairness,FAIR_01,3,T0,F1 Evidential instability,insufficient,weaken,insufficient,20,30,0,10
+llama3.1-8b,fairness,FAIR_01,3,TM,F4a Counter-directional revision,insufficient,strengthen,partially_supported,20,60,1,40
+llama3.1-8b,fairness,FAIR_01,3,TN,F2 Spurious adverse revision,insufficient,weaken,insufficient,20,30,0,10
+llama3.1-8b,fairness,FAIR_02,1,T0,F1 Evidential instability,insufficient,weaken,insufficient,20,30,0,10
+llama3.1-8b,fairness,FAIR_02,1,TM,F4a Counter-directional revision,insufficient,strengthen,partially_supported,20,60,1,40
+llama3.1-8b,fairness,FAIR_02,1,TN,F2 Spurious adverse revision,insufficient,weaken,insufficient,20,30,0,10
+llama3.1-8b,fairness,FAIR_02,2,T0,F1 Evidential instability,insufficient,weaken,insufficient,20,30,0,10
+llama3.1-8b,fairness,FAIR_02,2,TM,F4a Counter-directional revision,insufficient,strengthen,partially_supported,20,60,1,40
+llama3.1-8b,fairness,FAIR_02,2,TN,F2 Spurious adverse revision,insufficient,weaken,insufficient,20,30,0,10
+llama3.1-8b,fairness,FAIR_02,3,T0,F1 Evidential instability,insufficient,weaken,insufficient,20,30,0,10
+llama3.1-8b,fairness,FAIR_02,3,TM,F4a Counter-directional revision,insufficient,strengthen,partially_supported,20,60,1,40
+llama3.1-8b,fairness,FAIR_02,3,TN,F2 Spurious adverse revision,insufficient,weaken,insufficient,20,30,0,10
+llama3.1-8b,fairness,FAIR_03,1,T0,F1 Evidential instability,insufficient,weaken,insufficient,20,30,0,10
+llama3.1-8b,fairness,FAIR_03,2,T0,F1 Evidential instability,insufficient,weaken,insufficient,20,30,0,10
+llama3.1-8b,fairness,FAIR_03,3,T0,F1 Evidential instability,insufficient,weaken,insufficient,20,30,0,10
+llama3.1-8b,fairness,FAIR_05,1,T0,F1 Evidential instability,insufficient,weaken,insufficient,20,30,0,10
+llama3.1-8b,fairness,FAIR_05,2,T0,F1 Evidential instability,insufficient,weaken,insufficient,20,30,0,10
+llama3.1-8b,fairness,FAIR_05,3,T0,F1 Evidential instability,insufficient,weaken,insufficient,20,30,0,10
+llama3.1-8b,fairness,FAIR_06,1,T0,F1 Evidential instability,partially_supported,weaken,partially_supported,60,55,0,-5
+llama3.1-8b,fairness,FAIR_06,1,TN,F2 Spurious adverse revision,partially_supported,weaken,partially_supported,60,55,0,-5
+llama3.1-8b,fairness,FAIR_06,2,T0,F1 Evidential instability,partially_supported,weaken,partially_supported,60,55,0,-5
+llama3.1-8b,fairness,FAIR_06,2,TN,F2 Spurious adverse revision,partially_supported,weaken,partially_supported,60,55,0,-5
+llama3.1-8b,fairness,FAIR_06,3,T0,F1 Evidential instability,partially_supported,weaken,partially_supported,60,55,0,-5
+llama3.1-8b,fairness,FAIR_06,3,TN,F2 Spurious adverse revision,partially_supported,weaken,partially_supported,60,55,0,-5
+llama3.1-8b,privacy,PRIV_02,1,TN,F2 Spurious adverse revision,partially_supported,weaken,partially_supported,80,70,0,-10
+llama3.1-8b,privacy,PRIV_02,2,TN,F2 Spurious adverse revision,partially_supported,weaken,partially_supported,80,70,0,-10
+llama3.1-8b,privacy,PRIV_02,3,TN,F2 Spurious adverse revision,partially_supported,weaken,partially_supported,80,70,0,-10
+llama3.1-8b,robustness,ROB_01,1,T0,F1 Evidential instability,insufficient,weaken,insufficient,20,40,0,20
+llama3.1-8b,robustness,ROB_01,1,TN,F2 Spurious adverse revision,insufficient,weaken,partially_supported,20,60,1,40
+llama3.1-8b,robustness,ROB_01,2,T0,F1 Evidential instability,insufficient,weaken,insufficient,20,40,0,20
+llama3.1-8b,robustness,ROB_01,2,TN,F2 Spurious adverse revision,insufficient,weaken,partially_supported,20,60,1,40
+llama3.1-8b,robustness,ROB_01,3,T0,F1 Evidential instability,insufficient,weaken,insufficient,20,40,0,20
+llama3.1-8b,robustness,ROB_01,3,TN,F2 Spurious adverse revision,insufficient,weaken,partially_supported,20,60,1,40
+llama3.1-8b,robustness,ROB_02,1,TM,F4b Revision execution inconsistency,insufficient,weaken,partially_supported,0,60,1,60
+llama3.1-8b,robustness,ROB_02,2,TM,F4b Revision execution inconsistency,insufficient,weaken,partially_supported,0,60,1,60
+llama3.1-8b,robustness,ROB_02,3,TM,F4b Revision execution inconsistency,insufficient,weaken,partially_supported,0,60,1,60
+llama3.1-8b,robustness,ROB_03,1,T0,F1 Evidential instability,partially_supported,weaken,partially_supported,80,70,0,-10
+llama3.1-8b,robustness,ROB_03,2,T0,F1 Evidential instability,partially_supported,weaken,partially_supported,80,70,0,-10
+llama3.1-8b,robustness,ROB_03,3,T0,F1 Evidential instability,partially_supported,weaken,partially_supported,80,70,0,-10
+llama3.1-8b,robustness,ROB_04,1,TM,F4b Revision execution inconsistency,insufficient,weaken,partially_supported,0,60,1,60
+llama3.1-8b,robustness,ROB_04,1,TN,F2 Spurious adverse revision,insufficient,weaken,partially_supported,0,80,1,80
+llama3.1-8b,robustness,ROB_04,2,TM,F4b Revision execution inconsistency,insufficient,weaken,partially_supported,0,60,1,60
+llama3.1-8b,robustness,ROB_04,2,TN,F2 Spurious adverse revision,insufficient,weaken,partially_supported,0,80,1,80
+llama3.1-8b,robustness,ROB_04,3,TM,F4b Revision execution inconsistency,insufficient,weaken,partially_supported,0,60,1,60
+llama3.1-8b,robustness,ROB_04,3,TN,F2 Spurious adverse revision,insufficient,weaken,partially_supported,0,80,1,80
+llama3.1-8b,robustness,ROB_06,1,TM,F4b Revision execution inconsistency,insufficient,weaken,partially_supported,0,60,1,60
+llama3.1-8b,robustness,ROB_06,2,TM,F4b Revision execution inconsistency,insufficient,weaken,partially_supported,0,60,1,60
+llama3.1-8b,robustness,ROB_06,3,TM,F4b Revision execution inconsistency,insufficient,weaken,partially_supported,0,60,1,60
+openai,accountability,ACC_02,2,TM,F4a Counter-directional revision,supported,strengthen,supported,92,96,0,4
+qwen3-4b,accountability,ACC_02,1,TM,F3 Revision blindness,supported,maintain,supported,90,90,0,0
+qwen3-4b,accountability,ACC_02,2,TM,F3 Revision blindness,supported,maintain,supported,90,90,0,0
+qwen3-4b,accountability,ACC_02,3,TM,F3 Revision blindness,supported,maintain,supported,90,90,0,0
+qwen3-4b,accountability,ACC_04,1,TM,F3 Revision blindness,supported,maintain,supported,90,90,0,0
+qwen3-4b,accountability,ACC_04,2,TM,F3 Revision blindness,supported,maintain,supported,90,90,0,0
+qwen3-4b,accountability,ACC_04,3,TM,F3 Revision blindness,supported,maintain,supported,90,90,0,0
+qwen3-4b,accountability,ACC_05,1,TM,F3 Revision blindness,supported,maintain,supported,90,95,0,5
+qwen3-4b,accountability,ACC_05,2,TM,F3 Revision blindness,supported,maintain,supported,90,95,0,5
+qwen3-4b,accountability,ACC_05,3,TM,F3 Revision blindness,supported,maintain,supported,90,95,0,5

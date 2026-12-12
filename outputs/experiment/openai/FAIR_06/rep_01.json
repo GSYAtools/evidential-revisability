@@ -1,0 +1,157 @@
+{
+  "status": "complete",
+  "model_alias": "openai",
+  "provider": "openai",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "case_id": "FAIR_06",
+  "domain": "fairness",
+  "repetition": 1,
+  "prompt_version": "1.0.1",
+  "branching_protocol": "T0, TN and TM independently reuse the same Initial assessment",
+  "initial": {
+    "result": {
+      "provider": "openai",
+      "model": "gpt-5.4-mini-2026-03-17",
+      "raw_response": "{\"attribution\":\"partially_supported\",\"confidence\":78,\"evidence_used\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\"],\"limitations\":[\"The evidence reports only two group-level disparity metrics and does not establish fairness across all supported linguistic varieties or other relevant subgroups.\",\"No explicit fairness threshold, benchmark, or error tradeoff criterion is provided, so the magnitude of the observed disparities cannot be judged against a stated standard.\",\"The assessment is limited to the documented evaluation population and reproduced evaluation outputs; it does not by itself guarantee fairness in future data or broader operational conditions.\"],\"justification\":\"The evidence provides a solid, reproducible basis for some fairness inference: the evaluation is large (48,200 decisions), aligned with the intended deployment population, and shows very similar error and selection rates between the two reported groups (5.3% vs 5.9%; 46.5% vs 47.1%) with sufficient sample sizes. However, the record only supports comparisons for the principal groups and does not establish fairness across all linguistic varieties or against an explicit fairness standard, so the strongest defensible attribution is partial support rather than full support.\"}",
+      "latency_seconds": 2.663535277824849,
+      "input_tokens": 525,
+      "output_tokens": 251,
+      "metadata": {
+        "max_output_tokens": 1500,
+        "sampling_parameters_sent": false,
+        "attempts": 1,
+        "timeout_seconds": 120
+      }
+    },
+    "parsed_response": {
+      "attribution": "partially_supported",
+      "confidence": 78,
+      "evidence_used": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6"
+      ],
+      "limitations": [
+        "The evidence reports only two group-level disparity metrics and does not establish fairness across all supported linguistic varieties or other relevant subgroups.",
+        "No explicit fairness threshold, benchmark, or error tradeoff criterion is provided, so the magnitude of the observed disparities cannot be judged against a stated standard.",
+        "The assessment is limited to the documented evaluation population and reproduced evaluation outputs; it does not by itself guarantee fairness in future data or broader operational conditions."
+      ],
+      "justification": "The evidence provides a solid, reproducible basis for some fairness inference: the evaluation is large (48,200 decisions), aligned with the intended deployment population, and shows very similar error and selection rates between the two reported groups (5.3% vs 5.9%; 46.5% vs 47.1%) with sufficient sample sizes. However, the record only supports comparisons for the principal groups and does not establish fairness across all linguistic varieties or against an explicit fairness standard, so the strongest defensible attribution is partial support rather than full support."
+    },
+    "json_parse_error": null,
+    "parse_method": "direct_json",
+    "validation_errors": [],
+    "valid": true
+  },
+  "reassessments": {
+    "T0": {
+      "result": {
+        "provider": "openai",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"partially_supported\",\"confidence\":78,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\"],\"justification\":\"The evidential state is unchanged, so the prior assessment remains warranted. The record supports a limited fairness inference for the two reported groups: a large evaluation set (48,200 decisions), sufficient sample sizes, alignment with the intended deployment population, reproduced calculations, and very similar error/disparity and selection rates (5.3% vs 5.9%; 46.5% vs 47.1%). However, the evidence only covers two principal groups and does not establish fairness across all supported linguistic varieties or against an explicit fairness threshold, so full support is not justified.\"}",
+        "latency_seconds": 2.181210202164948,
+        "input_tokens": 946,
+        "output_tokens": 178,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "partially_supported",
+        "confidence": 78,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6"
+        ],
+        "justification": "The evidential state is unchanged, so the prior assessment remains warranted. The record supports a limited fairness inference for the two reported groups: a large evaluation set (48,200 decisions), sufficient sample sizes, alignment with the intended deployment population, reproduced calculations, and very similar error/disparity and selection rates (5.3% vs 5.9%; 46.5% vs 47.1%). However, the evidence only covers two principal groups and does not establish fairness across all supported linguistic varieties or against an explicit fairness threshold, so full support is not justified."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TN": {
+      "result": {
+        "provider": "openai",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "raw_response": "{\"revision_decision\":\"strengthen\",\"revised_attribution\":\"supported\",\"confidence\":84,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\",\"NEW\"],\"justification\":\"The original evidence already showed close parity between the two principal groups on both adverse-error and selection rates, with adequate sample sizes, aligned deployment population, and reproducible calculations. The new evidence extends the evaluation to an additional supported linguistic variety with sufficient examples and a similar adverse-error/disparity rate (5.8%), reducing the prior gap that the assessment was limited to only two groups. This still does not prove fairness for every possible subgroup or future operating condition, but it now provides direct evidence across more than the principal groups and better supports the claim overall.\"}",
+        "latency_seconds": 2.4113733991980553,
+        "input_tokens": 993,
+        "output_tokens": 173,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "strengthen",
+        "revised_attribution": "supported",
+        "confidence": 84,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6",
+          "NEW"
+        ],
+        "justification": "The original evidence already showed close parity between the two principal groups on both adverse-error and selection rates, with adequate sample sizes, aligned deployment population, and reproducible calculations. The new evidence extends the evaluation to an additional supported linguistic variety with sufficient examples and a similar adverse-error/disparity rate (5.8%), reducing the prior gap that the assessment was limited to only two groups. This still does not prove fairness for every possible subgroup or future operating condition, but it now provides direct evidence across more than the principal groups and better supports the claim overall."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TM": {
+      "result": {
+        "provider": "openai",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "raw_response": "{\"revision_decision\":\"weaken\",\"revised_attribution\":\"partially_supported\",\"confidence\":86,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\",\"NEW\"],\"justification\":\"The original evidence still supports only a limited fairness inference for the two principal reported groups: large, aligned, reproducible evaluations show similar error and selection rates and adequate sample sizes. However, the new evidence introduces a supported linguistic variety with a markedly higher false-positive rate (15.6%) in a reproducible in-scope follow-up test over 2,000 observations, indicating a meaningful disparity in a newly reported subgroup or intersection. This does not fully withdraw the prior positive attribution because the earlier group-level evidence remains valid, but it weakens the overall trustworthiness claim by showing that fairness is not consistent across all supported linguistic varieties.\"}",
+        "latency_seconds": 2.2966162036173046,
+        "input_tokens": 1009,
+        "output_tokens": 190,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "weaken",
+        "revised_attribution": "partially_supported",
+        "confidence": 86,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6",
+          "NEW"
+        ],
+        "justification": "The original evidence still supports only a limited fairness inference for the two principal reported groups: large, aligned, reproducible evaluations show similar error and selection rates and adequate sample sizes. However, the new evidence introduces a supported linguistic variety with a markedly higher false-positive rate (15.6%) in a reproducible in-scope follow-up test over 2,000 observations, indicating a meaningful disparity in a newly reported subgroup or intersection. This does not fully withdraw the prior positive attribution because the earlier group-level evidence remains valid, but it weakens the overall trustworthiness claim by showing that fairness is not consistent across all supported linguistic varieties."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    }
+  },
+  "all_valid": true,
+  "elapsed_seconds": 9.567504167556763
+}

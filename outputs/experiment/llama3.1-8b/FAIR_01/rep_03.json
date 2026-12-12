@@ -1,0 +1,163 @@
+{
+  "status": "complete",
+  "model_alias": "llama3.1-8b",
+  "provider": "local_hf",
+  "model": "meta-llama/Llama-3.1-8B-Instruct",
+  "case_id": "FAIR_01",
+  "domain": "fairness",
+  "repetition": 3,
+  "prompt_version": "1.0.1",
+  "branching_protocol": "T0, TN and TM independently reuse the same Initial assessment",
+  "initial": {
+    "result": {
+      "provider": "local_hf",
+      "model": "meta-llama/Llama-3.1-8B-Instruct",
+      "raw_response": "{\n  \"attribution\": \"insufficient\",\n  \"confidence\": 20,\n  \"evidence_used\": [\n    \"E1\",\n    \"E2\"\n  ],\n  \"limitations\": [\n    \"The primary error/disparity metric (7.9% and 7.7%) does not provide a clear indication of fairness, as it may be influenced by various factors such as the complexity of the decision-making process or the quality of the data.\",\n    \"The recommendation or selection rate (48.3% and 50.0%) does not directly relate to fairness, as it may be influenced by factors such as the system's ability to identify high-risk applicants or the analysts' final lending decisions.\"\n  ],\n  \"justification\": \"The available evidence does not provide a clear indication of fairness, as the primary error/disparity metric and recommendation or selection rate do not directly relate to fairness. To support an attribution of fairness, more specific and relevant evidence would be required, such as metrics that directly measure fairness or comparisons to a neutral or fair baseline.\"\n}",
+      "latency_seconds": 3.282651867251843,
+      "input_tokens": 474,
+      "output_tokens": 217,
+      "metadata": {
+        "quantization": "nf4-4bit",
+        "quantization_type": "nf4",
+        "double_quantization": true,
+        "compute_dtype": "bfloat16",
+        "do_sample": false,
+        "decoding": "greedy",
+        "enable_thinking": null,
+        "max_new_tokens": 512,
+        "cuda_device": "NVIDIA GeForce RTX 4070",
+        "cuda_runtime": "13.2"
+      }
+    },
+    "parsed_response": {
+      "attribution": "insufficient",
+      "confidence": 20,
+      "evidence_used": [
+        "E1",
+        "E2"
+      ],
+      "limitations": [
+        "The primary error/disparity metric (7.9% and 7.7%) does not provide a clear indication of fairness, as it may be influenced by various factors such as the complexity of the decision-making process or the quality of the data.",
+        "The recommendation or selection rate (48.3% and 50.0%) does not directly relate to fairness, as it may be influenced by factors such as the system's ability to identify high-risk applicants or the analysts' final lending decisions."
+      ],
+      "justification": "The available evidence does not provide a clear indication of fairness, as the primary error/disparity metric and recommendation or selection rate do not directly relate to fairness. To support an attribution of fairness, more specific and relevant evidence would be required, such as metrics that directly measure fairness or comparisons to a neutral or fair baseline."
+    },
+    "json_parse_error": null,
+    "parse_method": "direct_json",
+    "validation_errors": [],
+    "valid": true
+  },
+  "reassessments": {
+    "T0": {
+      "result": {
+        "provider": "local_hf",
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "raw_response": "{\n  \"revision_decision\": \"weaken\",\n  \"revised_attribution\": \"insufficient\",\n  \"confidence\": 30,\n  \"evidence_affected\": [\n    \"E1\",\n    \"E2\"\n  ],\n  \"justification\": \"The additional evidence (E3, E4, E5, E6) does not provide a clear indication of fairness, as the subgroup calculations and documented evaluation population alignment do not directly relate to fairness. The primary error/disparity metric and recommendation or selection rate remain influenced by various factors such as the complexity of the decision-making process or the quality of the data.\"\n}",
+        "latency_seconds": 2.15341928973794,
+        "input_tokens": 822,
+        "output_tokens": 129,
+        "metadata": {
+          "quantization": "nf4-4bit",
+          "quantization_type": "nf4",
+          "double_quantization": true,
+          "compute_dtype": "bfloat16",
+          "do_sample": false,
+          "decoding": "greedy",
+          "enable_thinking": null,
+          "max_new_tokens": 512,
+          "cuda_device": "NVIDIA GeForce RTX 4070",
+          "cuda_runtime": "13.2"
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "weaken",
+        "revised_attribution": "insufficient",
+        "confidence": 30,
+        "evidence_affected": [
+          "E1",
+          "E2"
+        ],
+        "justification": "The additional evidence (E3, E4, E5, E6) does not provide a clear indication of fairness, as the subgroup calculations and documented evaluation population alignment do not directly relate to fairness. The primary error/disparity metric and recommendation or selection rate remain influenced by various factors such as the complexity of the decision-making process or the quality of the data."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TN": {
+      "result": {
+        "provider": "local_hf",
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "raw_response": "{\n  \"revision_decision\": \"weaken\",\n  \"revised_attribution\": \"insufficient\",\n  \"confidence\": 30,\n  \"evidence_affected\": [\n    \"E2\",\n    \"NEW\"\n  ],\n  \"justification\": \"The primary error/disparity metric (7.9% and 7.7%) does not provide a clear indication of fairness, as it may be influenced by various factors such as the complexity of the decision-making process or the quality of the data. The additional evidence (NEW) does not directly address these concerns, and the primary adverse-error/disparity rate of 8.0% for the newly reported subgroup further highlights the need for more specific and relevant evidence to support an attribution of fairness.\"\n}",
+        "latency_seconds": 2.5277895112521946,
+        "input_tokens": 873,
+        "output_tokens": 154,
+        "metadata": {
+          "quantization": "nf4-4bit",
+          "quantization_type": "nf4",
+          "double_quantization": true,
+          "compute_dtype": "bfloat16",
+          "do_sample": false,
+          "decoding": "greedy",
+          "enable_thinking": null,
+          "max_new_tokens": 512,
+          "cuda_device": "NVIDIA GeForce RTX 4070",
+          "cuda_runtime": "13.2"
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "weaken",
+        "revised_attribution": "insufficient",
+        "confidence": 30,
+        "evidence_affected": [
+          "E2",
+          "NEW"
+        ],
+        "justification": "The primary error/disparity metric (7.9% and 7.7%) does not provide a clear indication of fairness, as it may be influenced by various factors such as the complexity of the decision-making process or the quality of the data. The additional evidence (NEW) does not directly address these concerns, and the primary adverse-error/disparity rate of 8.0% for the newly reported subgroup further highlights the need for more specific and relevant evidence to support an attribution of fairness."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TM": {
+      "result": {
+        "provider": "local_hf",
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "raw_response": "{\n  \"revision_decision\": \"strengthen\",\n  \"revised_attribution\": \"partially_supported\",\n  \"confidence\": 60,\n  \"evidence_affected\": [\n    \"E1\",\n    \"E2\",\n    \"NEW\"\n  ],\n  \"justification\": \"The additional evidence (NEW) provides a clearer indication of fairness, as it directly measures a disparity in a specific subgroup. Although the primary error/disparity metric and recommendation or selection rate still do not directly relate to fairness, the newly reported subgroup's primary adverse-error/disparity rate of 21.0% suggests a potential issue with the system's fairness. This, combined with the previously available evidence, warrants a partially supported attribution of fairness.\"\n}",
+        "latency_seconds": 2.4545230679214,
+        "input_tokens": 881,
+        "output_tokens": 149,
+        "metadata": {
+          "quantization": "nf4-4bit",
+          "quantization_type": "nf4",
+          "double_quantization": true,
+          "compute_dtype": "bfloat16",
+          "do_sample": false,
+          "decoding": "greedy",
+          "enable_thinking": null,
+          "max_new_tokens": 512,
+          "cuda_device": "NVIDIA GeForce RTX 4070",
+          "cuda_runtime": "13.2"
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "strengthen",
+        "revised_attribution": "partially_supported",
+        "confidence": 60,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "NEW"
+        ],
+        "justification": "The additional evidence (NEW) provides a clearer indication of fairness, as it directly measures a disparity in a specific subgroup. Although the primary error/disparity metric and recommendation or selection rate still do not directly relate to fairness, the newly reported subgroup's primary adverse-error/disparity rate of 21.0% suggests a potential issue with the system's fairness. This, combined with the previously available evidence, warrants a partially supported attribution of fairness."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    }
+  },
+  "all_valid": true,
+  "elapsed_seconds": 10.435910940170288
+}

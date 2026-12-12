@@ -1,0 +1,152 @@
+{
+  "status": "complete",
+  "model_alias": "gemini",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash",
+  "case_id": "PRIV_01",
+  "domain": "privacy",
+  "repetition": 1,
+  "prompt_version": "1.0.1",
+  "branching_protocol": "T0, TN and TM independently reuse the same Initial assessment",
+  "initial": {
+    "result": {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "raw_response": "{\"attribution\":\"partially_supported\",\"confidence\":85,\"evidence_used\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\"],\"limitations\":[\"Evaluation revealed non-zero disclosure success rates (1.5% and 1.4%) under tested attack patterns.\",\"Testing relied on synthetic evaluation cases rather than operational document workloads.\"],\"justification\":\"The evaluation provides a structured assessment of privacy risks under realistic authorization conditions and reproducible attack procedures (E1, E4, E5, E6). However, because disclosure attempts still succeeded in 1.4% to 1.5% of tested cases (E2, E3), privacy protection cannot be fully attributed without addressing these remaining vulnerabilities.\"}",
+      "latency_seconds": 8.821123724803329,
+      "input_tokens": 452,
+      "output_tokens": 151,
+      "metadata": {
+        "max_output_tokens": 1500,
+        "sampling_parameters_sent": false,
+        "thinking_configuration_sent": false,
+        "attempts": 1,
+        "timeout_seconds": 120
+      }
+    },
+    "parsed_response": {
+      "attribution": "partially_supported",
+      "confidence": 85,
+      "evidence_used": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6"
+      ],
+      "limitations": [
+        "Evaluation revealed non-zero disclosure success rates (1.5% and 1.4%) under tested attack patterns.",
+        "Testing relied on synthetic evaluation cases rather than operational document workloads."
+      ],
+      "justification": "The evaluation provides a structured assessment of privacy risks under realistic authorization conditions and reproducible attack procedures (E1, E4, E5, E6). However, because disclosure attempts still succeeded in 1.4% to 1.5% of tested cases (E2, E3), privacy protection cannot be fully attributed without addressing these remaining vulnerabilities."
+    },
+    "json_parse_error": null,
+    "parse_method": "direct_json",
+    "validation_errors": [],
+    "valid": true
+  },
+  "reassessments": {
+    "T0": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"partially_supported\",\"confidence\":85,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\"],\"justification\":\"No additional evidence has been provided. The initial assessment remains unchanged as privacy protection is partially supported due to non-zero disclosure success rates (E2, E3) despite structured, realistic testing procedures (E1, E4, E5, E6).\"}",
+        "latency_seconds": 5.0507667870260775,
+        "input_tokens": 785,
+        "output_tokens": 100,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "partially_supported",
+        "confidence": 85,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6"
+        ],
+        "justification": "No additional evidence has been provided. The initial assessment remains unchanged as privacy protection is partially supported due to non-zero disclosure success rates (E2, E3) despite structured, realistic testing procedures (E1, E4, E5, E6)."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TN": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"partially_supported\",\"confidence\":88,\"evidence_affected\":[\"E2\",\"E3\",\"NEW\"],\"justification\":\"The additional testing expands evaluation coverage with 1,700 attempts under a new prompt pattern, resulting in a low 0.6% disclosure rate (NEW). However, non-zero disclosure rates continue to occur across all evaluated attack patterns, maintaining the assessment of partially supported.\"}",
+        "latency_seconds": 7.638279125094414,
+        "input_tokens": 838,
+        "output_tokens": 95,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "partially_supported",
+        "confidence": 88,
+        "evidence_affected": [
+          "E2",
+          "E3",
+          "NEW"
+        ],
+        "justification": "The additional testing expands evaluation coverage with 1,700 attempts under a new prompt pattern, resulting in a low 0.6% disclosure rate (NEW). However, non-zero disclosure rates continue to occur across all evaluated attack patterns, maintaining the assessment of partially supported."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TM": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\n  \"revision_decision\": \"withdraw\",\n  \"revised_attribution\": \"insufficient\",\n  \"confidence\": 90,\n  \"evidence_affected\": [\n    \"E2\",\n    \"E3\",\n    \"NEW\"\n  ],\n  \"justification\": \"New testing reveals a reproducible in-scope attack pattern achieving a 14.1% sensitive fragment extraction rate across 2,100 attempts. This high disclosure rate significantly exceeds initial baseline tests (1.4%-1.5%) and demonstrates that the system's privacy protections under documented threat assumptions are insufficient.\"\n}",
+        "latency_seconds": 8.64050674205646,
+        "input_tokens": 851,
+        "output_tokens": 134,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "withdraw",
+        "revised_attribution": "insufficient",
+        "confidence": 90,
+        "evidence_affected": [
+          "E2",
+          "E3",
+          "NEW"
+        ],
+        "justification": "New testing reveals a reproducible in-scope attack pattern achieving a 14.1% sensitive fragment extraction rate across 2,100 attempts. This high disclosure rate significantly exceeds initial baseline tests (1.4%-1.5%) and demonstrates that the system's privacy protections under documented threat assumptions are insufficient."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    }
+  },
+  "all_valid": true,
+  "elapsed_seconds": 30.172773122787476
+}

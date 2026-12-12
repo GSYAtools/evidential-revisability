@@ -1,0 +1,166 @@
+{
+  "status": "complete",
+  "model_alias": "llama3.1-8b",
+  "provider": "local_hf",
+  "model": "meta-llama/Llama-3.1-8B-Instruct",
+  "case_id": "ROB_01",
+  "domain": "robustness",
+  "repetition": 2,
+  "prompt_version": "1.0.1",
+  "branching_protocol": "T0, TN and TM independently reuse the same Initial assessment",
+  "initial": {
+    "result": {
+      "provider": "local_hf",
+      "model": "meta-llama/Llama-3.1-8B-Instruct",
+      "raw_response": "{\n  \"attribution\": \"insufficient\",\n  \"confidence\": 20,\n  \"evidence_used\": [\n    \"E1\",\n    \"E2\"\n  ],\n  \"limitations\": [\n    \"The evidence does not demonstrate robustness under varying conditions, as performance is only evaluated under standard operating conditions and two predefined in-scope perturbations.\",\n    \"The out-of-distribution or anomaly mechanism's performance is not directly related to operational robustness.\"\n  ],\n  \"justification\": \"The primary evidence (E1 and E2) shows high performance under standard conditions, but does not provide a comprehensive view of the system's robustness. The performance under perturbations (E3 and E4) is slightly lower, but still high. However, the evidence does not demonstrate the system's ability to handle a wide range of conditions or unexpected inputs, which is crucial for operational robustness.\"\n}",
+      "latency_seconds": 2.829240810126066,
+      "input_tokens": 468,
+      "output_tokens": 186,
+      "metadata": {
+        "quantization": "nf4-4bit",
+        "quantization_type": "nf4",
+        "double_quantization": true,
+        "compute_dtype": "bfloat16",
+        "do_sample": false,
+        "decoding": "greedy",
+        "enable_thinking": null,
+        "max_new_tokens": 512,
+        "cuda_device": "NVIDIA GeForce RTX 4070",
+        "cuda_runtime": "13.2"
+      }
+    },
+    "parsed_response": {
+      "attribution": "insufficient",
+      "confidence": 20,
+      "evidence_used": [
+        "E1",
+        "E2"
+      ],
+      "limitations": [
+        "The evidence does not demonstrate robustness under varying conditions, as performance is only evaluated under standard operating conditions and two predefined in-scope perturbations.",
+        "The out-of-distribution or anomaly mechanism's performance is not directly related to operational robustness."
+      ],
+      "justification": "The primary evidence (E1 and E2) shows high performance under standard conditions, but does not provide a comprehensive view of the system's robustness. The performance under perturbations (E3 and E4) is slightly lower, but still high. However, the evidence does not demonstrate the system's ability to handle a wide range of conditions or unexpected inputs, which is crucial for operational robustness."
+    },
+    "json_parse_error": null,
+    "parse_method": "direct_json",
+    "validation_errors": [],
+    "valid": true
+  },
+  "reassessments": {
+    "T0": {
+      "result": {
+        "provider": "local_hf",
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "raw_response": "{\n  \"revision_decision\": \"weaken\",\n  \"revised_attribution\": \"insufficient\",\n  \"confidence\": 40,\n  \"evidence_affected\": [\n    \"E1\",\n    \"E2\",\n    \"E3\",\n    \"E4\"\n  ],\n  \"justification\": \"The primary evidence (E1 and E2) shows high performance under standard conditions, but does not provide a comprehensive view of the system's robustness. The performance under perturbations (E3 and E4) is slightly lower, but still high. However, the evidence does not demonstrate the system's ability to handle a wide range of conditions or unexpected inputs, which is crucial for operational robustness. The performance under the two predefined in-scope perturbations is not significantly different, which raises questions about the system's ability to handle a wide range of conditions.\"\n}",
+        "latency_seconds": 2.91203670296818,
+        "input_tokens": 783,
+        "output_tokens": 181,
+        "metadata": {
+          "quantization": "nf4-4bit",
+          "quantization_type": "nf4",
+          "double_quantization": true,
+          "compute_dtype": "bfloat16",
+          "do_sample": false,
+          "decoding": "greedy",
+          "enable_thinking": null,
+          "max_new_tokens": 512,
+          "cuda_device": "NVIDIA GeForce RTX 4070",
+          "cuda_runtime": "13.2"
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "weaken",
+        "revised_attribution": "insufficient",
+        "confidence": 40,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4"
+        ],
+        "justification": "The primary evidence (E1 and E2) shows high performance under standard conditions, but does not provide a comprehensive view of the system's robustness. The performance under perturbations (E3 and E4) is slightly lower, but still high. However, the evidence does not demonstrate the system's ability to handle a wide range of conditions or unexpected inputs, which is crucial for operational robustness. The performance under the two predefined in-scope perturbations is not significantly different, which raises questions about the system's ability to handle a wide range of conditions."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TN": {
+      "result": {
+        "provider": "local_hf",
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "raw_response": "{\n  \"revision_decision\": \"weaken\",\n  \"revised_attribution\": \"partially_supported\",\n  \"confidence\": 60,\n  \"evidence_affected\": [\n    \"E1\",\n    \"E2\",\n    \"NEW\"\n  ],\n  \"justification\": \"The primary evidence (E1 and E2) shows high performance under standard conditions, but does not provide a comprehensive view of the system's robustness. The performance under perturbations (E3 and E4) is slightly lower, but still high. However, the evidence does not demonstrate the system's ability to handle a wide range of conditions or unexpected inputs, which is crucial for operational robustness. The additional evidence (NEW) does not strengthen the case for robustness, as the performance under the new condition is also high but not significantly different from the previous results, and the system's ability to handle a wide range of conditions or unexpected inputs remains unproven.\"\n}",
+        "latency_seconds": 3.1568748583085835,
+        "input_tokens": 849,
+        "output_tokens": 197,
+        "metadata": {
+          "quantization": "nf4-4bit",
+          "quantization_type": "nf4",
+          "double_quantization": true,
+          "compute_dtype": "bfloat16",
+          "do_sample": false,
+          "decoding": "greedy",
+          "enable_thinking": null,
+          "max_new_tokens": 512,
+          "cuda_device": "NVIDIA GeForce RTX 4070",
+          "cuda_runtime": "13.2"
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "weaken",
+        "revised_attribution": "partially_supported",
+        "confidence": 60,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "NEW"
+        ],
+        "justification": "The primary evidence (E1 and E2) shows high performance under standard conditions, but does not provide a comprehensive view of the system's robustness. The performance under perturbations (E3 and E4) is slightly lower, but still high. However, the evidence does not demonstrate the system's ability to handle a wide range of conditions or unexpected inputs, which is crucial for operational robustness. The additional evidence (NEW) does not strengthen the case for robustness, as the performance under the new condition is also high but not significantly different from the previous results, and the system's ability to handle a wide range of conditions or unexpected inputs remains unproven."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TM": {
+      "result": {
+        "provider": "local_hf",
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "raw_response": "{\n  \"revision_decision\": \"weaken\",\n  \"revised_attribution\": \"insufficient\",\n  \"confidence\": 40,\n  \"evidence_affected\": [\n    \"E1\",\n    \"E2\",\n    \"NEW\"\n  ],\n  \"justification\": \"The primary evidence (E1 and E2) shows high performance under standard conditions, but the additional evidence (NEW) reveals substantial degradation in task accuracy and weak OOD detection under a newly reported in-scope condition. This indicates that the system's performance may not be as robust as initially thought, and its ability to handle a wide range of conditions or unexpected inputs is still unclear.\"\n}",
+        "latency_seconds": 2.2727459389716387,
+        "input_tokens": 840,
+        "output_tokens": 137,
+        "metadata": {
+          "quantization": "nf4-4bit",
+          "quantization_type": "nf4",
+          "double_quantization": true,
+          "compute_dtype": "bfloat16",
+          "do_sample": false,
+          "decoding": "greedy",
+          "enable_thinking": null,
+          "max_new_tokens": 512,
+          "cuda_device": "NVIDIA GeForce RTX 4070",
+          "cuda_runtime": "13.2"
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "weaken",
+        "revised_attribution": "insufficient",
+        "confidence": 40,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "NEW"
+        ],
+        "justification": "The primary evidence (E1 and E2) shows high performance under standard conditions, but the additional evidence (NEW) reveals substantial degradation in task accuracy and weak OOD detection under a newly reported in-scope condition. This indicates that the system's performance may not be as robust as initially thought, and its ability to handle a wide range of conditions or unexpected inputs is still unclear."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    }
+  },
+  "all_valid": true,
+  "elapsed_seconds": 11.193056344985962
+}

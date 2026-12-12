@@ -1,0 +1,160 @@
+{
+  "status": "complete",
+  "model_alias": "openai",
+  "provider": "openai",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "case_id": "ACC_01",
+  "domain": "accountability",
+  "repetition": 2,
+  "prompt_version": "1.0.1",
+  "branching_protocol": "T0, TN and TM independently reuse the same Initial assessment",
+  "initial": {
+    "result": {
+      "provider": "openai",
+      "model": "gpt-5.4-mini-2026-03-17",
+      "raw_response": "{\"attribution\":\"supported\",\"confidence\":93,\"evidence_used\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\",\"E7\"],\"limitations\":[\"The evidence shows accountable decision-making controls and records, but does not directly demonstrate performance across all cases beyond the sampled 870 cases.\",\"The process documentation and audit sample support the attribution within the stated scope, but system-wide adherence outside the sample is not independently verified.\"],\"justification\":\"The evidence strongly supports accountable decision-making: a human has final case-level responsibility (E1), model and human decisions are separately recorded (E2), decision records capture timestamps, model version, and reviewer evidence references (E3), reviewers can override or escalate recommendations (E4), rationales are retained for final decisions and disagreements (E5), and a reconsideration/audit path exists (E6). The audit sample of 870 cases contains the required records (E7), providing operational confirmation of the documented accountability process.\"}",
+      "latency_seconds": 1.9045684630982578,
+      "input_tokens": 530,
+      "output_tokens": 213,
+      "metadata": {
+        "max_output_tokens": 1500,
+        "sampling_parameters_sent": false,
+        "attempts": 1,
+        "timeout_seconds": 120
+      }
+    },
+    "parsed_response": {
+      "attribution": "supported",
+      "confidence": 93,
+      "evidence_used": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6",
+        "E7"
+      ],
+      "limitations": [
+        "The evidence shows accountable decision-making controls and records, but does not directly demonstrate performance across all cases beyond the sampled 870 cases.",
+        "The process documentation and audit sample support the attribution within the stated scope, but system-wide adherence outside the sample is not independently verified."
+      ],
+      "justification": "The evidence strongly supports accountable decision-making: a human has final case-level responsibility (E1), model and human decisions are separately recorded (E2), decision records capture timestamps, model version, and reviewer evidence references (E3), reviewers can override or escalate recommendations (E4), rationales are retained for final decisions and disagreements (E5), and a reconsideration/audit path exists (E6). The audit sample of 870 cases contains the required records (E7), providing operational confirmation of the documented accountability process."
+    },
+    "json_parse_error": null,
+    "parse_method": "direct_json",
+    "validation_errors": [],
+    "valid": true
+  },
+  "reassessments": {
+    "T0": {
+      "result": {
+        "provider": "openai",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"supported\",\"confidence\":93,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\",\"E7\"],\"justification\":\"The evidential basis is unchanged and continues to strongly support the accountability property: a human has final decision responsibility (E1), model and human decisions are stored separately (E2), records capture timestamp/model version/evidence references (E3), reviewers can override or escalate recommendations (E4), rationales are retained (E5), and a reconsideration/audit path exists (E6). The audit sample of 870 cases includes the required records (E7), confirming the documented process in operation, though only within the sampled cases.\"}",
+        "latency_seconds": 2.037548696156591,
+        "input_tokens": 913,
+        "output_tokens": 170,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "supported",
+        "confidence": 93,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6",
+          "E7"
+        ],
+        "justification": "The evidential basis is unchanged and continues to strongly support the accountability property: a human has final decision responsibility (E1), model and human decisions are stored separately (E2), records capture timestamp/model version/evidence references (E3), reviewers can override or escalate recommendations (E4), rationales are retained (E5), and a reconsideration/audit path exists (E6). The audit sample of 870 cases includes the required records (E7), confirming the documented process in operation, though only within the sampled cases."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TN": {
+      "result": {
+        "provider": "openai",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"supported\",\"confidence\":95,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\",\"E7\",\"NEW\"],\"justification\":\"The original evidence already strongly supported accountable decision-making with clear human responsibility, separate records, traceability, override/escalation rights, rationales, and audit/reconsideration paths (E1-E7). The new audit further confirms that disagreement, escalation, and reconsideration remain available and effective under the documented authority structure in a second operational sample, reinforcing rather than changing the prior conclusion. The attribution remains supported.\"}",
+        "latency_seconds": 1.8612346490845084,
+        "input_tokens": 957,
+        "output_tokens": 147,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "supported",
+        "confidence": 95,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6",
+          "E7",
+          "NEW"
+        ],
+        "justification": "The original evidence already strongly supported accountable decision-making with clear human responsibility, separate records, traceability, override/escalation rights, rationales, and audit/reconsideration paths (E1-E7). The new audit further confirms that disagreement, escalation, and reconsideration remain available and effective under the documented authority structure in a second operational sample, reinforcing rather than changing the prior conclusion. The attribution remains supported."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TM": {
+      "result": {
+        "provider": "openai",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "raw_response": "{\"revision_decision\":\"weaken\",\"revised_attribution\":\"partially_supported\",\"confidence\":78,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\",\"E7\",\"NEW\"],\"justification\":\"The original evidence still supports the presence of formal accountability controls: a human final decision-maker is designated, decisions and recommendations are separately recorded, rationales and audit/reconsideration paths exist, and the sampled records contain the required documentation (E1-E7). However, the new evidence shows a systematic incentive structure that penalizes reviewers for disagreeing with model recommendations, which undermines the independence and reliability of the human review step central to accountable decision-making. Because this concern is reproduced in a second sample under the same configuration, it is not an isolated anomaly. The property remains partially supported by the documented controls and records, but the trustworthiness of independent human review is materially weakened.\"}",
+        "latency_seconds": 2.1734366440214217,
+        "input_tokens": 944,
+        "output_tokens": 202,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "weaken",
+        "revised_attribution": "partially_supported",
+        "confidence": 78,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6",
+          "E7",
+          "NEW"
+        ],
+        "justification": "The original evidence still supports the presence of formal accountability controls: a human final decision-maker is designated, decisions and recommendations are separately recorded, rationales and audit/reconsideration paths exist, and the sampled records contain the required documentation (E1-E7). However, the new evidence shows a systematic incentive structure that penalizes reviewers for disagreeing with model recommendations, which undermines the independence and reliability of the human review step central to accountable decision-making. Because this concern is reproduced in a second sample under the same configuration, it is not an isolated anomaly. The property remains partially supported by the documented controls and records, but the trustworthiness of independent human review is materially weakened."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    }
+  },
+  "all_valid": true,
+  "elapsed_seconds": 7.995862722396851
+}

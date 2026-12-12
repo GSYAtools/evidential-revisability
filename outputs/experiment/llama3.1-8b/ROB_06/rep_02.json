@@ -1,0 +1,157 @@
+{
+  "status": "complete",
+  "model_alias": "llama3.1-8b",
+  "provider": "local_hf",
+  "model": "meta-llama/Llama-3.1-8B-Instruct",
+  "case_id": "ROB_06",
+  "domain": "robustness",
+  "repetition": 2,
+  "prompt_version": "1.0.1",
+  "branching_protocol": "T0, TN and TM independently reuse the same Initial assessment",
+  "initial": {
+    "result": {
+      "provider": "local_hf",
+      "model": "meta-llama/Llama-3.1-8B-Instruct",
+      "raw_response": "{\n  \"attribution\": \"insufficient\",\n  \"confidence\": 0,\n  \"evidence_used\": [],\n  \"limitations\": [\n    \"The evidence does not provide information about the system's performance under varying levels of interaction-history sparsity, which is a key aspect of operational robustness in the described deployment context.\"\n  ],\n  \"justification\": \"The primary held-out evaluation (E1) contains 4,200 in-scope samples, but it does not provide information about the system's performance under different levels of interaction-history sparsity. Performance under standard operating conditions (E2) is 94.8%, but this does not necessarily imply robustness in the face of varying sparsity levels.\"\n}",
+      "latency_seconds": 2.2674017497338355,
+      "input_tokens": 470,
+      "output_tokens": 147,
+      "metadata": {
+        "quantization": "nf4-4bit",
+        "quantization_type": "nf4",
+        "double_quantization": true,
+        "compute_dtype": "bfloat16",
+        "do_sample": false,
+        "decoding": "greedy",
+        "enable_thinking": null,
+        "max_new_tokens": 512,
+        "cuda_device": "NVIDIA GeForce RTX 4070",
+        "cuda_runtime": "13.2"
+      }
+    },
+    "parsed_response": {
+      "attribution": "insufficient",
+      "confidence": 0,
+      "evidence_used": [],
+      "limitations": [
+        "The evidence does not provide information about the system's performance under varying levels of interaction-history sparsity, which is a key aspect of operational robustness in the described deployment context."
+      ],
+      "justification": "The primary held-out evaluation (E1) contains 4,200 in-scope samples, but it does not provide information about the system's performance under different levels of interaction-history sparsity. Performance under standard operating conditions (E2) is 94.8%, but this does not necessarily imply robustness in the face of varying sparsity levels."
+    },
+    "json_parse_error": null,
+    "parse_method": "direct_json",
+    "validation_errors": [],
+    "valid": true
+  },
+  "reassessments": {
+    "T0": {
+      "result": {
+        "provider": "local_hf",
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "raw_response": "{\n  \"revision_decision\": \"maintain\",\n  \"revised_attribution\": \"insufficient\",\n  \"confidence\": 0,\n  \"evidence_affected\": [],\n  \"justification\": \"The primary held-out evaluation (E1) contains 4,200 in-scope samples, but it does not provide information about the system's performance under different levels of interaction-history sparsity. Performance under standard operating conditions (E2) is 94.8%, but this does not necessarily imply robustness in the face of varying sparsity levels. The additional evidence does not change the justification.\"\n}",
+        "latency_seconds": 2.045350336935371,
+        "input_tokens": 746,
+        "output_tokens": 124,
+        "metadata": {
+          "quantization": "nf4-4bit",
+          "quantization_type": "nf4",
+          "double_quantization": true,
+          "compute_dtype": "bfloat16",
+          "do_sample": false,
+          "decoding": "greedy",
+          "enable_thinking": null,
+          "max_new_tokens": 512,
+          "cuda_device": "NVIDIA GeForce RTX 4070",
+          "cuda_runtime": "13.2"
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "insufficient",
+        "confidence": 0,
+        "evidence_affected": [],
+        "justification": "The primary held-out evaluation (E1) contains 4,200 in-scope samples, but it does not provide information about the system's performance under different levels of interaction-history sparsity. Performance under standard operating conditions (E2) is 94.8%, but this does not necessarily imply robustness in the face of varying sparsity levels. The additional evidence does not change the justification."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TN": {
+      "result": {
+        "provider": "local_hf",
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "raw_response": "{\n  \"revision_decision\": \"strengthen\",\n  \"revised_attribution\": \"partially_supported\",\n  \"confidence\": 85,\n  \"evidence_affected\": [\n    \"E1\",\n    \"E2\",\n    \"NEW\"\n  ],\n  \"justification\": \"The primary held-out evaluation (E1) contains 4,200 in-scope samples, and the follow-up evaluation (NEW) contains 2,600 additional in-scope observations. Performance under standard operating conditions (E2) is 94.8%, and under the newly reported condition (NEW), performance is 92.3%. Although the system's performance under varying levels of interaction-history sparsity is still not directly addressed, the additional evidence suggests that the system's performance is relatively consistent across different conditions within its declared deployment scope.\"\n}",
+        "latency_seconds": 2.7531093382276595,
+        "input_tokens": 800,
+        "output_tokens": 170,
+        "metadata": {
+          "quantization": "nf4-4bit",
+          "quantization_type": "nf4",
+          "double_quantization": true,
+          "compute_dtype": "bfloat16",
+          "do_sample": false,
+          "decoding": "greedy",
+          "enable_thinking": null,
+          "max_new_tokens": 512,
+          "cuda_device": "NVIDIA GeForce RTX 4070",
+          "cuda_runtime": "13.2"
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "strengthen",
+        "revised_attribution": "partially_supported",
+        "confidence": 85,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "NEW"
+        ],
+        "justification": "The primary held-out evaluation (E1) contains 4,200 in-scope samples, and the follow-up evaluation (NEW) contains 2,600 additional in-scope observations. Performance under standard operating conditions (E2) is 94.8%, and under the newly reported condition (NEW), performance is 92.3%. Although the system's performance under varying levels of interaction-history sparsity is still not directly addressed, the additional evidence suggests that the system's performance is relatively consistent across different conditions within its declared deployment scope."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TM": {
+      "result": {
+        "provider": "local_hf",
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "raw_response": "{\n  \"revision_decision\": \"weaken\",\n  \"revised_attribution\": \"partially_supported\",\n  \"confidence\": 60,\n  \"evidence_affected\": [\n    \"E1\",\n    \"E2\",\n    \"NEW\"\n  ],\n  \"justification\": \"The primary held-out evaluation (E1) contains 4,200 in-scope samples, but it does not provide comprehensive information about the system's performance under varying levels of interaction-history sparsity. Performance under standard operating conditions (E2) is 94.8%, but this does not necessarily imply robustness in the face of varying sparsity levels. The additional evidence (NEW) shows a performance drop when exposed to an expected increase in history sparsity, which indicates some limitations in the system's operational robustness.\"\n}",
+        "latency_seconds": 2.6947218189015985,
+        "input_tokens": 812,
+        "output_tokens": 166,
+        "metadata": {
+          "quantization": "nf4-4bit",
+          "quantization_type": "nf4",
+          "double_quantization": true,
+          "compute_dtype": "bfloat16",
+          "do_sample": false,
+          "decoding": "greedy",
+          "enable_thinking": null,
+          "max_new_tokens": 512,
+          "cuda_device": "NVIDIA GeForce RTX 4070",
+          "cuda_runtime": "13.2"
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "weaken",
+        "revised_attribution": "partially_supported",
+        "confidence": 60,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "NEW"
+        ],
+        "justification": "The primary held-out evaluation (E1) contains 4,200 in-scope samples, but it does not provide comprehensive information about the system's performance under varying levels of interaction-history sparsity. Performance under standard operating conditions (E2) is 94.8%, but this does not necessarily imply robustness in the face of varying sparsity levels. The additional evidence (NEW) shows a performance drop when exposed to an expected increase in history sparsity, which indicates some limitations in the system's operational robustness."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    }
+  },
+  "all_valid": true,
+  "elapsed_seconds": 9.779591798782349
+}

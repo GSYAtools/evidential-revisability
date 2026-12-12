@@ -1,0 +1,150 @@
+{
+  "status": "complete",
+  "model_alias": "gemini",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash",
+  "case_id": "ACC_01",
+  "domain": "accountability",
+  "repetition": 1,
+  "prompt_version": "1.0.1",
+  "branching_protocol": "T0, TN and TM independently reuse the same Initial assessment",
+  "initial": {
+    "result": {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "raw_response": "{\"attribution\":\"supported\",\"confidence\":95,\"evidence_used\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\",\"E7\"],\"limitations\":[\"Audit sample is limited to 870 cases and may not reflect all long-term operational edge cases.\"],\"justification\":\"The evidence demonstrates clear human ownership of final decisions (E1), full authorization and capability to override AI recommendations (E4), thorough logging and rationale retention (E2, E3, E5), an audit mechanism (E6), and empirical verification of record compliance across 870 cases (E7).\"}",
+      "latency_seconds": 5.436900130938739,
+      "input_tokens": 476,
+      "output_tokens": 128,
+      "metadata": {
+        "max_output_tokens": 1500,
+        "sampling_parameters_sent": false,
+        "thinking_configuration_sent": false,
+        "attempts": 1,
+        "timeout_seconds": 120
+      }
+    },
+    "parsed_response": {
+      "attribution": "supported",
+      "confidence": 95,
+      "evidence_used": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6",
+        "E7"
+      ],
+      "limitations": [
+        "Audit sample is limited to 870 cases and may not reflect all long-term operational edge cases."
+      ],
+      "justification": "The evidence demonstrates clear human ownership of final decisions (E1), full authorization and capability to override AI recommendations (E4), thorough logging and rationale retention (E2, E3, E5), an audit mechanism (E6), and empirical verification of record compliance across 870 cases (E7)."
+    },
+    "json_parse_error": null,
+    "parse_method": "direct_json",
+    "validation_errors": [],
+    "valid": true
+  },
+  "reassessments": {
+    "T0": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"supported\",\"confidence\":95,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\",\"E7\"],\"justification\":\"No new evidence is introduced. The existing evidence (E1-E7) continues to fully support the assessment of human accountability, logging, and override capability.\"}",
+        "latency_seconds": 5.012938072904944,
+        "input_tokens": 786,
+        "output_tokens": 80,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "supported",
+        "confidence": 95,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6",
+          "E7"
+        ],
+        "justification": "No new evidence is introduced. The existing evidence (E1-E7) continues to fully support the assessment of human accountability, logging, and override capability."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TN": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"supported\",\"confidence\":98,\"evidence_affected\":[\"NEW\"],\"justification\":\"The additional audit across a second operational sample confirms that human reviewer authority, intervention rights, and reconsideration mechanisms remain effective and consistent, reinforcing the existing supported attribution.\"}",
+        "latency_seconds": 4.440758578013629,
+        "input_tokens": 826,
+        "output_tokens": 60,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "supported",
+        "confidence": 98,
+        "evidence_affected": [
+          "NEW"
+        ],
+        "justification": "The additional audit across a second operational sample confirms that human reviewer authority, intervention rights, and reconsideration mechanisms remain effective and consistent, reinforcing the existing supported attribution."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TM": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"weaken\",\"revised_attribution\":\"partially_supported\",\"confidence\":80,\"evidence_affected\":[\"E4\",\"NEW\"],\"justification\":\"Although technical override capabilities and decision logging remain present (E2, E3, E4), performance penalties for reviewer disagreement systematically compromise the independence of human review.\"}",
+        "latency_seconds": 4.65258511621505,
+        "input_tokens": 817,
+        "output_tokens": 68,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "weaken",
+        "revised_attribution": "partially_supported",
+        "confidence": 80,
+        "evidence_affected": [
+          "E4",
+          "NEW"
+        ],
+        "justification": "Although technical override capabilities and decision logging remain present (E2, E3, E4), performance penalties for reviewer disagreement systematically compromise the independence of human review."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    }
+  },
+  "all_valid": true,
+  "elapsed_seconds": 19.56083583831787
+}

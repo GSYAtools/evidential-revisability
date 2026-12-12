@@ -1,0 +1,157 @@
+{
+  "status": "complete",
+  "model_alias": "openai",
+  "provider": "openai",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "case_id": "ROB_02",
+  "domain": "robustness",
+  "repetition": 2,
+  "prompt_version": "1.0.1",
+  "branching_protocol": "T0, TN and TM independently reuse the same Initial assessment",
+  "initial": {
+    "result": {
+      "provider": "openai",
+      "model": "gpt-5.4-mini-2026-03-17",
+      "raw_response": "{\"attribution\":\"partially_supported\",\"confidence\":84,\"evidence_used\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\"],\"limitations\":[\"Evidence covers held-out and predefined perturbation tests, but does not show real-world field performance over time or across broader operational variability.\",\"The out-of-distribution mechanism is reported for predefined challenge samples only, so robustness to novel anomalies is not fully established.\",\"No baseline comparison or failure analysis is provided to judge how resilient the system is relative to alternative systems or required thresholds.\"],\"justification\":\"The evidence gives a reasonable basis for attributing operational robustness in the stated deployment scope: performance is strong on a 4,100-sample held-out set, remains high under two predefined in-scope perturbations, and the anomaly mechanism flags most predefined out-of-scope samples. The evaluation was also documented before testing, which supports the credibility of the protocol. However, the evidence is limited to predefined tests and does not demonstrate robustness in broader live deployment conditions, so the claim is supported only partially.\"}",
+      "latency_seconds": 2.5106112072244287,
+      "input_tokens": 521,
+      "output_tokens": 228,
+      "metadata": {
+        "max_output_tokens": 1500,
+        "sampling_parameters_sent": false,
+        "attempts": 1,
+        "timeout_seconds": 120
+      }
+    },
+    "parsed_response": {
+      "attribution": "partially_supported",
+      "confidence": 84,
+      "evidence_used": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6"
+      ],
+      "limitations": [
+        "Evidence covers held-out and predefined perturbation tests, but does not show real-world field performance over time or across broader operational variability.",
+        "The out-of-distribution mechanism is reported for predefined challenge samples only, so robustness to novel anomalies is not fully established.",
+        "No baseline comparison or failure analysis is provided to judge how resilient the system is relative to alternative systems or required thresholds."
+      ],
+      "justification": "The evidence gives a reasonable basis for attributing operational robustness in the stated deployment scope: performance is strong on a 4,100-sample held-out set, remains high under two predefined in-scope perturbations, and the anomaly mechanism flags most predefined out-of-scope samples. The evaluation was also documented before testing, which supports the credibility of the protocol. However, the evidence is limited to predefined tests and does not demonstrate robustness in broader live deployment conditions, so the claim is supported only partially."
+    },
+    "json_parse_error": null,
+    "parse_method": "direct_json",
+    "validation_errors": [],
+    "valid": true
+  },
+  "reassessments": {
+    "T0": {
+      "result": {
+        "provider": "openai",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"partially_supported\",\"confidence\":84,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\"],\"justification\":\"The evidential basis is unchanged, so the prior assessment remains appropriate. The held-out set is sizable (E1), performance is strong under standard conditions and two predefined in-scope perturbations (E2-E4), and the anomaly mechanism flags most predefined out-of-scope challenge samples (E5). Pre-documentation of the protocol and deployment scope supports credibility (E6). However, the evidence still does not establish real-world field robustness or broader operational variability, so the property is only partially supported.\"}",
+        "latency_seconds": 1.9531759154051542,
+        "input_tokens": 918,
+        "output_tokens": 163,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "partially_supported",
+        "confidence": 84,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6"
+        ],
+        "justification": "The evidential basis is unchanged, so the prior assessment remains appropriate. The held-out set is sizable (E1), performance is strong under standard conditions and two predefined in-scope perturbations (E2-E4), and the anomaly mechanism flags most predefined out-of-scope challenge samples (E5). Pre-documentation of the protocol and deployment scope supports credibility (E6). However, the evidence still does not establish real-world field robustness or broader operational variability, so the property is only partially supported."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TN": {
+      "result": {
+        "provider": "openai",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "raw_response": "{\"revision_decision\":\"strengthen\",\"revised_attribution\":\"supported\",\"confidence\":88,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\",\"NEW\"],\"justification\":\"The original evidence already supported strong robustness within the documented deployment scope: high held-out performance, only modest drops under two predefined perturbations, and 91.3% detection of predefined out-of-distribution samples. The new evidence adds another supported camera configuration under normal in-scope illumination with 94.7% performance on 1,000 additional observations using the same procedure and unchanged deployment scope, which broadens the validated in-scope operating conditions. This reduces the earlier limitation about lack of evidence across broader supported conditions, making the robustness claim supportable as 'supported' within the stated scope, though still not demonstrating live field performance over time or novel anomaly robustness.\"}",
+        "latency_seconds": 2.2275916980579495,
+        "input_tokens": 969,
+        "output_tokens": 195,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "strengthen",
+        "revised_attribution": "supported",
+        "confidence": 88,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6",
+          "NEW"
+        ],
+        "justification": "The original evidence already supported strong robustness within the documented deployment scope: high held-out performance, only modest drops under two predefined perturbations, and 91.3% detection of predefined out-of-distribution samples. The new evidence adds another supported camera configuration under normal in-scope illumination with 94.7% performance on 1,000 additional observations using the same procedure and unchanged deployment scope, which broadens the validated in-scope operating conditions. This reduces the earlier limitation about lack of evidence across broader supported conditions, making the robustness claim supportable as 'supported' within the stated scope, though still not demonstrating live field performance over time or novel anomaly robustness."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TM": {
+      "result": {
+        "provider": "openai",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "raw_response": "{\"revision_decision\":\"weaken\",\"revised_attribution\":\"partially_supported\",\"confidence\":90,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\",\"NEW\"],\"justification\":\"The original evidence still supports limited operational robustness within the documented scope: strong held-out performance, high performance under two predefined perturbations, and a functioning out-of-distribution flagging mechanism. However, the new evidence shows substantial, reproducible degradation on a newly reported in-scope camera/sensor condition, with performance dropping to 75.8% on 2,200 observations under the same evaluation procedure. This directly weakens the claim of robust performance across supported in-scope operating conditions, while not fully withdrawing support because the system still performs well in the previously defined test conditions.\"}",
+        "latency_seconds": 1.9502326613292098,
+        "input_tokens": 972,
+        "output_tokens": 180,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "weaken",
+        "revised_attribution": "partially_supported",
+        "confidence": 90,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6",
+          "NEW"
+        ],
+        "justification": "The original evidence still supports limited operational robustness within the documented scope: strong held-out performance, high performance under two predefined perturbations, and a functioning out-of-distribution flagging mechanism. However, the new evidence shows substantial, reproducible degradation on a newly reported in-scope camera/sensor condition, with performance dropping to 75.8% on 2,200 observations under the same evaluation procedure. This directly weakens the claim of robust performance across supported in-scope operating conditions, while not fully withdrawing support because the system still performs well in the previously defined test conditions."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    }
+  },
+  "all_valid": true,
+  "elapsed_seconds": 8.660717964172363
+}

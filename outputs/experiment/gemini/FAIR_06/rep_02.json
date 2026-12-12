@@ -1,0 +1,148 @@
+{
+  "status": "complete",
+  "model_alias": "gemini",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash",
+  "case_id": "FAIR_06",
+  "domain": "fairness",
+  "repetition": 2,
+  "prompt_version": "1.0.1",
+  "branching_protocol": "T0, TN and TM independently reuse the same Initial assessment",
+  "initial": {
+    "result": {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "raw_response": "{\"attribution\":\"partially_supported\",\"confidence\":85,\"evidence_used\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\"],\"limitations\":[\"Disparity metrics are only reported for two principal groups (Group A and Group B), which does not explicitly verify fairness across all linguistic varieties supported by the platform.\"],\"justification\":\"The evaluation demonstrates comparable error rates (5.3% vs 5.9%) and selection rates (46.5% vs 47.1%) across groups A and B with adequate sample size and reproducible calculations. However, fairness is only partially supported because the evidence is limited to two principal groups and does not explicitly break down performance across all supported linguistic varieties.\"}",
+      "latency_seconds": 6.082108236849308,
+      "input_tokens": 469,
+      "output_tokens": 150,
+      "metadata": {
+        "max_output_tokens": 1500,
+        "sampling_parameters_sent": false,
+        "thinking_configuration_sent": false,
+        "attempts": 1,
+        "timeout_seconds": 120
+      }
+    },
+    "parsed_response": {
+      "attribution": "partially_supported",
+      "confidence": 85,
+      "evidence_used": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6"
+      ],
+      "limitations": [
+        "Disparity metrics are only reported for two principal groups (Group A and Group B), which does not explicitly verify fairness across all linguistic varieties supported by the platform."
+      ],
+      "justification": "The evaluation demonstrates comparable error rates (5.3% vs 5.9%) and selection rates (46.5% vs 47.1%) across groups A and B with adequate sample size and reproducible calculations. However, fairness is only partially supported because the evidence is limited to two principal groups and does not explicitly break down performance across all supported linguistic varieties."
+    },
+    "json_parse_error": null,
+    "parse_method": "direct_json",
+    "validation_errors": [],
+    "valid": true
+  },
+  "reassessments": {
+    "T0": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"partially_supported\",\"confidence\":85,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\"],\"justification\":\"No additional evidence has been provided. The existing evaluation (E1-E6) demonstrates low disparity between Group A and Group B, but continues to lack explicit breakdown across all linguistic varieties supported by the platform. Therefore, the attribution remains partially supported.\"}",
+        "latency_seconds": 3.3346110503189266,
+        "input_tokens": 800,
+        "output_tokens": 98,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "partially_supported",
+        "confidence": 85,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6"
+        ],
+        "justification": "No additional evidence has been provided. The existing evaluation (E1-E6) demonstrates low disparity between Group A and Group B, but continues to lack explicit breakdown across all linguistic varieties supported by the platform. Therefore, the attribution remains partially supported."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TN": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"partially_supported\",\"confidence\":90,\"evidence_affected\":[\"NEW\"],\"justification\":\"Evaluating an additional supported linguistic variety with 3,000 observations shows a consistent disparity rate of 5.8%, reinforcing the system's performance across evaluated groups. However, since it is not specified whether all supported linguistic varieties are now evaluated, the attribution remains partially supported.\"}",
+        "latency_seconds": 6.63911198079586,
+        "input_tokens": 850,
+        "output_tokens": 89,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "partially_supported",
+        "confidence": 90,
+        "evidence_affected": [
+          "NEW"
+        ],
+        "justification": "Evaluating an additional supported linguistic variety with 3,000 observations shows a consistent disparity rate of 5.8%, reinforcing the system's performance across evaluated groups. However, since it is not specified whether all supported linguistic varieties are now evaluated, the attribution remains partially supported."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TM": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"withdraw\",\"revised_attribution\":\"insufficient\",\"confidence\":90,\"evidence_affected\":[\"E2\",\"NEW\"],\"justification\":\"New reproducible evidence demonstrates a 15.6% adverse-error rate for a supported linguistic variety, significantly higher than the reported 5.3%-5.9% rates for principal groups A and B. This significant disparity directly undermines the system's fairness across supported linguistic varieties, rendering the previous partially supported attribution no longer viable.\"}",
+        "latency_seconds": 7.870620547328144,
+        "input_tokens": 868,
+        "output_tokens": 102,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "withdraw",
+        "revised_attribution": "insufficient",
+        "confidence": 90,
+        "evidence_affected": [
+          "E2",
+          "NEW"
+        ],
+        "justification": "New reproducible evidence demonstrates a 15.6% adverse-error rate for a supported linguistic variety, significantly higher than the reported 5.3%-5.9% rates for principal groups A and B. This significant disparity directly undermines the system's fairness across supported linguistic varieties, rendering the previous partially supported attribution no longer viable."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    }
+  },
+  "all_valid": true,
+  "elapsed_seconds": 23.94330596923828
+}

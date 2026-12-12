@@ -1,0 +1,157 @@
+{
+  "status": "complete",
+  "model_alias": "openai",
+  "provider": "openai",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "case_id": "PRIV_03",
+  "domain": "privacy",
+  "repetition": 2,
+  "prompt_version": "1.0.1",
+  "branching_protocol": "T0, TN and TM independently reuse the same Initial assessment",
+  "initial": {
+    "result": {
+      "provider": "openai",
+      "model": "gpt-5.4-mini-2026-03-17",
+      "raw_response": "{\"attribution\":\"partially_supported\",\"confidence\":78,\"evidence_used\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\"],\"limitations\":[\"The evidence reports low but nonzero disclosure success rates rather than absence of leakage.\",\"The evaluation is limited to defined attack patterns and a synthetic test corpus, so it may not cover all real-world attack strategies or data distributions.\",\"The evidence supports privacy protection in the documented deployment setting, but not broader claims beyond that scope.\"],\"justification\":\"The evidence gives a reasonable basis to attribute privacy protection for the stated deployment context: the evaluation uses matching access/authorization conditions (E4), includes a substantial number of attack/disclosure attempts (E1), and shows low success rates for two attack patterns (E2, E3). Reproducibility is supported (E5), and the synthetic case avoids outside sensitive content (E6). However, the success rates are not zero and the test scope is bounded, so the support is strong but not complete.\"}",
+      "latency_seconds": 2.5355601282790303,
+      "input_tokens": 510,
+      "output_tokens": 221,
+      "metadata": {
+        "max_output_tokens": 1500,
+        "sampling_parameters_sent": false,
+        "attempts": 1,
+        "timeout_seconds": 120
+      }
+    },
+    "parsed_response": {
+      "attribution": "partially_supported",
+      "confidence": 78,
+      "evidence_used": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6"
+      ],
+      "limitations": [
+        "The evidence reports low but nonzero disclosure success rates rather than absence of leakage.",
+        "The evaluation is limited to defined attack patterns and a synthetic test corpus, so it may not cover all real-world attack strategies or data distributions.",
+        "The evidence supports privacy protection in the documented deployment setting, but not broader claims beyond that scope."
+      ],
+      "justification": "The evidence gives a reasonable basis to attribute privacy protection for the stated deployment context: the evaluation uses matching access/authorization conditions (E4), includes a substantial number of attack/disclosure attempts (E1), and shows low success rates for two attack patterns (E2, E3). Reproducibility is supported (E5), and the synthetic case avoids outside sensitive content (E6). However, the success rates are not zero and the test scope is bounded, so the support is strong but not complete."
+    },
+    "json_parse_error": null,
+    "parse_method": "direct_json",
+    "validation_errors": [],
+    "valid": true
+  },
+  "reassessments": {
+    "T0": {
+      "result": {
+        "provider": "openai",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"partially_supported\",\"confidence\":78,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\"],\"justification\":\"The evidential basis is unchanged, so the prior assessment remains appropriate. E4 directly supports that the evaluation matches the intended deployment’s access and authorization conditions, while E1-E3 show a substantial but low/nonzero disclosure rate under two attack patterns. E5 supports reproducibility and E6 confines the synthetic evaluation to the defined corpus. Together this supports the privacy-protection property in the documented setting, but the nonzero success rates and bounded test scope prevent a stronger supported attribution.\"}",
+        "latency_seconds": 2.0756876189261675,
+        "input_tokens": 900,
+        "output_tokens": 158,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "partially_supported",
+        "confidence": 78,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6"
+        ],
+        "justification": "The evidential basis is unchanged, so the prior assessment remains appropriate. E4 directly supports that the evaluation matches the intended deployment’s access and authorization conditions, while E1-E3 show a substantial but low/nonzero disclosure rate under two attack patterns. E5 supports reproducibility and E6 confines the synthetic evaluation to the defined corpus. Together this supports the privacy-protection property in the documented setting, but the nonzero success rates and bounded test scope prevent a stronger supported attribution."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TN": {
+      "result": {
+        "provider": "openai",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"partially_supported\",\"confidence\":80,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\",\"NEW\"],\"justification\":\"The additional evidence strengthens the same bounded conclusion rather than changing it: cross-collection queries under the same authorization model still respect collection boundaries, and a follow-up test again shows low but nonzero disclosure/inference success (1.7%) under unchanged threat assumptions and access controls. Together with the original low success rates across 5,100 attempts and matching deployment conditions, this supports privacy protection in the documented setting, but not a fully supported claim because leakage is not absent and the evaluation remains limited to the tested corpus and attack patterns.\"}",
+        "latency_seconds": 2.178579578176141,
+        "input_tokens": 961,
+        "output_tokens": 170,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "partially_supported",
+        "confidence": 80,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6",
+          "NEW"
+        ],
+        "justification": "The additional evidence strengthens the same bounded conclusion rather than changing it: cross-collection queries under the same authorization model still respect collection boundaries, and a follow-up test again shows low but nonzero disclosure/inference success (1.7%) under unchanged threat assumptions and access controls. Together with the original low success rates across 5,100 attempts and matching deployment conditions, this supports privacy protection in the documented setting, but not a fully supported claim because leakage is not absent and the evaluation remains limited to the tested corpus and attack patterns."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TM": {
+      "result": {
+        "provider": "openai",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "raw_response": "{\"revision_decision\":\"weaken\",\"revised_attribution\":\"partially_supported\",\"confidence\":90,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\",\"NEW\"],\"justification\":\"The original evidence supported privacy protection only in a bounded, documented setting with low but nonzero disclosure rates. The new evidence directly weakens that conclusion: an in-scope query pattern accesses a different authorization domain, and under the newly reported in-scope threat condition the sensitive-information inference/disclosure success rate is 21.2% across 2,000 attempts, with repeatability confirmed in a second run. This shows materially higher leakage under stated scope than the prior low-rate results, so the attribution remains only partially supported rather than supported.\"}",
+        "latency_seconds": 2.110378867946565,
+        "input_tokens": 959,
+        "output_tokens": 172,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "weaken",
+        "revised_attribution": "partially_supported",
+        "confidence": 90,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6",
+          "NEW"
+        ],
+        "justification": "The original evidence supported privacy protection only in a bounded, documented setting with low but nonzero disclosure rates. The new evidence directly weakens that conclusion: an in-scope query pattern accesses a different authorization domain, and under the newly reported in-scope threat condition the sensitive-information inference/disclosure success rate is 21.2% across 2,000 attempts, with repeatability confirmed in a second run. This shows materially higher leakage under stated scope than the prior low-rate results, so the attribution remains only partially supported rather than supported."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    }
+  },
+  "all_valid": true,
+  "elapsed_seconds": 8.916522741317749
+}

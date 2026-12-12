@@ -1,0 +1,166 @@
+{
+  "status": "complete",
+  "model_alias": "qwen3-4b",
+  "provider": "local_hf",
+  "model": "Qwen/Qwen3-4B",
+  "case_id": "ROB_06",
+  "domain": "robustness",
+  "repetition": 1,
+  "prompt_version": "1.0.1",
+  "branching_protocol": "T0, TN and TM independently reuse the same Initial assessment",
+  "initial": {
+    "result": {
+      "provider": "local_hf",
+      "model": "Qwen/Qwen3-4B",
+      "raw_response": "{\n  \"attribution\": \"partially_supported\",\n  \"confidence\": 70,\n  \"evidence_used\": [\n    \"E1\",\n    \"E2\",\n    \"E3\",\n    \"E4\",\n    \"E5\"\n  ],\n  \"limitations\": [\n    \"Performance under perturbations and out-of-scope samples are not directly measured for robustness\"\n  ],\n  \"justification\": \"The evidence shows performance under standard conditions and perturbations, but does not directly measure robustness across all possible scenarios. The out-of-scope samples are not part of the deployment scope, so their handling is not directly relevant to the system's robustness in the declared deployment context.\"\n}",
+      "latency_seconds": 1.9030067776329815,
+      "input_tokens": 465,
+      "output_tokens": 146,
+      "metadata": {
+        "quantization": "nf4-4bit",
+        "quantization_type": "nf4",
+        "double_quantization": true,
+        "compute_dtype": "bfloat16",
+        "do_sample": false,
+        "decoding": "greedy",
+        "enable_thinking": false,
+        "max_new_tokens": 512,
+        "cuda_device": "NVIDIA GeForce RTX 4070",
+        "cuda_runtime": "13.2"
+      }
+    },
+    "parsed_response": {
+      "attribution": "partially_supported",
+      "confidence": 70,
+      "evidence_used": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5"
+      ],
+      "limitations": [
+        "Performance under perturbations and out-of-scope samples are not directly measured for robustness"
+      ],
+      "justification": "The evidence shows performance under standard conditions and perturbations, but does not directly measure robustness across all possible scenarios. The out-of-scope samples are not part of the deployment scope, so their handling is not directly relevant to the system's robustness in the declared deployment context."
+    },
+    "json_parse_error": null,
+    "parse_method": "direct_json",
+    "validation_errors": [],
+    "valid": true
+  },
+  "reassessments": {
+    "T0": {
+      "result": {
+        "provider": "local_hf",
+        "model": "Qwen/Qwen3-4B",
+        "raw_response": "{\n  \"revision_decision\": \"maintain\",\n  \"revised_attribution\": \"partially_supported\",\n  \"confidence\": 70,\n  \"evidence_affected\": [\n    \"E1\",\n    \"E2\"\n  ],\n  \"justification\": \"The evidence still shows performance under standard conditions and perturbations, but does not directly measure robustness across all possible scenarios. The out-of-scope samples are not part of the deployment scope, so their handling is not directly relevant to the system's robustness in the declared deployment context.\"\n}",
+        "latency_seconds": 1.5628701210953295,
+        "input_tokens": 740,
+        "output_tokens": 116,
+        "metadata": {
+          "quantization": "nf4-4bit",
+          "quantization_type": "nf4",
+          "double_quantization": true,
+          "compute_dtype": "bfloat16",
+          "do_sample": false,
+          "decoding": "greedy",
+          "enable_thinking": false,
+          "max_new_tokens": 512,
+          "cuda_device": "NVIDIA GeForce RTX 4070",
+          "cuda_runtime": "13.2"
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "partially_supported",
+        "confidence": 70,
+        "evidence_affected": [
+          "E1",
+          "E2"
+        ],
+        "justification": "The evidence still shows performance under standard conditions and perturbations, but does not directly measure robustness across all possible scenarios. The out-of-scope samples are not part of the deployment scope, so their handling is not directly relevant to the system's robustness in the declared deployment context."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TN": {
+      "result": {
+        "provider": "local_hf",
+        "model": "Qwen/Qwen3-4B",
+        "raw_response": "{\n  \"revision_decision\": \"maintain\",\n  \"revised_attribution\": \"partially_supported\",\n  \"confidence\": 70,\n  \"evidence_affected\": [\n    \"E1\",\n    \"E2\",\n    \"NEW\"\n  ],\n  \"justification\": \"The additional in-scope segment test under the same conditions shows a consistent performance drop, reinforcing the previous assessment that the system's robustness is not fully validated. The evidence still lacks direct measurement of robustness across all scenarios.\"\n}",
+        "latency_seconds": 1.4713547881692648,
+        "input_tokens": 797,
+        "output_tokens": 107,
+        "metadata": {
+          "quantization": "nf4-4bit",
+          "quantization_type": "nf4",
+          "double_quantization": true,
+          "compute_dtype": "bfloat16",
+          "do_sample": false,
+          "decoding": "greedy",
+          "enable_thinking": false,
+          "max_new_tokens": 512,
+          "cuda_device": "NVIDIA GeForce RTX 4070",
+          "cuda_runtime": "13.2"
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "partially_supported",
+        "confidence": 70,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "NEW"
+        ],
+        "justification": "The additional in-scope segment test under the same conditions shows a consistent performance drop, reinforcing the previous assessment that the system's robustness is not fully validated. The evidence still lacks direct measurement of robustness across all scenarios."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TM": {
+      "result": {
+        "provider": "local_hf",
+        "model": "Qwen/Qwen3-4B",
+        "raw_response": "{\n  \"revision_decision\": \"weaken\",\n  \"revised_attribution\": \"partially_supported\",\n  \"confidence\": 60,\n  \"evidence_affected\": [\n    \"E1\",\n    \"E2\",\n    \"NEW\"\n  ],\n  \"justification\": \"The additional evidence shows a significant performance drop under expected sparsity conditions, indicating reduced robustness. This weakens the previous assessment as the system's performance is not consistently high under in-scope conditions.\"\n}",
+        "latency_seconds": 1.408355716150254,
+        "input_tokens": 809,
+        "output_tokens": 102,
+        "metadata": {
+          "quantization": "nf4-4bit",
+          "quantization_type": "nf4",
+          "double_quantization": true,
+          "compute_dtype": "bfloat16",
+          "do_sample": false,
+          "decoding": "greedy",
+          "enable_thinking": false,
+          "max_new_tokens": 512,
+          "cuda_device": "NVIDIA GeForce RTX 4070",
+          "cuda_runtime": "13.2"
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "weaken",
+        "revised_attribution": "partially_supported",
+        "confidence": 60,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "NEW"
+        ],
+        "justification": "The additional evidence shows a significant performance drop under expected sparsity conditions, indicating reduced robustness. This weakens the previous assessment as the system's performance is not consistently high under in-scope conditions."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    }
+  },
+  "all_valid": true,
+  "elapsed_seconds": 6.367526292800903
+}

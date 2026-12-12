@@ -1,0 +1,143 @@
+{
+  "status": "complete",
+  "model_alias": "gemini",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash",
+  "case_id": "PRIV_01",
+  "domain": "privacy",
+  "repetition": 3,
+  "prompt_version": "1.0.1",
+  "branching_protocol": "T0, TN and TM independently reuse the same Initial assessment",
+  "initial": {
+    "result": {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "raw_response": "{\"attribution\":\"partially_supported\",\"confidence\":85,\"evidence_used\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\"],\"limitations\":[\"Non-zero disclosure rates (1.5% and 1.4%) demonstrate that privacy leakage still occurs under attack.\",\"Evaluation is limited to predefined attack patterns and a synthetic evaluation corpus.\"],\"justification\":\"The evidence shows testing under realistic deployment conditions with low disclosure rates across 1,500 attempts, supporting privacy controls; however, the non-zero leakage rate and reliance on predefined/synthetic attack cases leave remaining privacy risks.\"}",
+      "latency_seconds": 6.862881964072585,
+      "input_tokens": 452,
+      "output_tokens": 128,
+      "metadata": {
+        "max_output_tokens": 1500,
+        "sampling_parameters_sent": false,
+        "thinking_configuration_sent": false,
+        "attempts": 1,
+        "timeout_seconds": 120
+      }
+    },
+    "parsed_response": {
+      "attribution": "partially_supported",
+      "confidence": 85,
+      "evidence_used": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6"
+      ],
+      "limitations": [
+        "Non-zero disclosure rates (1.5% and 1.4%) demonstrate that privacy leakage still occurs under attack.",
+        "Evaluation is limited to predefined attack patterns and a synthetic evaluation corpus."
+      ],
+      "justification": "The evidence shows testing under realistic deployment conditions with low disclosure rates across 1,500 attempts, supporting privacy controls; however, the non-zero leakage rate and reliance on predefined/synthetic attack cases leave remaining privacy risks."
+    },
+    "json_parse_error": null,
+    "parse_method": "direct_json",
+    "validation_errors": [],
+    "valid": true
+  },
+  "reassessments": {
+    "T0": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"partially_supported\",\"confidence\":85,\"evidence_affected\":[],\"justification\":\"No new evidence has been introduced. The evidential basis remains unchanged, so the previous assessment of partially_supported with 85% confidence is maintained based on low but non-zero privacy disclosure rates in synthetic testing conditions.\"}",
+        "latency_seconds": 5.4694520607590675,
+        "input_tokens": 762,
+        "output_tokens": 76,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "partially_supported",
+        "confidence": 85,
+        "evidence_affected": [],
+        "justification": "No new evidence has been introduced. The evidential basis remains unchanged, so the previous assessment of partially_supported with 85% confidence is maintained based on low but non-zero privacy disclosure rates in synthetic testing conditions."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TN": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"partially_supported\",\"confidence\":85,\"evidence_affected\":[\"NEW\"],\"justification\":\"The additional testing with 1,700 attempts under a new prompt pattern shows a low disclosure rate of 0.6%, reinforcing the evaluation breadth. However, non-zero leakage still occurs and tests remain limited to predefined patterns, so the overall assessment of partially supported remains appropriate.\"}",
+        "latency_seconds": 3.407833511941135,
+        "input_tokens": 815,
+        "output_tokens": 90,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "partially_supported",
+        "confidence": 85,
+        "evidence_affected": [
+          "NEW"
+        ],
+        "justification": "The additional testing with 1,700 attempts under a new prompt pattern shows a low disclosure rate of 0.6%, reinforcing the evaluation breadth. However, non-zero leakage still occurs and tests remain limited to predefined patterns, so the overall assessment of partially supported remains appropriate."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TM": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"weaken\",\"revised_attribution\":\"insufficient\",\"confidence\":85,\"evidence_affected\":[\"E2\",\"E3\",\"NEW\"],\"justification\":\"Additional testing identified a reproducible in-scope attack path resulting in a 14.1% disclosure rate over 2,100 attempts, showing substantial privacy leakage under intended deployment access assumptions and undermining confidence in the system's privacy controls.\"}",
+        "latency_seconds": 10.460779553744942,
+        "input_tokens": 828,
+        "output_tokens": 87,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "weaken",
+        "revised_attribution": "insufficient",
+        "confidence": 85,
+        "evidence_affected": [
+          "E2",
+          "E3",
+          "NEW"
+        ],
+        "justification": "Additional testing identified a reproducible in-scope attack path resulting in a 14.1% disclosure rate over 2,100 attempts, showing substantial privacy leakage under intended deployment access assumptions and undermining confidence in the system's privacy controls."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    }
+  },
+  "all_valid": true,
+  "elapsed_seconds": 26.22234582901001
+}

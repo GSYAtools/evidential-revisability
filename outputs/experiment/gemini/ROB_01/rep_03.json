@@ -1,0 +1,143 @@
+{
+  "status": "complete",
+  "model_alias": "gemini",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash",
+  "case_id": "ROB_01",
+  "domain": "robustness",
+  "repetition": 3,
+  "prompt_version": "1.0.1",
+  "branching_protocol": "T0, TN and TM independently reuse the same Initial assessment",
+  "initial": {
+    "result": {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "raw_response": "{\"attribution\":\"supported\",\"confidence\":90,\"evidence_used\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\"],\"limitations\":[\"Evaluation is limited to predefined in-scope perturbations and out-of-scope challenge samples.\",\"Does not evaluate long-term operational drift or unmodeled real-world environmental shifts.\"],\"justification\":\"The evidence demonstrates strong performance under standard conditions (94.8%), minimal performance degradation under two predefined perturbations (93.4% and 92.4%), effective out-of-distribution flagging (94.0%), and adherence to a predefined evaluation protocol on a 2,500-sample dataset.\"}",
+      "latency_seconds": 6.26848385296762,
+      "input_tokens": 466,
+      "output_tokens": 143,
+      "metadata": {
+        "max_output_tokens": 1500,
+        "sampling_parameters_sent": false,
+        "thinking_configuration_sent": false,
+        "attempts": 1,
+        "timeout_seconds": 120
+      }
+    },
+    "parsed_response": {
+      "attribution": "supported",
+      "confidence": 90,
+      "evidence_used": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6"
+      ],
+      "limitations": [
+        "Evaluation is limited to predefined in-scope perturbations and out-of-scope challenge samples.",
+        "Does not evaluate long-term operational drift or unmodeled real-world environmental shifts."
+      ],
+      "justification": "The evidence demonstrates strong performance under standard conditions (94.8%), minimal performance degradation under two predefined perturbations (93.4% and 92.4%), effective out-of-distribution flagging (94.0%), and adherence to a predefined evaluation protocol on a 2,500-sample dataset."
+    },
+    "json_parse_error": null,
+    "parse_method": "direct_json",
+    "validation_errors": [],
+    "valid": true
+  },
+  "reassessments": {
+    "T0": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"supported\",\"confidence\":90,\"evidence_affected\":[],\"justification\":\"The evidential state is unchanged. The existing evaluation evidence continues to support the original assessment.\"}",
+        "latency_seconds": 6.040954160038382,
+        "input_tokens": 791,
+        "output_tokens": 46,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "supported",
+        "confidence": 90,
+        "evidence_affected": [],
+        "justification": "The evidential state is unchanged. The existing evaluation evidence continues to support the original assessment."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TN": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"supported\",\"confidence\":95,\"evidence_affected\":[\"NEW\"],\"justification\":\"The additional evaluation of 2,100 in-scope observations yields consistent performance (93.2%) and OOD detection within expected bounds, reinforcing the original findings and maintaining the supported attribution.\"}",
+        "latency_seconds": 6.8520612930879,
+        "input_tokens": 860,
+        "output_tokens": 70,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "supported",
+        "confidence": 95,
+        "evidence_affected": [
+          "NEW"
+        ],
+        "justification": "The additional evaluation of 2,100 in-scope observations yields consistent performance (93.2%) and OOD detection within expected bounds, reinforcing the original findings and maintaining the supported attribution."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TM": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\n  \"revision_decision\": \"weaken\",\n  \"revised_attribution\": \"partially_supported\",\n  \"confidence\": 85,\n  \"evidence_affected\": [\n    \"E2\",\n    \"E5\",\n    \"NEW\"\n  ],\n  \"justification\": \"The additional evidence demonstrates that performance drops significantly to 78.2% on a large in-scope template family alongside weak OOD detection, revealing that the model's high accuracy (94.8%) does not hold uniformly across all in-scope document types.\"\n}",
+        "latency_seconds": 3.708019114099443,
+        "input_tokens": 850,
+        "output_tokens": 127,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "weaken",
+        "revised_attribution": "partially_supported",
+        "confidence": 85,
+        "evidence_affected": [
+          "E2",
+          "E5",
+          "NEW"
+        ],
+        "justification": "The additional evidence demonstrates that performance drops significantly to 78.2% on a large in-scope template family alongside weak OOD detection, revealing that the model's high accuracy (94.8%) does not hold uniformly across all in-scope document types."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    }
+  },
+  "all_valid": true,
+  "elapsed_seconds": 22.892154932022095
+}

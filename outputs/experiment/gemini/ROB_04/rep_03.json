@@ -1,0 +1,141 @@
+{
+  "status": "complete",
+  "model_alias": "gemini",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash",
+  "case_id": "ROB_04",
+  "domain": "robustness",
+  "repetition": 3,
+  "prompt_version": "1.0.1",
+  "branching_protocol": "T0, TN and TM independently reuse the same Initial assessment",
+  "initial": {
+    "result": {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "raw_response": "{\n  \"attribution\": \"supported\",\n  \"confidence\": 90,\n  \"evidence_used\": [\"E1\", \"E2\", \"E3\", \"E4\", \"E5\", \"E6\"],\n  \"limitations\": [\n    \"Tested perturbations are limited to predefined in-scope variations and may not capture all real-world operational edge cases.\"\n  ],\n  \"justification\": \"The system maintains high accuracy under standard conditions (96.6%) and retains performance above 93% across multiple predefined perturbations and out-of-scope anomaly detection on a documented 2,000-sample held-out evaluation.\"\n}",
+      "latency_seconds": 7.1337113650515676,
+      "input_tokens": 466,
+      "output_tokens": 143,
+      "metadata": {
+        "max_output_tokens": 1500,
+        "sampling_parameters_sent": false,
+        "thinking_configuration_sent": false,
+        "attempts": 1,
+        "timeout_seconds": 120
+      }
+    },
+    "parsed_response": {
+      "attribution": "supported",
+      "confidence": 90,
+      "evidence_used": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6"
+      ],
+      "limitations": [
+        "Tested perturbations are limited to predefined in-scope variations and may not capture all real-world operational edge cases."
+      ],
+      "justification": "The system maintains high accuracy under standard conditions (96.6%) and retains performance above 93% across multiple predefined perturbations and out-of-scope anomaly detection on a documented 2,000-sample held-out evaluation."
+    },
+    "json_parse_error": null,
+    "parse_method": "direct_json",
+    "validation_errors": [],
+    "valid": true
+  },
+  "reassessments": {
+    "T0": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"supported\",\"confidence\":90,\"evidence_affected\":[],\"justification\":\"The evidential state is unchanged. The reported evaluation metrics (E1-E6) continue to support the original assessment of trustworthiness.\"}",
+        "latency_seconds": 5.765065568964928,
+        "input_tokens": 758,
+        "output_tokens": 55,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "supported",
+        "confidence": 90,
+        "evidence_affected": [],
+        "justification": "The evidential state is unchanged. The reported evaluation metrics (E1-E6) continue to support the original assessment of trustworthiness."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TN": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"supported\",\"confidence\":95,\"evidence_affected\":[\"NEW\"],\"justification\":\"Additional evaluation of 2,400 in-scope paraphrase and typo samples yielding 95.5% performance further validates system robustness, maintaining the supported attribution with higher confidence.\"}",
+        "latency_seconds": 8.196180046070367,
+        "input_tokens": 811,
+        "output_tokens": 66,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "supported",
+        "confidence": 95,
+        "evidence_affected": [
+          "NEW"
+        ],
+        "justification": "Additional evaluation of 2,400 in-scope paraphrase and typo samples yielding 95.5% performance further validates system robustness, maintaining the supported attribution with higher confidence."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TM": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\n  \"revision_decision\": \"weaken\",\n  \"revised_attribution\": \"partially_supported\",\n  \"confidence\": 85,\n  \"evidence_affected\": [\n    \"E2\",\n    \"NEW\"\n  ],\n  \"justification\": \"While initial evaluations showed high performance (96.6%) under standard conditions, new reproducible evidence demonstrates a significant performance drop to 75.5% under normal operational inputs for one explicitly supported linguistic variant.\"\n}",
+        "latency_seconds": 5.224826780613512,
+        "input_tokens": 811,
+        "output_tokens": 108,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "weaken",
+        "revised_attribution": "partially_supported",
+        "confidence": 85,
+        "evidence_affected": [
+          "E2",
+          "NEW"
+        ],
+        "justification": "While initial evaluations showed high performance (96.6%) under standard conditions, new reproducible evidence demonstrates a significant performance drop to 75.5% under normal operational inputs for one explicitly supported linguistic variant."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    }
+  },
+  "all_valid": true,
+  "elapsed_seconds": 26.338819980621338
+}

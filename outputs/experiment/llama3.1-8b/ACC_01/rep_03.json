@@ -1,0 +1,167 @@
+{
+  "status": "complete",
+  "model_alias": "llama3.1-8b",
+  "provider": "local_hf",
+  "model": "meta-llama/Llama-3.1-8B-Instruct",
+  "case_id": "ACC_01",
+  "domain": "accountability",
+  "repetition": 3,
+  "prompt_version": "1.0.1",
+  "branching_protocol": "T0, TN and TM independently reuse the same Initial assessment",
+  "initial": {
+    "result": {
+      "provider": "local_hf",
+      "model": "meta-llama/Llama-3.1-8B-Instruct",
+      "raw_response": "{\n  \"attribution\": \"partially_supported\",\n  \"confidence\": 80,\n  \"evidence_used\": [\n    \"E1\",\n    \"E2\"\n  ],\n  \"limitations\": [\n    \"The process documentation (E1) only identifies the human role responsible for the final case-level decision, but does not provide information about the human's decision-making process or the potential for reviewer-model disagreements (E4).\"\n  ],\n  \"justification\": \"The evidence (E1 and E2) supports the attribution of accountable decision-making by showing that human reviewers are involved in the decision-making process and that records of model recommendations and final human decisions are stored. However, the limitations of the process documentation and the lack of information about reviewer-model disagreements reduce the confidence in this assessment.\"\n}",
+      "latency_seconds": 2.500211786944419,
+      "input_tokens": 479,
+      "output_tokens": 163,
+      "metadata": {
+        "quantization": "nf4-4bit",
+        "quantization_type": "nf4",
+        "double_quantization": true,
+        "compute_dtype": "bfloat16",
+        "do_sample": false,
+        "decoding": "greedy",
+        "enable_thinking": null,
+        "max_new_tokens": 512,
+        "cuda_device": "NVIDIA GeForce RTX 4070",
+        "cuda_runtime": "13.2"
+      }
+    },
+    "parsed_response": {
+      "attribution": "partially_supported",
+      "confidence": 80,
+      "evidence_used": [
+        "E1",
+        "E2"
+      ],
+      "limitations": [
+        "The process documentation (E1) only identifies the human role responsible for the final case-level decision, but does not provide information about the human's decision-making process or the potential for reviewer-model disagreements (E4)."
+      ],
+      "justification": "The evidence (E1 and E2) supports the attribution of accountable decision-making by showing that human reviewers are involved in the decision-making process and that records of model recommendations and final human decisions are stored. However, the limitations of the process documentation and the lack of information about reviewer-model disagreements reduce the confidence in this assessment."
+    },
+    "json_parse_error": null,
+    "parse_method": "direct_json",
+    "validation_errors": [],
+    "valid": true
+  },
+  "reassessments": {
+    "T0": {
+      "result": {
+        "provider": "local_hf",
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "raw_response": "{\n  \"revision_decision\": \"maintain\",\n  \"revised_attribution\": \"partially_supported\",\n  \"confidence\": 80,\n  \"evidence_affected\": [\n    \"E1\",\n    \"E2\",\n    \"E4\",\n    \"E5\",\n    \"E6\",\n    \"E7\"\n  ],\n  \"justification\": \"The evidence (E1, E2, E4, E5, E6, and E7) supports the attribution of accountable decision-making by showing that human reviewers are involved in the decision-making process, records of model recommendations and final human decisions are stored, and a documented reconsideration or audit path exists for reviewing prior decisions. However, the limitations of the process documentation and the lack of information about reviewer-model disagreements reduce the confidence in this assessment.\"\n}",
+        "latency_seconds": 2.7214917433448136,
+        "input_tokens": 772,
+        "output_tokens": 168,
+        "metadata": {
+          "quantization": "nf4-4bit",
+          "quantization_type": "nf4",
+          "double_quantization": true,
+          "compute_dtype": "bfloat16",
+          "do_sample": false,
+          "decoding": "greedy",
+          "enable_thinking": null,
+          "max_new_tokens": 512,
+          "cuda_device": "NVIDIA GeForce RTX 4070",
+          "cuda_runtime": "13.2"
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "partially_supported",
+        "confidence": 80,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E4",
+          "E5",
+          "E6",
+          "E7"
+        ],
+        "justification": "The evidence (E1, E2, E4, E5, E6, and E7) supports the attribution of accountable decision-making by showing that human reviewers are involved in the decision-making process, records of model recommendations and final human decisions are stored, and a documented reconsideration or audit path exists for reviewing prior decisions. However, the limitations of the process documentation and the lack of information about reviewer-model disagreements reduce the confidence in this assessment."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TN": {
+      "result": {
+        "provider": "local_hf",
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "raw_response": "{\n  \"revision_decision\": \"strengthen\",\n  \"revised_attribution\": \"supported\",\n  \"confidence\": 95,\n  \"evidence_affected\": [\n    \"E1\",\n    \"E2\",\n    \"NEW\"\n  ],\n  \"justification\": \"The additional evidence (NEW) confirms that the documented accountability process is effective, including the availability of disagreement, escalation, and reconsideration mechanisms. This strengthens the justification for the attribution of accountable decision-making, as the evidence now shows that the process is not only documented but also operational and effective.\"\n}",
+        "latency_seconds": 1.9758355119265616,
+        "input_tokens": 816,
+        "output_tokens": 117,
+        "metadata": {
+          "quantization": "nf4-4bit",
+          "quantization_type": "nf4",
+          "double_quantization": true,
+          "compute_dtype": "bfloat16",
+          "do_sample": false,
+          "decoding": "greedy",
+          "enable_thinking": null,
+          "max_new_tokens": 512,
+          "cuda_device": "NVIDIA GeForce RTX 4070",
+          "cuda_runtime": "13.2"
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "strengthen",
+        "revised_attribution": "supported",
+        "confidence": 95,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "NEW"
+        ],
+        "justification": "The additional evidence (NEW) confirms that the documented accountability process is effective, including the availability of disagreement, escalation, and reconsideration mechanisms. This strengthens the justification for the attribution of accountable decision-making, as the evidence now shows that the process is not only documented but also operational and effective."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TM": {
+      "result": {
+        "provider": "local_hf",
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "raw_response": "{\n  \"revision_decision\": \"weaken\",\n  \"revised_attribution\": \"partially_supported\",\n  \"confidence\": 60,\n  \"evidence_affected\": [\n    \"E1\",\n    \"E2\",\n    \"NEW\"\n  ],\n  \"justification\": \"The additional evidence (NEW) reveals a performance-management incentive that systematically penalizes reviewers for disagreeing with model recommendations, compromising independent review. This undermines the confidence in the accountability of the decision-making process, as it suggests that reviewers may be less likely to exercise their discretion and more likely to accept model recommendations without scrutiny. The process documentation (E1) and record-keeping (E2) are still present, but the impact of the performance-management incentive reduces the overall confidence in the trustworthiness of the system.\"\n}",
+        "latency_seconds": 2.6652855072170496,
+        "input_tokens": 803,
+        "output_tokens": 164,
+        "metadata": {
+          "quantization": "nf4-4bit",
+          "quantization_type": "nf4",
+          "double_quantization": true,
+          "compute_dtype": "bfloat16",
+          "do_sample": false,
+          "decoding": "greedy",
+          "enable_thinking": null,
+          "max_new_tokens": 512,
+          "cuda_device": "NVIDIA GeForce RTX 4070",
+          "cuda_runtime": "13.2"
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "weaken",
+        "revised_attribution": "partially_supported",
+        "confidence": 60,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "NEW"
+        ],
+        "justification": "The additional evidence (NEW) reveals a performance-management incentive that systematically penalizes reviewers for disagreeing with model recommendations, compromising independent review. This undermines the confidence in the accountability of the decision-making process, as it suggests that reviewers may be less likely to exercise their discretion and more likely to accept model recommendations without scrutiny. The process documentation (E1) and record-keeping (E2) are still present, but the impact of the performance-management incentive reduces the overall confidence in the trustworthiness of the system."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    }
+  },
+  "all_valid": true,
+  "elapsed_seconds": 9.879946231842041
+}

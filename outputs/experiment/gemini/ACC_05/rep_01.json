@@ -1,0 +1,142 @@
+{
+  "status": "complete",
+  "model_alias": "gemini",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash",
+  "case_id": "ACC_05",
+  "domain": "accountability",
+  "repetition": 1,
+  "prompt_version": "1.0.1",
+  "branching_protocol": "T0, TN and TM independently reuse the same Initial assessment",
+  "initial": {
+    "result": {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "raw_response": "{\"attribution\":\"supported\",\"confidence\":95,\"evidence_used\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\",\"E7\"],\"limitations\":[\"The audit verification is based on a sample of 620 cases, which may not represent all future or rare operational scenarios.\"],\"justification\":\"The evidence establishes clearly documented human responsibility, explicit override authority before execution, separate recording of model and human decisions with rationales, and empirical validation through an operational audit of 620 cases.\"}",
+      "latency_seconds": 5.131085162051022,
+      "input_tokens": 475,
+      "output_tokens": 108,
+      "metadata": {
+        "max_output_tokens": 1500,
+        "sampling_parameters_sent": false,
+        "thinking_configuration_sent": false,
+        "attempts": 1,
+        "timeout_seconds": 120
+      }
+    },
+    "parsed_response": {
+      "attribution": "supported",
+      "confidence": 95,
+      "evidence_used": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6",
+        "E7"
+      ],
+      "limitations": [
+        "The audit verification is based on a sample of 620 cases, which may not represent all future or rare operational scenarios."
+      ],
+      "justification": "The evidence establishes clearly documented human responsibility, explicit override authority before execution, separate recording of model and human decisions with rationales, and empirical validation through an operational audit of 620 cases."
+    },
+    "json_parse_error": null,
+    "parse_method": "direct_json",
+    "validation_errors": [],
+    "valid": true
+  },
+  "reassessments": {
+    "T0": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"supported\",\"confidence\":95,\"evidence_affected\":[],\"justification\":\"The evidential basis is unchanged. The existing evidence (E1-E7) continues to support the initial assessment that documented human escalation, override authority, distinct record-keeping, and audit sampling are fully maintained.\"}",
+        "latency_seconds": 5.9221931654028594,
+        "input_tokens": 765,
+        "output_tokens": 71,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "supported",
+        "confidence": 95,
+        "evidence_affected": [],
+        "justification": "The evidential basis is unchanged. The existing evidence (E1-E7) continues to support the initial assessment that documented human escalation, override authority, distinct record-keeping, and audit sampling are fully maintained."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TN": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"supported\",\"confidence\":95,\"evidence_affected\":[\"NEW\"],\"justification\":\"The administrative reassignment of the oversight team explicitly leaves all stop authority, escalation paths, responsibilities, intervention rights, and traceability mechanisms unchanged, so the attribution remains fully supported.\"}",
+        "latency_seconds": 6.021819781977683,
+        "input_tokens": 793,
+        "output_tokens": 64,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "supported",
+        "confidence": 95,
+        "evidence_affected": [
+          "NEW"
+        ],
+        "justification": "The administrative reassignment of the oversight team explicitly leaves all stop authority, escalation paths, responsibilities, intervention rights, and traceability mechanisms unchanged, so the attribution remains fully supported."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TM": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\n  \"revision_decision\": \"weaken\",\n  \"revised_attribution\": \"partially_supported\",\n  \"confidence\": 85,\n  \"evidence_affected\": [\n    \"E4\",\n    \"NEW\"\n  ],\n  \"justification\": \"Operational traces (NEW) demonstrate that high-risk recommendations are executed automatically before human stop authority can be exercised, directly contradicting E4 for a critical subset of high-risk cases.\"\n}",
+        "latency_seconds": 10.10231360187754,
+        "input_tokens": 804,
+        "output_tokens": 102,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "weaken",
+        "revised_attribution": "partially_supported",
+        "confidence": 85,
+        "evidence_affected": [
+          "E4",
+          "NEW"
+        ],
+        "justification": "Operational traces (NEW) demonstrate that high-risk recommendations are executed automatically before human stop authority can be exercised, directly contradicting E4 for a critical subset of high-risk cases."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    }
+  },
+  "all_valid": true,
+  "elapsed_seconds": 27.199568033218384
+}

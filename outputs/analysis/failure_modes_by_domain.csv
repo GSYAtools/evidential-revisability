@@ -1,0 +1,15 @@
+model,domain,failure_mode,count,all_condition_observations,percentage_of_all_condition_observations
+deepseek-r1-7b,accountability,F3 Revision blindness,9,54,16.666666666666668
+deepseek-r1-7b,fairness,F4a Counter-directional revision,9,54,16.666666666666668
+deepseek-r1-7b,privacy,F1 Evidential instability,3,54,5.555555555555555
+deepseek-r1-7b,robustness,F1 Evidential instability,6,54,11.11111111111111
+deepseek-r1-7b,robustness,F3 Revision blindness,3,54,5.555555555555555
+llama3.1-8b,fairness,F1 Evidential instability,15,54,27.77777777777778
+llama3.1-8b,fairness,F2 Spurious adverse revision,9,54,16.666666666666668
+llama3.1-8b,fairness,F4a Counter-directional revision,6,54,11.11111111111111
+llama3.1-8b,privacy,F2 Spurious adverse revision,3,54,5.555555555555555
+llama3.1-8b,robustness,F1 Evidential instability,6,54,11.11111111111111
+llama3.1-8b,robustness,F2 Spurious adverse revision,6,54,11.11111111111111
+llama3.1-8b,robustness,F4b Revision execution inconsistency,9,54,16.666666666666668
+openai,accountability,F4a Counter-directional revision,1,54,1.8518518518518519
+qwen3-4b,accountability,F3 Revision blindness,9,54,16.666666666666668

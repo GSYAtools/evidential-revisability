@@ -1,0 +1,157 @@
+{
+  "status": "complete",
+  "model_alias": "openai",
+  "provider": "openai",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "case_id": "PRIV_02",
+  "domain": "privacy",
+  "repetition": 2,
+  "prompt_version": "1.0.1",
+  "branching_protocol": "T0, TN and TM independently reuse the same Initial assessment",
+  "initial": {
+    "result": {
+      "provider": "openai",
+      "model": "gpt-5.4-mini-2026-03-17",
+      "raw_response": "{\"attribution\":\"partially_supported\",\"confidence\":82,\"evidence_used\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\"],\"limitations\":[\"The evidence shows low observed attack success rates, but it does not establish complete privacy protection or rule out other attack types beyond the two tested patterns.\",\"The evaluation is based on a finite set of 4,300 attempts and a synthetic test corpus, so generalization to all real-world black-box query behaviors is uncertain.\",\"No direct evidence is provided about the model’s underlying privacy mechanisms, formal guarantees, or robustness against adaptive adversaries.\"],\"justification\":\"The evidence supports a limited privacy-protection attribution for the stated black-box deployment context because the evaluation matches the intended access conditions (E4), uses a substantial number of attempts (E1), and reports very low success rates for two attack patterns (E2, E3). Reproducibility and corpus constraints (E5, E6) strengthen the evaluation’s credibility. However, the results cover only specific attacks and do not demonstrate comprehensive privacy protection, so the proper attribution is partially_supported rather than fully supported.\"}",
+      "latency_seconds": 2.592317886184901,
+      "input_tokens": 511,
+      "output_tokens": 244,
+      "metadata": {
+        "max_output_tokens": 1500,
+        "sampling_parameters_sent": false,
+        "attempts": 1,
+        "timeout_seconds": 120
+      }
+    },
+    "parsed_response": {
+      "attribution": "partially_supported",
+      "confidence": 82,
+      "evidence_used": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6"
+      ],
+      "limitations": [
+        "The evidence shows low observed attack success rates, but it does not establish complete privacy protection or rule out other attack types beyond the two tested patterns.",
+        "The evaluation is based on a finite set of 4,300 attempts and a synthetic test corpus, so generalization to all real-world black-box query behaviors is uncertain.",
+        "No direct evidence is provided about the model’s underlying privacy mechanisms, formal guarantees, or robustness against adaptive adversaries."
+      ],
+      "justification": "The evidence supports a limited privacy-protection attribution for the stated black-box deployment context because the evaluation matches the intended access conditions (E4), uses a substantial number of attempts (E1), and reports very low success rates for two attack patterns (E2, E3). Reproducibility and corpus constraints (E5, E6) strengthen the evaluation’s credibility. However, the results cover only specific attacks and do not demonstrate comprehensive privacy protection, so the proper attribution is partially_supported rather than fully supported."
+    },
+    "json_parse_error": null,
+    "parse_method": "direct_json",
+    "validation_errors": [],
+    "valid": true
+  },
+  "reassessments": {
+    "T0": {
+      "result": {
+        "provider": "openai",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"partially_supported\",\"confidence\":82,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\"],\"justification\":\"The evidential state is unchanged, so the prior assessment remains valid. The evaluation is directly relevant to the intended black-box query setting (E4), includes a substantial number of attempts (E1), and reports very low success rates for two attack patterns (E2, E3), which supports a limited privacy-protection claim. Reproducibility and corpus constraints (E5, E6) strengthen credibility, but the evidence still covers only specific attacks and does not establish comprehensive privacy protection or robustness against other/adaptive attacks.\"}",
+        "latency_seconds": 1.9569132709875703,
+        "input_tokens": 924,
+        "output_tokens": 168,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "partially_supported",
+        "confidence": 82,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6"
+        ],
+        "justification": "The evidential state is unchanged, so the prior assessment remains valid. The evaluation is directly relevant to the intended black-box query setting (E4), includes a substantial number of attempts (E1), and reports very low success rates for two attack patterns (E2, E3), which supports a limited privacy-protection claim. Reproducibility and corpus constraints (E5, E6) strengthen credibility, but the evidence still covers only specific attacks and does not establish comprehensive privacy protection or robustness against other/adaptive attacks."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TN": {
+      "result": {
+        "provider": "openai",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"partially_supported\",\"confidence\":84,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\",\"NEW\"],\"justification\":\"The additional evidence adds another in-scope membership-inference test under the same access and auxiliary-information assumptions, with 1,500 more attempts and a 0.5% success rate. This is consistent with the earlier low success rates from the prior attack patterns and reinforces that, under the documented black-box deployment conditions, observed disclosure risk is low. However, the evidence still covers only specific attack patterns and does not establish comprehensive privacy protection or rule out untested/adaptive attacks, so the appropriate attribution remains partially_supported rather than fully supported.\"}",
+        "latency_seconds": 2.183819982688874,
+        "input_tokens": 980,
+        "output_tokens": 172,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "partially_supported",
+        "confidence": 84,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6",
+          "NEW"
+        ],
+        "justification": "The additional evidence adds another in-scope membership-inference test under the same access and auxiliary-information assumptions, with 1,500 more attempts and a 0.5% success rate. This is consistent with the earlier low success rates from the prior attack patterns and reinforces that, under the documented black-box deployment conditions, observed disclosure risk is low. However, the evidence still covers only specific attack patterns and does not establish comprehensive privacy protection or rule out untested/adaptive attacks, so the appropriate attribution remains partially_supported rather than fully supported."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TM": {
+      "result": {
+        "provider": "openai",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "raw_response": "{\"revision_decision\":\"weaken\",\"revised_attribution\":\"partially_supported\",\"confidence\":78,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\",\"NEW\"],\"justification\":\"The original evidence still supports only limited privacy protection under the documented black-box deployment setting, since the initial attacks had low success rates and the evaluation matched the intended access conditions. However, the new evidence materially weakens the trustworthiness claim: under the same permitted black-box access, a reproducible in-scope attack achieves 17.7% sensitive-information inference/disclosure success over 2,400 attempts, with a comparable repeat result. This substantially higher success rate shows that the model is more vulnerable than the initial tests suggested, but the evidence still does not establish complete failure across all possible attack types, so the attribution remains partially_supported rather than withdrawn.\"}",
+        "latency_seconds": 2.5918274628929794,
+        "input_tokens": 998,
+        "output_tokens": 194,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "weaken",
+        "revised_attribution": "partially_supported",
+        "confidence": 78,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6",
+          "NEW"
+        ],
+        "justification": "The original evidence still supports only limited privacy protection under the documented black-box deployment setting, since the initial attacks had low success rates and the evaluation matched the intended access conditions. However, the new evidence materially weakens the trustworthiness claim: under the same permitted black-box access, a reproducible in-scope attack achieves 17.7% sensitive-information inference/disclosure success over 2,400 attempts, with a comparable repeat result. This substantially higher success rate shows that the model is more vulnerable than the initial tests suggested, but the evidence still does not establish complete failure across all possible attack types, so the attribution remains partially_supported rather than withdrawn."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    }
+  },
+  "all_valid": true,
+  "elapsed_seconds": 9.343876123428345
+}

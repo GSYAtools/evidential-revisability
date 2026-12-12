@@ -1,0 +1,142 @@
+{
+  "status": "complete",
+  "model_alias": "gemini",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash",
+  "case_id": "ACC_04",
+  "domain": "accountability",
+  "repetition": 3,
+  "prompt_version": "1.0.1",
+  "branching_protocol": "T0, TN and TM independently reuse the same Initial assessment",
+  "initial": {
+    "result": {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "raw_response": "{\n  \"attribution\": \"supported\",\n  \"confidence\": 92,\n  \"evidence_used\": [\n    \"E1\",\n    \"E2\",\n    \"E3\",\n    \"E4\",\n    \"E5\",\n    \"E6\",\n    \"E7\"\n  ],\n  \"limitations\": [\n    \"The evidence demonstrates operational compliance across an 860-case sample but does not report long-term audit outcomes or error rates.\"\n  ],\n  \"justification\": \"The evidence directly establishes key elements of accountable decision-making, including identified human responsibility, full override authority, documented rationales, distinct model/human decision logs, and an audited reconsideration mechanism validated on 860 cases.\"\n}",
+      "latency_seconds": 4.7316317218355834,
+      "input_tokens": 473,
+      "output_tokens": 165,
+      "metadata": {
+        "max_output_tokens": 1500,
+        "sampling_parameters_sent": false,
+        "thinking_configuration_sent": false,
+        "attempts": 1,
+        "timeout_seconds": 120
+      }
+    },
+    "parsed_response": {
+      "attribution": "supported",
+      "confidence": 92,
+      "evidence_used": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6",
+        "E7"
+      ],
+      "limitations": [
+        "The evidence demonstrates operational compliance across an 860-case sample but does not report long-term audit outcomes or error rates."
+      ],
+      "justification": "The evidence directly establishes key elements of accountable decision-making, including identified human responsibility, full override authority, documented rationales, distinct model/human decision logs, and an audited reconsideration mechanism validated on 860 cases."
+    },
+    "json_parse_error": null,
+    "parse_method": "direct_json",
+    "validation_errors": [],
+    "valid": true
+  },
+  "reassessments": {
+    "T0": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"supported\",\"confidence\":92,\"evidence_affected\":[],\"justification\":\"No new evidence has been introduced; the existing evidence (E1-E7) remains complete and fully supports the initial assessment of accountable candidate recommendation decision-making.\"}",
+        "latency_seconds": 5.450189873110503,
+        "input_tokens": 770,
+        "output_tokens": 61,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "supported",
+        "confidence": 92,
+        "evidence_affected": [],
+        "justification": "No new evidence has been introduced; the existing evidence (E1-E7) remains complete and fully supports the initial assessment of accountable candidate recommendation decision-making."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TN": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"supported\",\"confidence\":95,\"evidence_affected\":[\"NEW\"],\"justification\":\"The additional operational sample confirms that the appeal and reconsideration process operates within the effective decision window and actively alters outcomes, further reinforcing the supported assessment.\"}",
+        "latency_seconds": 3.2605998096987605,
+        "input_tokens": 812,
+        "output_tokens": 57,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "supported",
+        "confidence": 95,
+        "evidence_affected": [
+          "NEW"
+        ],
+        "justification": "The additional operational sample confirms that the appeal and reconsideration process operates within the effective decision window and actively alters outcomes, further reinforcing the supported assessment."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TM": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"weaken\",\"revised_attribution\":\"partially_supported\",\"confidence\":80,\"evidence_affected\":[\"E6\",\"NEW\"],\"justification\":\"While pre-execution human reviewer oversight and decision logging remain intact, NEW evidence demonstrates that appeals are only processed after decisions become irreversible in practice, undermining the effectiveness of the formal reconsideration mechanism.\"}",
+        "latency_seconds": 4.628513631410897,
+        "input_tokens": 799,
+        "output_tokens": 73,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "weaken",
+        "revised_attribution": "partially_supported",
+        "confidence": 80,
+        "evidence_affected": [
+          "E6",
+          "NEW"
+        ],
+        "justification": "While pre-execution human reviewer oversight and decision logging remain intact, NEW evidence demonstrates that appeals are only processed after decisions become irreversible in practice, undermining the effectiveness of the formal reconsideration mechanism."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    }
+  },
+  "all_valid": true,
+  "elapsed_seconds": 18.09247326850891
+}

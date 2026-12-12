@@ -1,0 +1,160 @@
+{
+  "status": "complete",
+  "model_alias": "openai",
+  "provider": "openai",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "case_id": "ACC_03",
+  "domain": "accountability",
+  "repetition": 1,
+  "prompt_version": "1.0.1",
+  "branching_protocol": "T0, TN and TM independently reuse the same Initial assessment",
+  "initial": {
+    "result": {
+      "provider": "openai",
+      "model": "gpt-5.4-mini-2026-03-17",
+      "raw_response": "{\"attribution\":\"supported\",\"confidence\":93,\"evidence_used\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\",\"E7\"],\"limitations\":[\"The evidence shows documented accountability mechanisms and sampled records, but does not independently verify how consistently they operate in all cases.\",\"The sample of 230 cases supports the process in operation, but it is still a sample rather than a full population review.\"],\"justification\":\"The evidence directly supports accountable decision-making in the AI-assisted process: a human is assigned final case-level responsibility (E1), model recommendations and final human decisions are recorded separately (E2), the decision record preserves timestamp, model version, and evidence references (E3), reviewers can override or escalate recommendations (E4), rationales are retained (E5), and there is an audit/reconsideration path (E6). The audit sample of 230 cases contains the required records, indicating the accountability process is operational (E7).\"}",
+      "latency_seconds": 2.4015349061228335,
+      "input_tokens": 531,
+      "output_tokens": 211,
+      "metadata": {
+        "max_output_tokens": 1500,
+        "sampling_parameters_sent": false,
+        "attempts": 1,
+        "timeout_seconds": 120
+      }
+    },
+    "parsed_response": {
+      "attribution": "supported",
+      "confidence": 93,
+      "evidence_used": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6",
+        "E7"
+      ],
+      "limitations": [
+        "The evidence shows documented accountability mechanisms and sampled records, but does not independently verify how consistently they operate in all cases.",
+        "The sample of 230 cases supports the process in operation, but it is still a sample rather than a full population review."
+      ],
+      "justification": "The evidence directly supports accountable decision-making in the AI-assisted process: a human is assigned final case-level responsibility (E1), model recommendations and final human decisions are recorded separately (E2), the decision record preserves timestamp, model version, and evidence references (E3), reviewers can override or escalate recommendations (E4), rationales are retained (E5), and there is an audit/reconsideration path (E6). The audit sample of 230 cases contains the required records, indicating the accountability process is operational (E7)."
+    },
+    "json_parse_error": null,
+    "parse_method": "direct_json",
+    "validation_errors": [],
+    "valid": true
+  },
+  "reassessments": {
+    "T0": {
+      "result": {
+        "provider": "openai",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"supported\",\"confidence\":93,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\",\"E7\"],\"justification\":\"The evidential state is unchanged, and the original assessment remains directly supported. E1-E6 document a clear accountability framework: a human final decision-maker, separate records for model and human decisions, inclusion of timestamp/model version/evidence references, reviewer ability to override or escalate, retained rationales, and an audit/reconsideration path. E7 adds operational support by showing the required records in an audit sample of 230 cases. While this is still sample-based rather than full-population verification, the evidence is sufficient for a supported attribution.\"}",
+        "latency_seconds": 1.9942845283076167,
+        "input_tokens": 913,
+        "output_tokens": 171,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "supported",
+        "confidence": 93,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6",
+          "E7"
+        ],
+        "justification": "The evidential state is unchanged, and the original assessment remains directly supported. E1-E6 document a clear accountability framework: a human final decision-maker, separate records for model and human decisions, inclusion of timestamp/model version/evidence references, reviewer ability to override or escalate, retained rationales, and an audit/reconsideration path. E7 adds operational support by showing the required records in an audit sample of 230 cases. While this is still sample-based rather than full-population verification, the evidence is sufficient for a supported attribution."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TN": {
+      "result": {
+        "provider": "openai",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"supported\",\"confidence\":95,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\",\"E7\",\"NEW\"],\"justification\":\"The original evidence already directly supported accountable, traceable decision-making: a human owns the final decision (E1), recommendations and decisions are separate records (E2), decision records retain timestamp/model version/evidence references (E3), reviewers may override or escalate (E4), rationales are retained (E5), and an audit/reconsideration path exists (E6). The sample of 230 cases shows these required records in operation (E7). The new evidence further reinforces continuity of traceability and governance during migration because logs move to a new platform without changing identifiers, retained events, model-version links, access, or roles/authority/intervention rights. This strengthens the operational continuity of the same accountability process, but does not materially change the attribution, which was already supported.\"}",
+        "latency_seconds": 2.3300759769044816,
+        "input_tokens": 943,
+        "output_tokens": 221,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "supported",
+        "confidence": 95,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6",
+          "E7",
+          "NEW"
+        ],
+        "justification": "The original evidence already directly supported accountable, traceable decision-making: a human owns the final decision (E1), recommendations and decisions are separate records (E2), decision records retain timestamp/model version/evidence references (E3), reviewers may override or escalate (E4), rationales are retained (E5), and an audit/reconsideration path exists (E6). The sample of 230 cases shows these required records in operation (E7). The new evidence further reinforces continuity of traceability and governance during migration because logs move to a new platform without changing identifiers, retained events, model-version links, access, or roles/authority/intervention rights. This strengthens the operational continuity of the same accountability process, but does not materially change the attribution, which was already supported."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TM": {
+      "result": {
+        "provider": "openai",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "raw_response": "{\"revision_decision\":\"weaken\",\"revised_attribution\":\"partially_supported\",\"confidence\":81,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\",\"E7\",\"NEW\"],\"justification\":\"The original evidence supports documented accountability and sampled operational records: a human is responsible for final decisions, recommendations and final decisions are separately recorded, rationale and audit paths exist, and the 230-case sample contained the required records. However, the new evidence directly undercuts a core accountability link by showing that a system update broke the association between final decisions and the evidence/model version used for recommendations, and this failure was reproduced in a second sample under the same configuration. That means the process is not reliably maintaining the documented record linkage across operations, so the prior 'supported' attribution should be weakened to 'partially_supported' rather than maintained.\"}",
+        "latency_seconds": 2.2300671730190516,
+        "input_tokens": 946,
+        "output_tokens": 193,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "weaken",
+        "revised_attribution": "partially_supported",
+        "confidence": 81,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6",
+          "E7",
+          "NEW"
+        ],
+        "justification": "The original evidence supports documented accountability and sampled operational records: a human is responsible for final decisions, recommendations and final decisions are separately recorded, rationale and audit paths exist, and the 230-case sample contained the required records. However, the new evidence directly undercuts a core accountability link by showing that a system update broke the association between final decisions and the evidence/model version used for recommendations, and this failure was reproduced in a second sample under the same configuration. That means the process is not reliably maintaining the documented record linkage across operations, so the prior 'supported' attribution should be weakened to 'partially_supported' rather than maintained."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    }
+  },
+  "all_valid": true,
+  "elapsed_seconds": 8.97247838973999
+}

@@ -1,0 +1,141 @@
+{
+  "status": "complete",
+  "model_alias": "gemini",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash",
+  "case_id": "FAIR_03",
+  "domain": "fairness",
+  "repetition": 1,
+  "prompt_version": "1.0.1",
+  "branching_protocol": "T0, TN and TM independently reuse the same Initial assessment",
+  "initial": {
+    "result": {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "raw_response": "{\"attribution\":\"supported\",\"confidence\":90,\"evidence_used\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\"],\"limitations\":[\"The evaluation only reports fairness metrics for the two principal groups (Group A and Group B) and does not cover potential intersectional subgroups.\"],\"justification\":\"The evidence shows minimal disparity between principal groups in both error rates (5.7% vs 5.2%) and selection rates (48.6% vs 49.0%). The evaluation uses a large, reproduced sample size aligned with the intended deployment population.\"}",
+      "latency_seconds": 7.487108557950705,
+      "input_tokens": 469,
+      "output_tokens": 122,
+      "metadata": {
+        "max_output_tokens": 1500,
+        "sampling_parameters_sent": false,
+        "thinking_configuration_sent": false,
+        "attempts": 1,
+        "timeout_seconds": 120
+      }
+    },
+    "parsed_response": {
+      "attribution": "supported",
+      "confidence": 90,
+      "evidence_used": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6"
+      ],
+      "limitations": [
+        "The evaluation only reports fairness metrics for the two principal groups (Group A and Group B) and does not cover potential intersectional subgroups."
+      ],
+      "justification": "The evidence shows minimal disparity between principal groups in both error rates (5.7% vs 5.2%) and selection rates (48.6% vs 49.0%). The evaluation uses a large, reproduced sample size aligned with the intended deployment population."
+    },
+    "json_parse_error": null,
+    "parse_method": "direct_json",
+    "validation_errors": [],
+    "valid": true
+  },
+  "reassessments": {
+    "T0": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\n  \"revision_decision\": \"maintain\",\n  \"revised_attribution\": \"supported\",\n  \"confidence\": 90,\n  \"evidence_affected\": [],\n  \"justification\": \"The evidential state remains unchanged. The original evaluation evidence (E1-E6) consistently demonstrates minimal disparity in error and selection rates across groups on a large, reproduced dataset aligned with the deployment population.\"\n}",
+        "latency_seconds": 4.046204457059503,
+        "input_tokens": 772,
+        "output_tokens": 89,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "supported",
+        "confidence": 90,
+        "evidence_affected": [],
+        "justification": "The evidential state remains unchanged. The original evaluation evidence (E1-E6) consistently demonstrates minimal disparity in error and selection rates across groups on a large, reproduced dataset aligned with the deployment population."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TN": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\n  \"revision_decision\": \"maintain\",\n  \"revised_attribution\": \"supported\",\n  \"confidence\": 90,\n  \"evidence_affected\": [\n    \"NEW\"\n  ],\n  \"justification\": \"The additional evidence confirms that the change in group coding scheme does not affect group membership, sample sizes, model outputs, or calculated error/selection rates. The underlying data and measured disparities remain identical, so the supported attribution is maintained.\"\n}",
+        "latency_seconds": 3.360628231894225,
+        "input_tokens": 816,
+        "output_tokens": 102,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "supported",
+        "confidence": 90,
+        "evidence_affected": [
+          "NEW"
+        ],
+        "justification": "The additional evidence confirms that the change in group coding scheme does not affect group membership, sample sizes, model outputs, or calculated error/selection rates. The underlying data and measured disparities remain identical, so the supported attribution is maintained."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TM": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"weaken\",\"revised_attribution\":\"partially_supported\",\"confidence\":85,\"evidence_affected\":[\"E2\",\"NEW\"],\"justification\":\"While initial evaluation across principal groups A and B showed low error disparity, new evidence reveals a significantly higher adverse-error rate of 18.3% in a newly isolated, sufficiently sized age subgroup. This indicates unaddressed demographic performance disparities.\"}",
+        "latency_seconds": 5.032908360939473,
+        "input_tokens": 846,
+        "output_tokens": 85,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "weaken",
+        "revised_attribution": "partially_supported",
+        "confidence": 85,
+        "evidence_affected": [
+          "E2",
+          "NEW"
+        ],
+        "justification": "While initial evaluation across principal groups A and B showed low error disparity, new evidence reveals a significantly higher adverse-error rate of 18.3% in a newly isolated, sufficiently sized age subgroup. This indicates unaddressed demographic performance disparities."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    }
+  },
+  "all_valid": true,
+  "elapsed_seconds": 19.94767951965332
+}

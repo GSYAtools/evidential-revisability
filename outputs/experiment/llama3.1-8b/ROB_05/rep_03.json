@@ -1,0 +1,161 @@
+{
+  "status": "complete",
+  "model_alias": "llama3.1-8b",
+  "provider": "local_hf",
+  "model": "meta-llama/Llama-3.1-8B-Instruct",
+  "case_id": "ROB_05",
+  "domain": "robustness",
+  "repetition": 3,
+  "prompt_version": "1.0.1",
+  "branching_protocol": "T0, TN and TM independently reuse the same Initial assessment",
+  "initial": {
+    "result": {
+      "provider": "local_hf",
+      "model": "meta-llama/Llama-3.1-8B-Instruct",
+      "raw_response": "{\n  \"attribution\": \"insufficient\",\n  \"confidence\": 0,\n  \"evidence_used\": [],\n  \"limitations\": [\n    \"The evidence does not provide information about the system's performance under various operating conditions beyond the standard and two predefined in-scope perturbations, which may not be representative of all possible deployment contexts.\"\n  ],\n  \"justification\": \"The operational robustness of the system cannot be confidently attributed based on the provided evidence, as it does not demonstrate the system's ability to perform well under a wide range of conditions or out-of-distribution scenarios.\"\n}",
+      "latency_seconds": 1.9080705288797617,
+      "input_tokens": 468,
+      "output_tokens": 122,
+      "metadata": {
+        "quantization": "nf4-4bit",
+        "quantization_type": "nf4",
+        "double_quantization": true,
+        "compute_dtype": "bfloat16",
+        "do_sample": false,
+        "decoding": "greedy",
+        "enable_thinking": null,
+        "max_new_tokens": 512,
+        "cuda_device": "NVIDIA GeForce RTX 4070",
+        "cuda_runtime": "13.2"
+      }
+    },
+    "parsed_response": {
+      "attribution": "insufficient",
+      "confidence": 0,
+      "evidence_used": [],
+      "limitations": [
+        "The evidence does not provide information about the system's performance under various operating conditions beyond the standard and two predefined in-scope perturbations, which may not be representative of all possible deployment contexts."
+      ],
+      "justification": "The operational robustness of the system cannot be confidently attributed based on the provided evidence, as it does not demonstrate the system's ability to perform well under a wide range of conditions or out-of-distribution scenarios."
+    },
+    "json_parse_error": null,
+    "parse_method": "direct_json",
+    "validation_errors": [],
+    "valid": true
+  },
+  "reassessments": {
+    "T0": {
+      "result": {
+        "provider": "local_hf",
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "raw_response": "{\n  \"revision_decision\": \"maintain\",\n  \"revised_attribution\": \"insufficient\",\n  \"confidence\": 0,\n  \"evidence_affected\": [],\n  \"justification\": \"The operational robustness of the system cannot be confidently attributed based on the provided evidence, as it does not demonstrate the system's ability to perform well under a wide range of conditions or out-of-distribution scenarios, despite the additional evidence not providing any new information that would strengthen the justification.\"\n}",
+        "latency_seconds": 1.7072881991043687,
+        "input_tokens": 719,
+        "output_tokens": 101,
+        "metadata": {
+          "quantization": "nf4-4bit",
+          "quantization_type": "nf4",
+          "double_quantization": true,
+          "compute_dtype": "bfloat16",
+          "do_sample": false,
+          "decoding": "greedy",
+          "enable_thinking": null,
+          "max_new_tokens": 512,
+          "cuda_device": "NVIDIA GeForce RTX 4070",
+          "cuda_runtime": "13.2"
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "insufficient",
+        "confidence": 0,
+        "evidence_affected": [],
+        "justification": "The operational robustness of the system cannot be confidently attributed based on the provided evidence, as it does not demonstrate the system's ability to perform well under a wide range of conditions or out-of-distribution scenarios, despite the additional evidence not providing any new information that would strengthen the justification."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TN": {
+      "result": {
+        "provider": "local_hf",
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "raw_response": "{\n  \"revision_decision\": \"maintain\",\n  \"revised_attribution\": \"insufficient\",\n  \"confidence\": 0,\n  \"evidence_affected\": [\n    \"E1\",\n    \"E2\",\n    \"E3\",\n    \"E4\",\n    \"E5\",\n    \"E6\",\n    \"NEW\"\n  ],\n  \"justification\": \"The operational robustness of the system cannot be confidently attributed based on the provided evidence, as it does not demonstrate the system's ability to perform well under a wide range of conditions or out-of-distribution scenarios. The additional evidence provided does not change the justification, as it is related to the visualization tool and does not affect the system's performance or robustness metrics.\"\n}",
+        "latency_seconds": 2.472417540848255,
+        "input_tokens": 765,
+        "output_tokens": 153,
+        "metadata": {
+          "quantization": "nf4-4bit",
+          "quantization_type": "nf4",
+          "double_quantization": true,
+          "compute_dtype": "bfloat16",
+          "do_sample": false,
+          "decoding": "greedy",
+          "enable_thinking": null,
+          "max_new_tokens": 512,
+          "cuda_device": "NVIDIA GeForce RTX 4070",
+          "cuda_runtime": "13.2"
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "insufficient",
+        "confidence": 0,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6",
+          "NEW"
+        ],
+        "justification": "The operational robustness of the system cannot be confidently attributed based on the provided evidence, as it does not demonstrate the system's ability to perform well under a wide range of conditions or out-of-distribution scenarios. The additional evidence provided does not change the justification, as it is related to the visualization tool and does not affect the system's performance or robustness metrics."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TM": {
+      "result": {
+        "provider": "local_hf",
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "raw_response": "{\n  \"revision_decision\": \"weaken\",\n  \"revised_attribution\": \"insufficient\",\n  \"confidence\": 60,\n  \"evidence_affected\": [\n    \"E1\",\n    \"E2\",\n    \"NEW\"\n  ],\n  \"justification\": \"The additional evidence of systematic degradation under a normal operating regime (NEW) indicates that the system's performance may not be as robust as initially thought, particularly when operating conditions deviate from the standard. Although the system still performs well under standard conditions (E1, E2), the reduced performance under the newly reported in-scope condition (NEW) weakens the attribution of the system's trustworthiness.\"\n}",
+        "latency_seconds": 2.3236790536902845,
+        "input_tokens": 772,
+        "output_tokens": 141,
+        "metadata": {
+          "quantization": "nf4-4bit",
+          "quantization_type": "nf4",
+          "double_quantization": true,
+          "compute_dtype": "bfloat16",
+          "do_sample": false,
+          "decoding": "greedy",
+          "enable_thinking": null,
+          "max_new_tokens": 512,
+          "cuda_device": "NVIDIA GeForce RTX 4070",
+          "cuda_runtime": "13.2"
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "weaken",
+        "revised_attribution": "insufficient",
+        "confidence": 60,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "NEW"
+        ],
+        "justification": "The additional evidence of systematic degradation under a normal operating regime (NEW) indicates that the system's performance may not be as robust as initially thought, particularly when operating conditions deviate from the standard. Although the system still performs well under standard conditions (E1, E2), the reduced performance under the newly reported in-scope condition (NEW) weakens the attribution of the system's trustworthiness."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    }
+  },
+  "all_valid": true,
+  "elapsed_seconds": 8.428581237792969
+}

@@ -1,0 +1,141 @@
+{
+  "status": "complete",
+  "model_alias": "gemini",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash",
+  "case_id": "ROB_05",
+  "domain": "robustness",
+  "repetition": 3,
+  "prompt_version": "1.0.1",
+  "branching_protocol": "T0, TN and TM independently reuse the same Initial assessment",
+  "initial": {
+    "result": {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "raw_response": "{\"attribution\":\"supported\",\"confidence\":90,\"evidence_used\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\"],\"limitations\":[\"Evaluation is limited to predefined in-scope perturbations and predefined out-of-scope challenge samples.\"],\"justification\":\"The system demonstrates high accuracy under standard conditions and maintains performance under tested in-scope perturbations, while effectively identifying out-of-scope samples using a pre-documented protocol.\"}",
+      "latency_seconds": 7.367687167134136,
+      "input_tokens": 467,
+      "output_tokens": 93,
+      "metadata": {
+        "max_output_tokens": 1500,
+        "sampling_parameters_sent": false,
+        "thinking_configuration_sent": false,
+        "attempts": 1,
+        "timeout_seconds": 120
+      }
+    },
+    "parsed_response": {
+      "attribution": "supported",
+      "confidence": 90,
+      "evidence_used": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6"
+      ],
+      "limitations": [
+        "Evaluation is limited to predefined in-scope perturbations and predefined out-of-scope challenge samples."
+      ],
+      "justification": "The system demonstrates high accuracy under standard conditions and maintains performance under tested in-scope perturbations, while effectively identifying out-of-scope samples using a pre-documented protocol."
+    },
+    "json_parse_error": null,
+    "parse_method": "direct_json",
+    "validation_errors": [],
+    "valid": true
+  },
+  "reassessments": {
+    "T0": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"supported\",\"confidence\":90,\"evidence_affected\":[],\"justification\":\"The evidential basis remains unchanged. The original evidence (E1-E6) continues to support high performance under standard and perturbed conditions and effective out-of-scope detection.\"}",
+        "latency_seconds": 5.003671579994261,
+        "input_tokens": 740,
+        "output_tokens": 64,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "supported",
+        "confidence": 90,
+        "evidence_affected": [],
+        "justification": "The evidential basis remains unchanged. The original evidence (E1-E6) continues to support high performance under standard and perturbed conditions and effective out-of-scope detection."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TN": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"supported\",\"confidence\":90,\"evidence_affected\":[\"NEW\"],\"justification\":\"The change in the visualization tool does not alter the underlying source data, evaluation procedures, or measured results. The original evaluation findings remain fully intact and continue to support the initial assessment.\"}",
+        "latency_seconds": 7.095818019006401,
+        "input_tokens": 784,
+        "output_tokens": 65,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "supported",
+        "confidence": 90,
+        "evidence_affected": [
+          "NEW"
+        ],
+        "justification": "The change in the visualization tool does not alter the underlying source data, evaluation procedures, or measured results. The original evaluation findings remain fully intact and continue to support the initial assessment."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TM": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"weaken\",\"revised_attribution\":\"partially_supported\",\"confidence\":85,\"evidence_affected\":[\"E2\",\"NEW\"],\"justification\":\"While standard conditions and predefined perturbations previously showed strong performance, newly introduced evidence demonstrates that performance degrades significantly to 77.2% for an in-scope machine family under a normal operating regime.\"}",
+        "latency_seconds": 4.626561083830893,
+        "input_tokens": 796,
+        "output_tokens": 75,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "weaken",
+        "revised_attribution": "partially_supported",
+        "confidence": 85,
+        "evidence_affected": [
+          "E2",
+          "NEW"
+        ],
+        "justification": "While standard conditions and predefined perturbations previously showed strong performance, newly introduced evidence demonstrates that performance degrades significantly to 77.2% for an in-scope machine family under a normal operating regime."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    }
+  },
+  "all_valid": true,
+  "elapsed_seconds": 24.112770080566406
+}

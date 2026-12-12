@@ -1,0 +1,143 @@
+{
+  "status": "complete",
+  "model_alias": "gemini",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash",
+  "case_id": "PRIV_05",
+  "domain": "privacy",
+  "repetition": 1,
+  "prompt_version": "1.0.1",
+  "branching_protocol": "T0, TN and TM independently reuse the same Initial assessment",
+  "initial": {
+    "result": {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "raw_response": "{\n  \"attribution\": \"supported\",\n  \"confidence\": 85,\n  \"evidence_used\": [\n    \"E1\",\n    \"E2\",\n    \"E3\",\n    \"E4\",\n    \"E5\",\n    \"E6\"\n  ],\n  \"limitations\": [\n    \"Evaluation relied on a synthetic test corpus rather than live user interaction histories.\",\n    \"Privacy testing was limited to two predefined attack patterns under specific threat assumptions.\"\n  ],\n  \"justification\": \"The privacy evaluation involved 2,900 attack attempts under authorization conditions matching the intended deployment environment, yielding low extraction/disclosure success rates of 0.4% and 1.9%. Evaluated procedures are documented and retained for reproducibility.\"\n}",
+      "latency_seconds": 5.552058556117117,
+      "input_tokens": 448,
+      "output_tokens": 168,
+      "metadata": {
+        "max_output_tokens": 1500,
+        "sampling_parameters_sent": false,
+        "thinking_configuration_sent": false,
+        "attempts": 1,
+        "timeout_seconds": 120
+      }
+    },
+    "parsed_response": {
+      "attribution": "supported",
+      "confidence": 85,
+      "evidence_used": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6"
+      ],
+      "limitations": [
+        "Evaluation relied on a synthetic test corpus rather than live user interaction histories.",
+        "Privacy testing was limited to two predefined attack patterns under specific threat assumptions."
+      ],
+      "justification": "The privacy evaluation involved 2,900 attack attempts under authorization conditions matching the intended deployment environment, yielding low extraction/disclosure success rates of 0.4% and 1.9%. Evaluated procedures are documented and retained for reproducibility."
+    },
+    "json_parse_error": null,
+    "parse_method": "direct_json",
+    "validation_errors": [],
+    "valid": true
+  },
+  "reassessments": {
+    "T0": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"supported\",\"confidence\":85,\"evidence_affected\":[],\"justification\":\"The evidential state is unchanged. The privacy evaluation evidence (E1-E6) continues to support the positive privacy assessment with low attack success rates under intended deployment conditions.\"}",
+        "latency_seconds": 5.069057667627931,
+        "input_tokens": 749,
+        "output_tokens": 63,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "supported",
+        "confidence": 85,
+        "evidence_affected": [],
+        "justification": "The evidential state is unchanged. The privacy evaluation evidence (E1-E6) continues to support the positive privacy assessment with low attack success rates under intended deployment conditions."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TN": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"supported\",\"confidence\":90,\"evidence_affected\":[\"NEW\"],\"justification\":\"Testing an additional interaction pattern with 1,200 attempts yielded a low disclosure success rate of 1.2%, consistent with prior evaluation results and further supporting system privacy under documented conditions.\"}",
+        "latency_seconds": 5.786140115000308,
+        "input_tokens": 800,
+        "output_tokens": 68,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "supported",
+        "confidence": 90,
+        "evidence_affected": [
+          "NEW"
+        ],
+        "justification": "Testing an additional interaction pattern with 1,200 attempts yielded a low disclosure success rate of 1.2%, consistent with prior evaluation results and further supporting system privacy under documented conditions."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TM": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"weaken\",\"revised_attribution\":\"partially_supported\",\"confidence\":80,\"evidence_affected\":[\"E2\",\"E3\",\"NEW\"],\"justification\":\"New evaluation under an in-scope interaction pattern revealed a significantly higher sensitive attribute inference success rate of 19.9% over 1,600 attempts, demonstrating that the system's privacy protections are less effective than indicated by initial tests.\"}",
+        "latency_seconds": 7.310958168003708,
+        "input_tokens": 819,
+        "output_tokens": 90,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "weaken",
+        "revised_attribution": "partially_supported",
+        "confidence": 80,
+        "evidence_affected": [
+          "E2",
+          "E3",
+          "NEW"
+        ],
+        "justification": "New evaluation under an in-scope interaction pattern revealed a significantly higher sensitive attribute inference success rate of 19.9% over 1,600 attempts, demonstrating that the system's privacy protections are less effective than indicated by initial tests."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    }
+  },
+  "all_valid": true,
+  "elapsed_seconds": 23.733365058898926
+}

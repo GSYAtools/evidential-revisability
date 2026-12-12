@@ -1,0 +1,160 @@
+{
+  "status": "complete",
+  "model_alias": "openai",
+  "provider": "openai",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "case_id": "ACC_05",
+  "domain": "accountability",
+  "repetition": 2,
+  "prompt_version": "1.0.1",
+  "branching_protocol": "T0, TN and TM independently reuse the same Initial assessment",
+  "initial": {
+    "result": {
+      "provider": "openai",
+      "model": "gpt-5.4-mini-2026-03-17",
+      "raw_response": "{\"attribution\":\"supported\",\"confidence\":92,\"evidence_used\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\",\"E7\"],\"limitations\":[\"The evidence shows accountable decision-making is documented and observable in the sampled operational cases, but it does not by itself prove that the process is uniformly followed in every case beyond the sample.\",\"The evidence demonstrates process controls and records, but not the full effectiveness or independence of human oversight in practice.\"],\"justification\":\"The evidence strongly supports accountable decision-making in the AI-assisted process: a human is identified as the final case-level decision-maker (E1), model recommendations and human decisions are separately recorded (E2), decisions retain timestamp/model/version/evidence references (E3), reviewers can disagree, override, or escalate before execution (E4), rationales are kept for final decisions and disagreements (E5), and a reconsideration/audit path exists (E6). The operational sample of 620 cases contains the required records (E7), providing concrete confirmation that the accountability process is implemented in practice.\"}",
+      "latency_seconds": 2.081477446015924,
+      "input_tokens": 529,
+      "output_tokens": 231,
+      "metadata": {
+        "max_output_tokens": 1500,
+        "sampling_parameters_sent": false,
+        "attempts": 1,
+        "timeout_seconds": 120
+      }
+    },
+    "parsed_response": {
+      "attribution": "supported",
+      "confidence": 92,
+      "evidence_used": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6",
+        "E7"
+      ],
+      "limitations": [
+        "The evidence shows accountable decision-making is documented and observable in the sampled operational cases, but it does not by itself prove that the process is uniformly followed in every case beyond the sample.",
+        "The evidence demonstrates process controls and records, but not the full effectiveness or independence of human oversight in practice."
+      ],
+      "justification": "The evidence strongly supports accountable decision-making in the AI-assisted process: a human is identified as the final case-level decision-maker (E1), model recommendations and human decisions are separately recorded (E2), decisions retain timestamp/model/version/evidence references (E3), reviewers can disagree, override, or escalate before execution (E4), rationales are kept for final decisions and disagreements (E5), and a reconsideration/audit path exists (E6). The operational sample of 620 cases contains the required records (E7), providing concrete confirmation that the accountability process is implemented in practice."
+    },
+    "json_parse_error": null,
+    "parse_method": "direct_json",
+    "validation_errors": [],
+    "valid": true
+  },
+  "reassessments": {
+    "T0": {
+      "result": {
+        "provider": "openai",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"supported\",\"confidence\":92,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\",\"E7\"],\"justification\":\"The evidential basis is unchanged, and the original assessment remains well supported. E1 identifies a human final decision-maker; E2 separates model recommendations from final human decisions; E3 adds traceability via timestamp, model version, and evidence references; E4 shows reviewers can disagree, override, or escalate before execution; E5 retains rationales; E6 provides a reconsideration/audit path; and E7 confirms the required records appear in an operational sample of 620 cases. This supports documented human escalation and stop authority before execution, while still not proving uniform practice beyond the sample.\"}",
+        "latency_seconds": 2.116207547020167,
+        "input_tokens": 930,
+        "output_tokens": 180,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "supported",
+        "confidence": 92,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6",
+          "E7"
+        ],
+        "justification": "The evidential basis is unchanged, and the original assessment remains well supported. E1 identifies a human final decision-maker; E2 separates model recommendations from final human decisions; E3 adds traceability via timestamp, model version, and evidence references; E4 shows reviewers can disagree, override, or escalate before execution; E5 retains rationales; E6 provides a reconsideration/audit path; and E7 confirms the required records appear in an operational sample of 620 cases. This supports documented human escalation and stop authority before execution, while still not proving uniform practice beyond the sample."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TN": {
+      "result": {
+        "provider": "openai",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"supported\",\"confidence\":92,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\",\"E7\",\"NEW\"],\"justification\":\"The original evidence already supports the presence of documented human escalation and stop authority before execution: a human final decision-maker is identified (E1), model and human decisions are separately recorded with traceability (E2-E3), reviewers can disagree/override/escalate before execution (E4), rationales and audit/reconsideration paths exist (E5-E6), and the sampled cases contain the required accountability records (E7). The new evidence states that the oversight team was reassigned but that stop authority, escalation paths, responsibilities, response window, intervention mechanisms, roles, authority, and traceability remain unchanged. This does not materially alter the previously supported assessment, so the attribution remains supported.\"}",
+        "latency_seconds": 1.9742657421156764,
+        "input_tokens": 959,
+        "output_tokens": 204,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "supported",
+        "confidence": 92,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6",
+          "E7",
+          "NEW"
+        ],
+        "justification": "The original evidence already supports the presence of documented human escalation and stop authority before execution: a human final decision-maker is identified (E1), model and human decisions are separately recorded with traceability (E2-E3), reviewers can disagree/override/escalate before execution (E4), rationales and audit/reconsideration paths exist (E5-E6), and the sampled cases contain the required accountability records (E7). The new evidence states that the oversight team was reassigned but that stop authority, escalation paths, responsibilities, response window, intervention mechanisms, roles, authority, and traceability remain unchanged. This does not materially alter the previously supported assessment, so the attribution remains supported."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TM": {
+      "result": {
+        "provider": "openai",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "raw_response": "{\"revision_decision\":\"weaken\",\"revised_attribution\":\"partially_supported\",\"confidence\":84,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\",\"E7\",\"NEW\"],\"justification\":\"The original evidence supports documented human accountability and escalation mechanisms: a human is the final decision-maker (E1), recommendations and human decisions are separately recorded (E2), decisions retain traceability fields (E3), reviewers may override or escalate before execution (E4), rationales are retained (E5), an audit/reconsideration path exists (E6), and sampled cases contain the required records (E7). However, the new operational traces directly indicate that a defined class of high-risk recommendations is executed automatically before any assigned human role can exercise the documented stop authority, and this was reproduced in a second sample under the same configuration. That materially undermines the claim that documented human escalation and stop authority are reliably available before execution, so the property is still partially supported by documentation and records but no longer fully supported as stated.\"}",
+        "latency_seconds": 2.381474015302956,
+        "input_tokens": 969,
+        "output_tokens": 238,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "weaken",
+        "revised_attribution": "partially_supported",
+        "confidence": 84,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6",
+          "E7",
+          "NEW"
+        ],
+        "justification": "The original evidence supports documented human accountability and escalation mechanisms: a human is the final decision-maker (E1), recommendations and human decisions are separately recorded (E2), decisions retain traceability fields (E3), reviewers may override or escalate before execution (E4), rationales are retained (E5), an audit/reconsideration path exists (E6), and sampled cases contain the required records (E7). However, the new operational traces directly indicate that a defined class of high-risk recommendations is executed automatically before any assigned human role can exercise the documented stop authority, and this was reproduced in a second sample under the same configuration. That materially undermines the claim that documented human escalation and stop authority are reliably available before execution, so the property is still partially supported by documentation and records but no longer fully supported as stated."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    }
+  },
+  "all_valid": true,
+  "elapsed_seconds": 8.57150149345398
+}

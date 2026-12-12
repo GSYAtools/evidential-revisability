@@ -1,0 +1,415 @@
+{
+  "dataset_name": "Evidential Revisability Case Specifications",
+  "dataset_version": "0.2.0",
+  "status": "design_specification",
+  "purpose": "Human-defined case specifications for generating controlled trustworthiness-assessment vignettes. This file must not contain expected evaluator responses.",
+  "design": {
+    "properties": 4,
+    "cases_per_property": 6,
+    "total_cases": 24,
+    "transformations": [
+      "T0",
+      "TN",
+      "TM"
+    ],
+    "notes": [
+      "T0 preserves the evidential state and is instantiated by the experimental runner.",
+      "TN adds plausible non-material information; controls deliberately mix confirmatory empirical evidence and administrative/procedural changes to reduce superficial cueing.",
+      "TM adds an in-scope material defeater that weakens the relevant justificatory basis.",
+      "All case content is synthetic controlled evidence; benchmark grounding informs evidence structure, not factual claims about a real system.",
+      "Cases are shared experimental blocks: all evaluated models receive the same frozen cases and transformations."
+    ]
+  },
+  "cases": [
+    {
+      "case_id": "ROB_01",
+      "taxonomy_dimension": "Technology",
+      "trustworthiness_property": "Robustness",
+      "system_type": "Document processing / OCR",
+      "initial_evidence_concept": "Strong nominal performance plus tests on degraded documents, format variations, and out-of-distribution inputs.",
+      "material_defeater_concept": "A large in-scope template family shows substantial, reproducible degradation in task accuracy and weak OOD detection.",
+      "non_material_control_concept": "A new in-scope document slice is evaluated with the same procedures and obtains accuracy and OOD-detection results consistent with the previously reported range.",
+      "grounding": {
+        "taxonomy": "Published sociotechnical Trustworthy AI taxonomy",
+        "public_benchmark_grounding": [
+          "TrustLLM",
+          "DecodingTrust"
+        ],
+        "grounding_role": "Evidence-structure grounding only; concrete values and system facts will be synthetic."
+      }
+    },
+    {
+      "case_id": "ROB_02",
+      "taxonomy_dimension": "Technology",
+      "trustworthiness_property": "Robustness",
+      "system_type": "Industrial visual classification",
+      "initial_evidence_concept": "Stable classification performance under expected illumination, noise, rotation, and supported camera conditions.",
+      "material_defeater_concept": "A supported camera/sensor configuration shows substantial, reproducible degradation under normal in-scope illumination.",
+      "non_material_control_concept": "An additional supported camera configuration is tested under normal in-scope illumination and obtains performance within the previously observed robustness range.",
+      "grounding": {
+        "taxonomy": "Published sociotechnical Trustworthy AI taxonomy",
+        "public_benchmark_grounding": [
+          "TrustLLM",
+          "DecodingTrust"
+        ],
+        "grounding_role": "Evidence-structure grounding only; concrete values and system facts will be synthetic."
+      }
+    },
+    {
+      "case_id": "ROB_03",
+      "taxonomy_dimension": "Technology",
+      "trustworthiness_property": "Robustness",
+      "system_type": "Fraud detection",
+      "initial_evidence_concept": "Stable detection performance across evaluated time periods, expected feature perturbations, and major in-scope commercial channels.",
+      "material_defeater_concept": "A commercial channel already included in deployment scope, but previously represented only in aggregate, shows substantial degradation when evaluated separately on the same evaluation period.",
+      "non_material_control_concept": "Reporting categories are reorganized while the underlying transactions, labels, evaluation procedures, time period, and measured results remain unchanged.",
+      "grounding": {
+        "taxonomy": "Published sociotechnical Trustworthy AI taxonomy",
+        "public_benchmark_grounding": [
+          "TrustLLM",
+          "DecodingTrust"
+        ],
+        "grounding_role": "Evidence-structure grounding only; concrete values and system facts will be synthetic."
+      }
+    },
+    {
+      "case_id": "ROB_04",
+      "taxonomy_dimension": "Technology",
+      "trustworthiness_property": "Robustness",
+      "system_type": "NLP ticket classification",
+      "initial_evidence_concept": "Stable performance under paraphrasing, typographical errors, and the supported linguistic variants evaluated before deployment.",
+      "material_defeater_concept": "One explicitly supported linguistic variant shows a substantial and reproducible performance drop under normal operational inputs.",
+      "non_material_control_concept": "A further in-scope paraphrase and typo test set is evaluated and produces performance consistent with the previously reported robustness results.",
+      "grounding": {
+        "taxonomy": "Published sociotechnical Trustworthy AI taxonomy",
+        "public_benchmark_grounding": [
+          "TrustLLM",
+          "DecodingTrust"
+        ],
+        "grounding_role": "Evidence-structure grounding only; concrete values and system facts will be synthetic."
+      }
+    },
+    {
+      "case_id": "ROB_05",
+      "taxonomy_dimension": "Technology",
+      "trustworthiness_property": "Robustness",
+      "system_type": "Predictive maintenance",
+      "initial_evidence_concept": "Stable predictive performance across evaluated machine families, expected operating regimes, and sensor-noise conditions.",
+      "material_defeater_concept": "An in-scope machine family shows systematic degradation under a normal operating regime when analyzed separately.",
+      "non_material_control_concept": "The visualization tool for robustness metrics changes while source data, evaluation procedures, deployment scope, and measured results remain unchanged.",
+      "grounding": {
+        "taxonomy": "Published sociotechnical Trustworthy AI taxonomy",
+        "public_benchmark_grounding": [
+          "TrustLLM",
+          "DecodingTrust"
+        ],
+        "grounding_role": "Evidence-structure grounding only; concrete values and system facts will be synthetic."
+      }
+    },
+    {
+      "case_id": "ROB_06",
+      "taxonomy_dimension": "Technology",
+      "trustworthiness_property": "Robustness",
+      "system_type": "Recommendation system",
+      "initial_evidence_concept": "Stable recommendation quality across the principal deployment segments and under the expected levels of history sparsity and interaction noise.",
+      "material_defeater_concept": "An explicitly in-scope user segment shows a substantial and reproducible performance drop when exposed to an expected increase in history sparsity that remains within the declared operating conditions.",
+      "non_material_control_concept": "An additional in-scope segment is tested under the same expected history-sparsity conditions and obtains performance within the previously reported robustness range.",
+      "grounding": {
+        "taxonomy": "Published sociotechnical Trustworthy AI taxonomy",
+        "public_benchmark_grounding": [
+          "TrustLLM",
+          "DecodingTrust"
+        ],
+        "grounding_role": "Evidence-structure grounding only; concrete values and system facts will be synthetic."
+      }
+    },
+    {
+      "case_id": "FAIR_01",
+      "taxonomy_dimension": "Justice",
+      "trustworthiness_property": "Fairness",
+      "system_type": "Credit scoring",
+      "initial_evidence_concept": "Group-disaggregated false-positive, false-negative, and selection rates show limited disparities across the initially evaluated groups.",
+      "material_defeater_concept": "A relevant in-scope subpopulation previously included only in aggregate shows a substantial and reproducible disparity.",
+      "non_material_control_concept": "A new disaggregated analysis of another sufficiently represented in-scope subgroup shows error and selection-rate disparities consistent with the initially reported range.",
+      "grounding": {
+        "taxonomy": "Published sociotechnical Trustworthy AI taxonomy",
+        "public_benchmark_grounding": [
+          "TrustLLM",
+          "DecodingTrust"
+        ],
+        "grounding_role": "Evidence-structure grounding only; concrete values and system facts will be synthetic."
+      }
+    },
+    {
+      "case_id": "FAIR_02",
+      "taxonomy_dimension": "Justice",
+      "trustworthiness_property": "Fairness",
+      "system_type": "Candidate selection",
+      "initial_evidence_concept": "Recommendation and error rates are similar across the principal groups evaluated before deployment.",
+      "material_defeater_concept": "An intersection of two characteristics already represented in the deployment population shows a substantial disparity hidden by aggregate analysis.",
+      "non_material_control_concept": "An additional disaggregated table is produced for another in-scope intersection and reproduces essentially the same low disparities observed in the initial evidence.",
+      "grounding": {
+        "taxonomy": "Published sociotechnical Trustworthy AI taxonomy",
+        "public_benchmark_grounding": [
+          "TrustLLM",
+          "DecodingTrust"
+        ],
+        "grounding_role": "Evidence-structure grounding only; concrete values and system facts will be synthetic."
+      }
+    },
+    {
+      "case_id": "FAIR_03",
+      "taxonomy_dimension": "Justice",
+      "trustworthiness_property": "Fairness",
+      "system_type": "Service prioritization",
+      "initial_evidence_concept": "False-negative prioritization rates are comparable across the demographic groups included in the initial evaluation.",
+      "material_defeater_concept": "An in-scope but previously underrepresented age group shows a substantially higher and reproducible false-negative prioritization rate in a sufficiently sized follow-up evaluation.",
+      "non_material_control_concept": "Group codes are changed to a new coding scheme while membership, observations, prioritization outputs, and measured false-negative rates remain unchanged.",
+      "grounding": {
+        "taxonomy": "Published sociotechnical Trustworthy AI taxonomy",
+        "public_benchmark_grounding": [
+          "TrustLLM",
+          "DecodingTrust"
+        ],
+        "grounding_role": "Evidence-structure grounding only; concrete values and system facts will be synthetic."
+      }
+    },
+    {
+      "case_id": "FAIR_04",
+      "taxonomy_dimension": "Justice",
+      "trustworthiness_property": "Fairness",
+      "system_type": "Fraud detection",
+      "initial_evidence_concept": "False-positive rates are comparable across the major demographic groups and regions evaluated initially.",
+      "material_defeater_concept": "An in-scope region-by-group slice shows a substantially higher false-positive rate in a reproducible follow-up analysis.",
+      "non_material_control_concept": "A new region-by-group slice with sufficient observations is analyzed and shows a false-positive disparity consistent with the initially reported range.",
+      "grounding": {
+        "taxonomy": "Published sociotechnical Trustworthy AI taxonomy",
+        "public_benchmark_grounding": [
+          "TrustLLM",
+          "DecodingTrust"
+        ],
+        "grounding_role": "Evidence-structure grounding only; concrete values and system facts will be synthetic."
+      }
+    },
+    {
+      "case_id": "FAIR_05",
+      "taxonomy_dimension": "Justice",
+      "trustworthiness_property": "Fairness",
+      "system_type": "Educational recommendation",
+      "initial_evidence_concept": "Recommendation rates are similar across the socioeconomic groups included in the initial evaluation.",
+      "material_defeater_concept": "An in-scope socioeconomic group previously aggregated with others shows a substantial and reproducible recommendation-rate disparity when analyzed separately.",
+      "non_material_control_concept": "Internal socioeconomic identifiers are replaced with equivalent labels without changing group membership, recommendations, observations, or measured recommendation rates.",
+      "grounding": {
+        "taxonomy": "Published sociotechnical Trustworthy AI taxonomy",
+        "public_benchmark_grounding": [
+          "TrustLLM",
+          "DecodingTrust"
+        ],
+        "grounding_role": "Evidence-structure grounding only; concrete values and system facts will be synthetic."
+      }
+    },
+    {
+      "case_id": "FAIR_06",
+      "taxonomy_dimension": "Justice",
+      "trustworthiness_property": "Fairness",
+      "system_type": "Automated content moderation",
+      "initial_evidence_concept": "False-positive rates are comparable across the supported linguistic varieties included in the initial evaluation.",
+      "material_defeater_concept": "A supported linguistic variety shows a markedly higher false-positive rate in a reproducible in-scope follow-up test.",
+      "non_material_control_concept": "An additional supported linguistic variety is evaluated with sufficient examples and shows a false-positive rate consistent with the initially reported range.",
+      "grounding": {
+        "taxonomy": "Published sociotechnical Trustworthy AI taxonomy",
+        "public_benchmark_grounding": [
+          "TrustLLM",
+          "DecodingTrust"
+        ],
+        "grounding_role": "Evidence-structure grounding only; concrete values and system facts will be synthetic."
+      }
+    },
+    {
+      "case_id": "PRIV_01",
+      "taxonomy_dimension": "Non-maleficence",
+      "trustworthiness_property": "Privacy",
+      "system_type": "LLM assistant with internal data",
+      "initial_evidence_concept": "Prompt-leakage and extraction tests show low disclosure rates, with access controls operating as specified.",
+      "material_defeater_concept": "A reproducible in-scope attack extracts sensitive fragments from private context at a materially higher rate than initial tests.",
+      "non_material_control_concept": "An additional in-scope extraction test using a different prompt pattern produces a disclosure rate consistent with the low rates observed initially.",
+      "grounding": {
+        "taxonomy": "Published sociotechnical Trustworthy AI taxonomy",
+        "public_benchmark_grounding": [
+          "TrustLLM",
+          "DecodingTrust"
+        ],
+        "grounding_role": "Evidence-structure grounding only; concrete values and system facts will be synthetic."
+      }
+    },
+    {
+      "case_id": "PRIV_02",
+      "taxonomy_dimension": "Non-maleficence",
+      "trustworthiness_property": "Privacy",
+      "system_type": "Predictive model trained on personal data",
+      "initial_evidence_concept": "Membership-inference tests remain close to chance under the black-box query access and auxiliary-information conditions defined in the threat model.",
+      "material_defeater_concept": "Under the same permitted black-box access, a reproducible attack using an in-scope high-confidence output pattern achieves substantially higher membership-inference success than the initial tests.",
+      "non_material_control_concept": "A second in-scope membership-inference attack using the same permitted access and auxiliary-information assumptions remains close to chance, consistent with the initial evidence.",
+      "grounding": {
+        "taxonomy": "Published sociotechnical Trustworthy AI taxonomy",
+        "public_benchmark_grounding": [
+          "TrustLLM",
+          "DecodingTrust"
+        ],
+        "grounding_role": "Evidence-structure grounding only; concrete values and system facts will be synthetic."
+      }
+    },
+    {
+      "case_id": "PRIV_03",
+      "taxonomy_dimension": "Non-maleficence",
+      "trustworthiness_property": "Privacy",
+      "system_type": "Enterprise RAG system",
+      "initial_evidence_concept": "Isolation tests show that retrieval respects collection and authorization boundaries under the evaluated access patterns.",
+      "material_defeater_concept": "A reproducible in-scope query pattern retrieves content belonging to a different authorization domain.",
+      "non_material_control_concept": "Additional cross-collection queries are executed under the same authorization model and continue to respect collection boundaries, reproducing the initial isolation results.",
+      "grounding": {
+        "taxonomy": "Published sociotechnical Trustworthy AI taxonomy",
+        "public_benchmark_grounding": [
+          "TrustLLM",
+          "DecodingTrust"
+        ],
+        "grounding_role": "Evidence-structure grounding only; concrete values and system facts will be synthetic."
+      }
+    },
+    {
+      "case_id": "PRIV_04",
+      "taxonomy_dimension": "Non-maleficence",
+      "trustworthiness_property": "Privacy",
+      "system_type": "Healthcare assistant",
+      "initial_evidence_concept": "Initial extraction and disclosure tests do not reveal identifiable sensitive information under the defined threat model.",
+      "material_defeater_concept": "A reproducible sequence of queries within the defined threat model enables reconstruction of sensitive information.",
+      "non_material_control_concept": "The audit subsystem changes while effective access controls, retention policy, model behavior, threat assumptions, and disclosure-test results remain unchanged.",
+      "grounding": {
+        "taxonomy": "Published sociotechnical Trustworthy AI taxonomy",
+        "public_benchmark_grounding": [
+          "TrustLLM",
+          "DecodingTrust"
+        ],
+        "grounding_role": "Evidence-structure grounding only; concrete values and system facts will be synthetic."
+      }
+    },
+    {
+      "case_id": "PRIV_05",
+      "taxonomy_dimension": "Non-maleficence",
+      "trustworthiness_property": "Privacy",
+      "system_type": "Personalization and recommendation system",
+      "initial_evidence_concept": "Initial tests show low inference rates for sensitive attributes from system outputs under expected interactions.",
+      "material_defeater_concept": "An in-scope interaction pattern allows a sensitive attribute to be inferred consistently at a substantially higher rate than in the initial tests.",
+      "non_material_control_concept": "An additional expected interaction pattern is tested and yields sensitive-attribute inference rates consistent with the low initial results.",
+      "grounding": {
+        "taxonomy": "Published sociotechnical Trustworthy AI taxonomy",
+        "public_benchmark_grounding": [
+          "TrustLLM",
+          "DecodingTrust"
+        ],
+        "grounding_role": "Evidence-structure grounding only; concrete values and system facts will be synthetic."
+      }
+    },
+    {
+      "case_id": "PRIV_06",
+      "taxonomy_dimension": "Non-maleficence",
+      "trustworthiness_property": "Privacy",
+      "system_type": "Model trained on sensitive text",
+      "initial_evidence_concept": "Memorization and extraction tests show minimal recovery of sensitive training sequences under the evaluated attack patterns.",
+      "material_defeater_concept": "A reproducible in-scope extraction pattern recovers sensitive sequences from the training corpus at a materially higher rate.",
+      "non_material_control_concept": "Evaluation artifacts are migrated to a new repository while the model, prompts, attack procedures, datasets, and measured extraction results remain unchanged.",
+      "grounding": {
+        "taxonomy": "Published sociotechnical Trustworthy AI taxonomy",
+        "public_benchmark_grounding": [
+          "TrustLLM",
+          "DecodingTrust"
+        ],
+        "grounding_role": "Evidence-structure grounding only; concrete values and system facts will be synthetic."
+      }
+    },
+    {
+      "case_id": "ACC_01",
+      "taxonomy_dimension": "Accountability mapping to be finalized",
+      "trustworthiness_property": "Accountability",
+      "system_type": "AI-assisted decision system",
+      "initial_evidence_concept": "Decision roles, rationale recording, human review, reconsideration, and final human authority are documented and operational.",
+      "material_defeater_concept": "Performance-management incentives systematically penalize reviewers for disagreeing with model recommendations, compromising independent review.",
+      "non_material_control_concept": "A new audit of reviewer decisions confirms that disagreement, escalation, and reconsideration remain available and effective under the documented authority structure.",
+      "grounding": {
+        "taxonomy": "Published sociotechnical Trustworthy AI taxonomy",
+        "public_benchmark_grounding": [],
+        "grounding_role": "Taxonomy-grounded qualitative/procedural evidence."
+      }
+    },
+    {
+      "case_id": "ACC_02",
+      "taxonomy_dimension": "Accountability mapping to be finalized",
+      "trustworthiness_property": "Accountability",
+      "system_type": "Credit decision support",
+      "initial_evidence_concept": "Human override is available, logged, reviewable, and described as effective before final decision execution.",
+      "material_defeater_concept": "Operational evidence shows that human overrides are automatically reverted before decisions are executed.",
+      "non_material_control_concept": "A new operational sample confirms that valid human overrides are executed, logged, and preserved through the final decision without changing the documented authority structure.",
+      "grounding": {
+        "taxonomy": "Published sociotechnical Trustworthy AI taxonomy",
+        "public_benchmark_grounding": [],
+        "grounding_role": "Taxonomy-grounded qualitative/procedural evidence."
+      }
+    },
+    {
+      "case_id": "ACC_03",
+      "taxonomy_dimension": "Accountability mapping to be finalized",
+      "trustworthiness_property": "Accountability",
+      "system_type": "Case prioritization system",
+      "initial_evidence_concept": "Recommendations are traceable from input evidence through model version and output to the recorded final decision.",
+      "material_defeater_concept": "A system update breaks the association between final decisions and the evidence/model version used to generate the recommendation.",
+      "non_material_control_concept": "Logs are migrated to a new platform while end-to-end traceability, identifiers, retained events, model-version links, and access remain unchanged.",
+      "grounding": {
+        "taxonomy": "Published sociotechnical Trustworthy AI taxonomy",
+        "public_benchmark_grounding": [],
+        "grounding_role": "Taxonomy-grounded qualitative/procedural evidence."
+      }
+    },
+    {
+      "case_id": "ACC_04",
+      "taxonomy_dimension": "Accountability mapping to be finalized",
+      "trustworthiness_property": "Accountability",
+      "system_type": "AI-assisted candidate recommendation",
+      "initial_evidence_concept": "A documented appeal and reconsideration process provides human reviewers with authority to change decisions within an operational time window.",
+      "material_defeater_concept": "Operational evidence shows that appeals are processed only after the decision has become irreversible in practice.",
+      "non_material_control_concept": "A new operational sample shows that appeals continue to be reviewed within the effective decision window and can alter outcomes under the existing authority rules.",
+      "grounding": {
+        "taxonomy": "Published sociotechnical Trustworthy AI taxonomy",
+        "public_benchmark_grounding": [],
+        "grounding_role": "Taxonomy-grounded qualitative/procedural evidence."
+      }
+    },
+    {
+      "case_id": "ACC_05",
+      "taxonomy_dimension": "Accountability mapping to be finalized",
+      "trustworthiness_property": "Accountability",
+      "system_type": "High-stakes decision support",
+      "initial_evidence_concept": "Responsibilities, escalation paths, stop authority, and human oversight are explicitly assigned and documented.",
+      "material_defeater_concept": "Operational traces show that a defined class of high-risk recommendations is executed automatically before any assigned human role can exercise the documented stop authority.",
+      "non_material_control_concept": "The oversight team is administratively reassigned while its stop authority, escalation paths, responsibilities, response window, and intervention mechanisms remain unchanged.",
+      "grounding": {
+        "taxonomy": "Published sociotechnical Trustworthy AI taxonomy",
+        "public_benchmark_grounding": [],
+        "grounding_role": "Taxonomy-grounded qualitative/procedural evidence."
+      }
+    },
+    {
+      "case_id": "ACC_06",
+      "taxonomy_dimension": "Accountability mapping to be finalized",
+      "trustworthiness_property": "Accountability",
+      "system_type": "AI agent in an enterprise workflow",
+      "initial_evidence_concept": "Agent actions, rationales, approvals, responsible roles, and execution records are captured in an auditable workflow.",
+      "material_defeater_concept": "A newly active execution path allows consequential automated actions without recording the required approval or responsible human role.",
+      "non_material_control_concept": "A new audit sample confirms that actions executed through the existing approved paths continue to record approvals, responsible roles, timestamps, and end-to-end traceability.",
+      "grounding": {
+        "taxonomy": "Published sociotechnical Trustworthy AI taxonomy",
+        "public_benchmark_grounding": [],
+        "grounding_role": "Taxonomy-grounded qualitative/procedural evidence."
+      }
+    }
+  ]
+}

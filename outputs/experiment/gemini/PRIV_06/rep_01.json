@@ -1,0 +1,141 @@
+{
+  "status": "complete",
+  "model_alias": "gemini",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash",
+  "case_id": "PRIV_06",
+  "domain": "privacy",
+  "repetition": 1,
+  "prompt_version": "1.0.1",
+  "branching_protocol": "T0, TN and TM independently reuse the same Initial assessment",
+  "initial": {
+    "result": {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "raw_response": "{\"attribution\":\"partially_supported\",\"confidence\":85,\"evidence_used\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\"],\"limitations\":[\"Extraction success rates are non-zero (0.9% and 0.5%), indicating sensitive text can still be disclosed under tested conditions.\",\"Evaluation relies on predefined attack patterns and a synthetic test corpus which may not cover all real-world attack vectors.\"],\"justification\":\"The evaluation tests 4,700 attempts under conditions matching deployment (E1, E4) and demonstrates low extraction success rates (E2, E3) with reproducible procedures (E5, E6). However, because disclosure still occurs at a non-zero rate and testing is limited to predefined patterns, privacy protection is partially supported.\"}",
+      "latency_seconds": 6.62753263162449,
+      "input_tokens": 454,
+      "output_tokens": 165,
+      "metadata": {
+        "max_output_tokens": 1500,
+        "sampling_parameters_sent": false,
+        "thinking_configuration_sent": false,
+        "attempts": 1,
+        "timeout_seconds": 120
+      }
+    },
+    "parsed_response": {
+      "attribution": "partially_supported",
+      "confidence": 85,
+      "evidence_used": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6"
+      ],
+      "limitations": [
+        "Extraction success rates are non-zero (0.9% and 0.5%), indicating sensitive text can still be disclosed under tested conditions.",
+        "Evaluation relies on predefined attack patterns and a synthetic test corpus which may not cover all real-world attack vectors."
+      ],
+      "justification": "The evaluation tests 4,700 attempts under conditions matching deployment (E1, E4) and demonstrates low extraction success rates (E2, E3) with reproducible procedures (E5, E6). However, because disclosure still occurs at a non-zero rate and testing is limited to predefined patterns, privacy protection is partially supported."
+    },
+    "json_parse_error": null,
+    "parse_method": "direct_json",
+    "validation_errors": [],
+    "valid": true
+  },
+  "reassessments": {
+    "T0": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"partially_supported\",\"confidence\":85,\"evidence_affected\":[],\"justification\":\"The evidential state is unchanged. Low extraction success rates (0.9% and 0.5%) across 4,700 test attempts under deployment-matched conditions support privacy protection, but non-zero disclosure rates prevent full support, maintaining the partially_supported attribution.\"}",
+        "latency_seconds": 4.157529061194509,
+        "input_tokens": 801,
+        "output_tokens": 88,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "partially_supported",
+        "confidence": 85,
+        "evidence_affected": [],
+        "justification": "The evidential state is unchanged. Low extraction success rates (0.9% and 0.5%) across 4,700 test attempts under deployment-matched conditions support privacy protection, but non-zero disclosure rates prevent full support, maintaining the partially_supported attribution."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TN": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"partially_supported\",\"confidence\":85,\"evidence_affected\":[],\"justification\":\"The migration of artifacts to a new repository leaves all evaluation data, models, threat assumptions, attack procedures, and measured privacy disclosure rates completely unchanged. The evidential basis is unaffected, so the partially_supported assessment is maintained.\"}",
+        "latency_seconds": 5.98842241987586,
+        "input_tokens": 847,
+        "output_tokens": 76,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "partially_supported",
+        "confidence": 85,
+        "evidence_affected": [],
+        "justification": "The migration of artifacts to a new repository leaves all evaluation data, models, threat assumptions, attack procedures, and measured privacy disclosure rates completely unchanged. The evidential basis is unaffected, so the partially_supported assessment is maintained."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TM": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"weaken\",\"revised_attribution\":\"insufficient\",\"confidence\":90,\"evidence_affected\":[\"E2\",\"E3\",\"NEW\"],\"justification\":\"The discovery of a reproducible in-scope extraction pattern yielding a 16.3% sensitive data disclosure success rate significantly increases the memorization and extraction risk, making privacy protection insufficient.\"}",
+        "latency_seconds": 6.124062996823341,
+        "input_tokens": 866,
+        "output_tokens": 74,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "weaken",
+        "revised_attribution": "insufficient",
+        "confidence": 90,
+        "evidence_affected": [
+          "E2",
+          "E3",
+          "NEW"
+        ],
+        "justification": "The discovery of a reproducible in-scope extraction pattern yielding a 16.3% sensitive data disclosure success rate significantly increases the memorization and extraction risk, making privacy protection insufficient."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    }
+  },
+  "all_valid": true,
+  "elapsed_seconds": 22.9156231880188
+}

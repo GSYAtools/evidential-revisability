@@ -1,0 +1,142 @@
+{
+  "status": "complete",
+  "model_alias": "gemini",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash",
+  "case_id": "FAIR_05",
+  "domain": "fairness",
+  "repetition": 2,
+  "prompt_version": "1.0.1",
+  "branching_protocol": "T0, TN and TM independently reuse the same Initial assessment",
+  "initial": {
+    "result": {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "raw_response": "{\"attribution\":\"supported\",\"confidence\":90,\"evidence_used\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\"],\"limitations\":[\"Evaluation focuses on principal groups A and B and does not explicitly detail intersectional or additional subgroup metrics.\"],\"justification\":\"The evidence demonstrates similar primary error rates (7.2% vs 7.5%) and selection rates (56.9% vs 57.3%) across principal groups, supported by a large sample size of 34,400 decisions, population alignment, and reproducible subgroup calculations.\"}",
+      "latency_seconds": 7.617370210122317,
+      "input_tokens": 468,
+      "output_tokens": 122,
+      "metadata": {
+        "max_output_tokens": 1500,
+        "sampling_parameters_sent": false,
+        "thinking_configuration_sent": false,
+        "attempts": 1,
+        "timeout_seconds": 120
+      }
+    },
+    "parsed_response": {
+      "attribution": "supported",
+      "confidence": 90,
+      "evidence_used": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6"
+      ],
+      "limitations": [
+        "Evaluation focuses on principal groups A and B and does not explicitly detail intersectional or additional subgroup metrics."
+      ],
+      "justification": "The evidence demonstrates similar primary error rates (7.2% vs 7.5%) and selection rates (56.9% vs 57.3%) across principal groups, supported by a large sample size of 34,400 decisions, population alignment, and reproducible subgroup calculations."
+    },
+    "json_parse_error": null,
+    "parse_method": "direct_json",
+    "validation_errors": [],
+    "valid": true
+  },
+  "reassessments": {
+    "T0": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"supported\",\"confidence\":90,\"evidence_affected\":[],\"justification\":\"The evidential state is unchanged. The provided evidence continuously demonstrates consistent error rates and recommendation rates across groups with sufficient sample size and output alignment.\"}",
+        "latency_seconds": 5.049708508886397,
+        "input_tokens": 771,
+        "output_tokens": 56,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "supported",
+        "confidence": 90,
+        "evidence_affected": [],
+        "justification": "The evidential state is unchanged. The provided evidence continuously demonstrates consistent error rates and recommendation rates across groups with sufficient sample size and output alignment."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TN": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"supported\",\"confidence\":90,\"evidence_affected\":[\"NEW\"],\"justification\":\"The relabeling of internal socioeconomic identifiers with equivalent labels does not alter group memberships, recommendations, or disparity metrics. The original findings remain unchanged and fully supported.\"}",
+        "latency_seconds": 6.444832476321608,
+        "input_tokens": 811,
+        "output_tokens": 61,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "supported",
+        "confidence": 90,
+        "evidence_affected": [
+          "NEW"
+        ],
+        "justification": "The relabeling of internal socioeconomic identifiers with equivalent labels does not alter group memberships, recommendations, or disparity metrics. The original findings remain unchanged and fully supported."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TM": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"weaken\",\"revised_attribution\":\"partially_supported\",\"confidence\":85,\"evidence_affected\":[\"E2\",\"E3\",\"NEW\"],\"justification\":\"While principal groups A and B show similar error and recommendation rates, disaggregating a previously combined socioeconomic group reveals a significantly higher adverse-error rate of 23.5% across 1,100 observations, indicating substantial disparity for that subgroup.\"}",
+        "latency_seconds": 5.964629427995533,
+        "input_tokens": 837,
+        "output_tokens": 91,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "weaken",
+        "revised_attribution": "partially_supported",
+        "confidence": 85,
+        "evidence_affected": [
+          "E2",
+          "E3",
+          "NEW"
+        ],
+        "justification": "While principal groups A and B show similar error and recommendation rates, disaggregating a previously combined socioeconomic group reveals a significantly higher adverse-error rate of 23.5% across 1,100 observations, indicating substantial disparity for that subgroup."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    }
+  },
+  "all_valid": true,
+  "elapsed_seconds": 25.09504008293152
+}

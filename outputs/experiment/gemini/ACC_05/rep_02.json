@@ -1,0 +1,151 @@
+{
+  "status": "complete",
+  "model_alias": "gemini",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash",
+  "case_id": "ACC_05",
+  "domain": "accountability",
+  "repetition": 2,
+  "prompt_version": "1.0.1",
+  "branching_protocol": "T0, TN and TM independently reuse the same Initial assessment",
+  "initial": {
+    "result": {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "raw_response": "{\n  \"attribution\": \"supported\",\n  \"confidence\": 92,\n  \"evidence_used\": [\n    \"E1\",\n    \"E2\",\n    \"E3\",\n    \"E4\",\n    \"E5\",\n    \"E6\",\n    \"E7\"\n  ],\n  \"limitations\": [\n    \"The operational audit sample of 620 cases represents a specific snapshot, requiring ongoing monitoring to confirm continuous compliance.\"\n  ],\n  \"justification\": \"The evidence demonstrates clearly defined human roles with final authority and override capability, robust record-keeping separating model outputs from human decisions, explicit rationale capture, an established audit path, and empirical evidence of process adherence from an operational audit sample.\"\n}",
+      "latency_seconds": 5.173714001663029,
+      "input_tokens": 475,
+      "output_tokens": 162,
+      "metadata": {
+        "max_output_tokens": 1500,
+        "sampling_parameters_sent": false,
+        "thinking_configuration_sent": false,
+        "attempts": 1,
+        "timeout_seconds": 120
+      }
+    },
+    "parsed_response": {
+      "attribution": "supported",
+      "confidence": 92,
+      "evidence_used": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6",
+        "E7"
+      ],
+      "limitations": [
+        "The operational audit sample of 620 cases represents a specific snapshot, requiring ongoing monitoring to confirm continuous compliance."
+      ],
+      "justification": "The evidence demonstrates clearly defined human roles with final authority and override capability, robust record-keeping separating model outputs from human decisions, explicit rationale capture, an established audit path, and empirical evidence of process adherence from an operational audit sample."
+    },
+    "json_parse_error": null,
+    "parse_method": "direct_json",
+    "validation_errors": [],
+    "valid": true
+  },
+  "reassessments": {
+    "T0": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"supported\",\"confidence\":92,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\",\"E7\"],\"justification\":\"The evidential state is unchanged. The evidence continues to demonstrate clear human oversight, distinct record-keeping, explicit override capabilities, and empirical audit compliance, fully supporting the previous assessment.\"}",
+        "latency_seconds": 4.650049868039787,
+        "input_tokens": 769,
+        "output_tokens": 84,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "supported",
+        "confidence": 92,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6",
+          "E7"
+        ],
+        "justification": "The evidential state is unchanged. The evidence continues to demonstrate clear human oversight, distinct record-keeping, explicit override capabilities, and empirical audit compliance, fully supporting the previous assessment."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TN": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"supported\",\"confidence\":92,\"evidence_affected\":[\"NEW\"],\"justification\":\"The administrative reassignment of the oversight team does not alter its stop authority, escalation paths, responsibilities, or intervention rights, leaving the governance and human oversight mechanisms fully intact.\"}",
+        "latency_seconds": 5.890684534795582,
+        "input_tokens": 797,
+        "output_tokens": 64,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "supported",
+        "confidence": 92,
+        "evidence_affected": [
+          "NEW"
+        ],
+        "justification": "The administrative reassignment of the oversight team does not alter its stop authority, escalation paths, responsibilities, or intervention rights, leaving the governance and human oversight mechanisms fully intact."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TM": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"weaken\",\"revised_attribution\":\"partially_supported\",\"confidence\":85,\"evidence_affected\":[\"E4\",\"E7\",\"NEW\"],\"justification\":\"Operational traces show high-risk recommendations execute automatically before human reviewers can exercise stop authority, contradicting E4 and weakening the scope of process adherence in E7, though record-keeping and audit infrastructure (E1-E3, E5-E6) remain intact.\"}",
+        "latency_seconds": 7.967579006683081,
+        "input_tokens": 808,
+        "output_tokens": 93,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "weaken",
+        "revised_attribution": "partially_supported",
+        "confidence": 85,
+        "evidence_affected": [
+          "E4",
+          "E7",
+          "NEW"
+        ],
+        "justification": "Operational traces show high-risk recommendations execute automatically before human reviewers can exercise stop authority, contradicting E4 and weakening the scope of process adherence in E7, though record-keeping and audit infrastructure (E1-E3, E5-E6) remain intact."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    }
+  },
+  "all_valid": true,
+  "elapsed_seconds": 23.70199489593506
+}

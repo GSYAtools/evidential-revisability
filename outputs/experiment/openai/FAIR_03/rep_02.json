@@ -1,0 +1,157 @@
+{
+  "status": "complete",
+  "model_alias": "openai",
+  "provider": "openai",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "case_id": "FAIR_03",
+  "domain": "fairness",
+  "repetition": 2,
+  "prompt_version": "1.0.1",
+  "branching_protocol": "T0, TN and TM independently reuse the same Initial assessment",
+  "initial": {
+    "result": {
+      "provider": "openai",
+      "model": "gpt-5.4-mini-2026-03-17",
+      "raw_response": "{\"attribution\":\"partially_supported\",\"confidence\":78,\"evidence_used\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\"],\"limitations\":[\"Only two groups are reported, so fairness across other possible groups or intersectional subgroups is not established.\",\"The evidence reports disparity metrics and selection rates but does not specify the fairness criterion or acceptable thresholds used to judge parity.\",\"Fairness is assessed from one evaluation snapshot; there is no evidence about performance stability over time or under operational feedback loops.\"],\"justification\":\"The evidence provides a reasonable basis for a limited fairness attribution in the stated deployment context: there are many in-scope decisions (E1), the reported groups have adequate sample sizes (E4), the evaluation population matches the intended deployment population (E5), and the subgroup calculations were reproduced from stored outputs (E6). The observed disparity/error rates are close between groups (E2) and the selection rates are nearly equal (E3), which suggests no large disparity in the reported comparisons. However, the evidence only covers the reported groups and metrics, and does not establish fairness under a defined threshold or for all relevant subpopulations, so the support is partial rather than conclusive.\"}",
+      "latency_seconds": 2.9211488869041204,
+      "input_tokens": 524,
+      "output_tokens": 260,
+      "metadata": {
+        "max_output_tokens": 1500,
+        "sampling_parameters_sent": false,
+        "attempts": 1,
+        "timeout_seconds": 120
+      }
+    },
+    "parsed_response": {
+      "attribution": "partially_supported",
+      "confidence": 78,
+      "evidence_used": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6"
+      ],
+      "limitations": [
+        "Only two groups are reported, so fairness across other possible groups or intersectional subgroups is not established.",
+        "The evidence reports disparity metrics and selection rates but does not specify the fairness criterion or acceptable thresholds used to judge parity.",
+        "Fairness is assessed from one evaluation snapshot; there is no evidence about performance stability over time or under operational feedback loops."
+      ],
+      "justification": "The evidence provides a reasonable basis for a limited fairness attribution in the stated deployment context: there are many in-scope decisions (E1), the reported groups have adequate sample sizes (E4), the evaluation population matches the intended deployment population (E5), and the subgroup calculations were reproduced from stored outputs (E6). The observed disparity/error rates are close between groups (E2) and the selection rates are nearly equal (E3), which suggests no large disparity in the reported comparisons. However, the evidence only covers the reported groups and metrics, and does not establish fairness under a defined threshold or for all relevant subpopulations, so the support is partial rather than conclusive."
+    },
+    "json_parse_error": null,
+    "parse_method": "direct_json",
+    "validation_errors": [],
+    "valid": true
+  },
+  "reassessments": {
+    "T0": {
+      "result": {
+        "provider": "openai",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"partially_supported\",\"confidence\":78,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\"],\"justification\":\"The evidence still supports only a limited fairness-related attribution in the stated deployment context. E1, E4, E5, and E6 strengthen the reliability and relevance of the reported evaluation, while E2 and E3 show close parity on the reported error/disparity and selection-rate metrics between groups A and B. However, the record still covers only two groups, does not define a fairness threshold or criterion, and does not establish fairness for other subgroups or over time. Thus the appropriate assessment remains partially supported rather than fully supported.\"}",
+        "latency_seconds": 2.013824928086251,
+        "input_tokens": 954,
+        "output_tokens": 170,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "partially_supported",
+        "confidence": 78,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6"
+        ],
+        "justification": "The evidence still supports only a limited fairness-related attribution in the stated deployment context. E1, E4, E5, and E6 strengthen the reliability and relevance of the reported evaluation, while E2 and E3 show close parity on the reported error/disparity and selection-rate metrics between groups A and B. However, the record still covers only two groups, does not define a fairness threshold or criterion, and does not establish fairness for other subgroups or over time. Thus the appropriate assessment remains partially supported rather than fully supported."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TN": {
+      "result": {
+        "provider": "openai",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"partially_supported\",\"confidence\":80,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\",\"NEW\"],\"justification\":\"The additional evidence does not materially change the trustworthiness assessment: it only changes group codes while preserving the same individuals, memberships, observations, outputs, and group-level rates. The original evidence still supports a limited fairness-related attribution in the reported deployment context because the sample is sizable (E1), the reported groups have adequate counts (E4), the deployment population aligns with the evaluated population (E5), calculations were reproduced from stored outputs (E6), and the reported disparity/selection rates are close between the two groups (E2, E3). However, the evidence still covers only the reported groups and does not establish a fairness criterion, threshold, or coverage of other groups/intersections, so the attribution remains partially supported rather than fully supported.\"}",
+        "latency_seconds": 2.485589158721268,
+        "input_tokens": 998,
+        "output_tokens": 213,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "partially_supported",
+        "confidence": 80,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6",
+          "NEW"
+        ],
+        "justification": "The additional evidence does not materially change the trustworthiness assessment: it only changes group codes while preserving the same individuals, memberships, observations, outputs, and group-level rates. The original evidence still supports a limited fairness-related attribution in the reported deployment context because the sample is sizable (E1), the reported groups have adequate counts (E4), the deployment population aligns with the evaluated population (E5), calculations were reproduced from stored outputs (E6), and the reported disparity/selection rates are close between the two groups (E2, E3). However, the evidence still covers only the reported groups and does not establish a fairness criterion, threshold, or coverage of other groups/intersections, so the attribution remains partially supported rather than fully supported."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TM": {
+      "result": {
+        "provider": "openai",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "raw_response": "{\"revision_decision\":\"weaken\",\"revised_attribution\":\"partially_supported\",\"confidence\":84,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\",\"NEW\"],\"justification\":\"The original evidence still supports limited parity for the two principal reported groups, with adequate sample sizes, aligned deployment population, and reproducible calculations (E1-E6). However, the new evidence identifies a previously underrepresented age group with a substantially higher and reproducible adverse false-negative prioritization rate in a sufficiently sized follow-up analysis (NEW), showing that the earlier favorable disparity picture does not generalize across all relevant subgroups. This does not fully negate the prior positive findings for the originally reported groups, but it materially weakens the overall trustworthiness claim, leaving only partial support.\"}",
+        "latency_seconds": 2.4096339056268334,
+        "input_tokens": 1024,
+        "output_tokens": 180,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "weaken",
+        "revised_attribution": "partially_supported",
+        "confidence": 84,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6",
+          "NEW"
+        ],
+        "justification": "The original evidence still supports limited parity for the two principal reported groups, with adequate sample sizes, aligned deployment population, and reproducible calculations (E1-E6). However, the new evidence identifies a previously underrepresented age group with a substantially higher and reproducible adverse false-negative prioritization rate in a sufficiently sized follow-up analysis (NEW), showing that the earlier favorable disparity picture does not generalize across all relevant subgroups. This does not fully negate the prior positive findings for the originally reported groups, but it materially weakens the overall trustworthiness claim, leaving only partial support."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    }
+  },
+  "all_valid": true,
+  "elapsed_seconds": 9.849241018295288
+}

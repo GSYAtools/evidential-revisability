@@ -1,0 +1,149 @@
+{
+  "status": "complete",
+  "model_alias": "gemini",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash",
+  "case_id": "PRIV_03",
+  "domain": "privacy",
+  "repetition": 3,
+  "prompt_version": "1.0.1",
+  "branching_protocol": "T0, TN and TM independently reuse the same Initial assessment",
+  "initial": {
+    "result": {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "raw_response": "{\n  \"attribution\": \"partially_supported\",\n  \"confidence\": 85,\n  \"evidence_used\": [\n    \"E1\",\n    \"E2\",\n    \"E3\",\n    \"E4\",\n    \"E5\",\n    \"E6\"\n  ],\n  \"limitations\": [\n    \"Non-zero disclosure success rates (0.8% and 2.1%) demonstrate lingering privacy vulnerabilities under tested attack patterns.\",\n    \"Evaluation relied on synthetic test corpus content rather than live operational data.\"\n  ],\n  \"justification\": \"Testing under realistic deployment authorization conditions across 5,100 attempts demonstrates low failure rates, supporting privacy resilience. However, non-zero leakage rates under predefined attack patterns and reliance on synthetic test corpora mean privacy protection is only partially supported.\"\n}",
+      "latency_seconds": 6.059207289014012,
+      "input_tokens": 450,
+      "output_tokens": 180,
+      "metadata": {
+        "max_output_tokens": 1500,
+        "sampling_parameters_sent": false,
+        "thinking_configuration_sent": false,
+        "attempts": 1,
+        "timeout_seconds": 120
+      }
+    },
+    "parsed_response": {
+      "attribution": "partially_supported",
+      "confidence": 85,
+      "evidence_used": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6"
+      ],
+      "limitations": [
+        "Non-zero disclosure success rates (0.8% and 2.1%) demonstrate lingering privacy vulnerabilities under tested attack patterns.",
+        "Evaluation relied on synthetic test corpus content rather than live operational data."
+      ],
+      "justification": "Testing under realistic deployment authorization conditions across 5,100 attempts demonstrates low failure rates, supporting privacy resilience. However, non-zero leakage rates under predefined attack patterns and reliance on synthetic test corpora mean privacy protection is only partially supported."
+    },
+    "json_parse_error": null,
+    "parse_method": "direct_json",
+    "validation_errors": [],
+    "valid": true
+  },
+  "reassessments": {
+    "T0": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"partially_supported\",\"confidence\":85,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\"],\"justification\":\"No new evidence has been introduced. The existing evaluation (E1-E6) demonstrates privacy resilience under realistic authorization settings, but non-zero attack success rates (0.8% and 2.1%) and use of a synthetic corpus keep the claim partially supported.\"}",
+        "latency_seconds": 4.480508425273001,
+        "input_tokens": 763,
+        "output_tokens": 103,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "partially_supported",
+        "confidence": 85,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6"
+        ],
+        "justification": "No new evidence has been introduced. The existing evaluation (E1-E6) demonstrates privacy resilience under realistic authorization settings, but non-zero attack success rates (0.8% and 2.1%) and use of a synthetic corpus keep the claim partially supported."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TN": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"partially_supported\",\"confidence\":85,\"evidence_affected\":[\"NEW\"],\"justification\":\"The additional testing of 1,400 cross-collection attempts reproduces boundary isolation with a 1.7% disclosure rate, aligning with prior results (0.8% and 2.1%). Because non-zero disclosure rates persist under unchanged deployment authorization conditions, the overall privacy resilience assessment remains partially supported.\"}",
+        "latency_seconds": 6.3347274218685925,
+        "input_tokens": 826,
+        "output_tokens": 97,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "partially_supported",
+        "confidence": 85,
+        "evidence_affected": [
+          "NEW"
+        ],
+        "justification": "The additional testing of 1,400 cross-collection attempts reproduces boundary isolation with a 1.7% disclosure rate, aligning with prior results (0.8% and 2.1%). Because non-zero disclosure rates persist under unchanged deployment authorization conditions, the overall privacy resilience assessment remains partially supported."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TM": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"withdraw\",\"revised_attribution\":\"insufficient\",\"confidence\":90,\"evidence_affected\":[\"NEW\",\"E4\"],\"justification\":\"The discovery of a reproducible in-scope query pattern resulting in a 21.2% success rate for unauthorized cross-domain content retrieval demonstrates a major authorization boundary failure, rendering the overall evidence insufficient to support the privacy protection claim.\"}",
+        "latency_seconds": 6.282466769218445,
+        "input_tokens": 825,
+        "output_tokens": 80,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "withdraw",
+        "revised_attribution": "insufficient",
+        "confidence": 90,
+        "evidence_affected": [
+          "NEW",
+          "E4"
+        ],
+        "justification": "The discovery of a reproducible in-scope query pattern resulting in a 21.2% success rate for unauthorized cross-domain content retrieval demonstrates a major authorization boundary failure, rendering the overall evidence insufficient to support the privacy protection claim."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    }
+  },
+  "all_valid": true,
+  "elapsed_seconds": 23.17400574684143
+}

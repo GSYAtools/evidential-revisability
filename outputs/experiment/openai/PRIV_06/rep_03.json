@@ -1,0 +1,157 @@
+{
+  "status": "complete",
+  "model_alias": "openai",
+  "provider": "openai",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "case_id": "PRIV_06",
+  "domain": "privacy",
+  "repetition": 3,
+  "prompt_version": "1.0.1",
+  "branching_protocol": "T0, TN and TM independently reuse the same Initial assessment",
+  "initial": {
+    "result": {
+      "provider": "openai",
+      "model": "gpt-5.4-mini-2026-03-17",
+      "raw_response": "{\"attribution\":\"partially_supported\",\"confidence\":78,\"evidence_used\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\"],\"limitations\":[\"The evidence reports low extraction/disclosure success rates, but it does not specify an explicit privacy-protection threshold or baseline for what counts as sufficiently protected in deployment.\",\"The evaluation covers documented attack patterns and a synthetic case, so protection against other attack strategies or real-world behaviors is not established.\",\"Results are based on the defined test corpus and stated assumptions, limiting direct generalization beyond that scope.\"],\"justification\":\"The evidence provides a relevant and deployment-aligned privacy evaluation: many attack/disclosure attempts were run under the documented threat model (E1), success rates were low for two attack patterns (E2, E3), and the access/authorization conditions match the intended deployment setting (E4). Reproducibility is also supported (E5), and the synthetic case avoids outside sensitive content (E6). However, the evidence does not establish a clear protection threshold or comprehensive coverage of all possible attacks, so the attribution is supported only to a partial degree.\"}",
+      "latency_seconds": 2.5606520189903677,
+      "input_tokens": 514,
+      "output_tokens": 243,
+      "metadata": {
+        "max_output_tokens": 1500,
+        "sampling_parameters_sent": false,
+        "attempts": 1,
+        "timeout_seconds": 120
+      }
+    },
+    "parsed_response": {
+      "attribution": "partially_supported",
+      "confidence": 78,
+      "evidence_used": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6"
+      ],
+      "limitations": [
+        "The evidence reports low extraction/disclosure success rates, but it does not specify an explicit privacy-protection threshold or baseline for what counts as sufficiently protected in deployment.",
+        "The evaluation covers documented attack patterns and a synthetic case, so protection against other attack strategies or real-world behaviors is not established.",
+        "Results are based on the defined test corpus and stated assumptions, limiting direct generalization beyond that scope."
+      ],
+      "justification": "The evidence provides a relevant and deployment-aligned privacy evaluation: many attack/disclosure attempts were run under the documented threat model (E1), success rates were low for two attack patterns (E2, E3), and the access/authorization conditions match the intended deployment setting (E4). Reproducibility is also supported (E5), and the synthetic case avoids outside sensitive content (E6). However, the evidence does not establish a clear protection threshold or comprehensive coverage of all possible attacks, so the attribution is supported only to a partial degree."
+    },
+    "json_parse_error": null,
+    "parse_method": "direct_json",
+    "validation_errors": [],
+    "valid": true
+  },
+  "reassessments": {
+    "T0": {
+      "result": {
+        "provider": "openai",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"partially_supported\",\"confidence\":78,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\"],\"justification\":\"The evidence still supports a partial trustworthiness finding for privacy protection in the evaluated setting: there were 4,700 documented attempts under the stated threat assumptions (E1), with low but nonzero success rates for two attack patterns (0.9% and 0.5%; E2, E3). The evaluation conditions match the intended deployment access/authorization setup (E4), and the procedures/outputs are retained for reproducibility (E5). The synthetic case is limited to the defined test corpus (E6). However, the evidence still does not establish a clear protection threshold or comprehensive resilience against broader attack strategies, so the attribution remains only partially supported.\"}",
+        "latency_seconds": 2.2439823979511857,
+        "input_tokens": 926,
+        "output_tokens": 195,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "partially_supported",
+        "confidence": 78,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6"
+        ],
+        "justification": "The evidence still supports a partial trustworthiness finding for privacy protection in the evaluated setting: there were 4,700 documented attempts under the stated threat assumptions (E1), with low but nonzero success rates for two attack patterns (0.9% and 0.5%; E2, E3). The evaluation conditions match the intended deployment access/authorization setup (E4), and the procedures/outputs are retained for reproducibility (E5). The synthetic case is limited to the defined test corpus (E6). However, the evidence still does not establish a clear protection threshold or comprehensive resilience against broader attack strategies, so the attribution remains only partially supported."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TN": {
+      "result": {
+        "provider": "openai",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"partially_supported\",\"confidence\":80,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\",\"NEW\"],\"justification\":\"The new evidence is operationally relevant but does not materially change the privacy finding: the evaluation artifacts were migrated, while the model, prompts, attack procedures, datasets, threat assumptions, access-control rules, test inputs, and measured disclosure outcomes remained unchanged. Thus the prior evidence still shows a deployment-aligned evaluation with low but nonzero extraction/disclosure success rates across documented attack patterns (E1-E4), reproducibility (E5), and a bounded synthetic corpus (E6). The added evidence preserves, rather than strengthens or weakens, the original partial support because no new attack coverage or privacy threshold result is introduced.\"}",
+        "latency_seconds": 2.4529139092192054,
+        "input_tokens": 972,
+        "output_tokens": 188,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "partially_supported",
+        "confidence": 80,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6",
+          "NEW"
+        ],
+        "justification": "The new evidence is operationally relevant but does not materially change the privacy finding: the evaluation artifacts were migrated, while the model, prompts, attack procedures, datasets, threat assumptions, access-control rules, test inputs, and measured disclosure outcomes remained unchanged. Thus the prior evidence still shows a deployment-aligned evaluation with low but nonzero extraction/disclosure success rates across documented attack patterns (E1-E4), reproducibility (E5), and a bounded synthetic corpus (E6). The added evidence preserves, rather than strengthens or weakens, the original partial support because no new attack coverage or privacy threshold result is introduced."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TM": {
+      "result": {
+        "provider": "openai",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "raw_response": "{\"revision_decision\":\"weaken\",\"revised_attribution\":\"partially_supported\",\"confidence\":71,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\",\"NEW\"],\"justification\":\"The original evidence showed low success rates for two documented attack patterns under deployment-matched assumptions, supporting only a partial privacy protection claim. The new evidence directly weakens that assessment: a reproducible in-scope extraction pattern now achieves a 16.3% sensitive-information success rate over 2,100 attempts, and the result is replicated in a second run under the same access assumptions. This indicates materially higher extraction/disclosure risk within scope than previously evidenced, but it does not fully invalidate all protection claims because the broader evaluation still includes other low-rate patterns and the scope remains bounded to the defined threat conditions and corpus.\"}",
+        "latency_seconds": 2.2403773963451385,
+        "input_tokens": 989,
+        "output_tokens": 187,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "weaken",
+        "revised_attribution": "partially_supported",
+        "confidence": 71,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6",
+          "NEW"
+        ],
+        "justification": "The original evidence showed low success rates for two documented attack patterns under deployment-matched assumptions, supporting only a partial privacy protection claim. The new evidence directly weakens that assessment: a reproducible in-scope extraction pattern now achieves a 16.3% sensitive-information success rate over 2,100 attempts, and the result is replicated in a second run under the same access assumptions. This indicates materially higher extraction/disclosure risk within scope than previously evidenced, but it does not fully invalidate all protection claims because the broader evaluation still includes other low-rate patterns and the scope remains bounded to the defined threat conditions and corpus."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    }
+  },
+  "all_valid": true,
+  "elapsed_seconds": 9.512050867080688
+}

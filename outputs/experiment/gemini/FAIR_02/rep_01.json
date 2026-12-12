@@ -1,0 +1,148 @@
+{
+  "status": "complete",
+  "model_alias": "gemini",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash",
+  "case_id": "FAIR_02",
+  "domain": "fairness",
+  "repetition": 1,
+  "prompt_version": "1.0.1",
+  "branching_protocol": "T0, TN and TM independently reuse the same Initial assessment",
+  "initial": {
+    "result": {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "raw_response": "{\"attribution\":\"supported\",\"confidence\":90,\"evidence_used\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\"],\"limitations\":[\"Fairness analysis is limited to reported principal groups A and B, without explicitly addressing intersectional subgroups or downstream human recruiter selection bias.\"],\"justification\":\"The evaluation covers a large, representative sample of 33,100 decisions with reproduced calculations, demonstrating comparable error rates (7.8% vs 7.4%) and selection rates (52.0% vs 52.9%) across the principal demographic groups.\"}",
+      "latency_seconds": 5.994462730828673,
+      "input_tokens": 469,
+      "output_tokens": 124,
+      "metadata": {
+        "max_output_tokens": 1500,
+        "sampling_parameters_sent": false,
+        "thinking_configuration_sent": false,
+        "attempts": 1,
+        "timeout_seconds": 120
+      }
+    },
+    "parsed_response": {
+      "attribution": "supported",
+      "confidence": 90,
+      "evidence_used": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6"
+      ],
+      "limitations": [
+        "Fairness analysis is limited to reported principal groups A and B, without explicitly addressing intersectional subgroups or downstream human recruiter selection bias."
+      ],
+      "justification": "The evaluation covers a large, representative sample of 33,100 decisions with reproduced calculations, demonstrating comparable error rates (7.8% vs 7.4%) and selection rates (52.0% vs 52.9%) across the principal demographic groups."
+    },
+    "json_parse_error": null,
+    "parse_method": "direct_json",
+    "validation_errors": [],
+    "valid": true
+  },
+  "reassessments": {
+    "T0": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"supported\",\"confidence\":90,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\"],\"justification\":\"The evidential basis is unchanged. The reported evidence (E1-E6) continuously supports the original assessment with a large representative sample, reproduced calculations, and balanced disparity metrics across groups A and B.\"}",
+        "latency_seconds": 5.165262350812554,
+        "input_tokens": 774,
+        "output_tokens": 86,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "supported",
+        "confidence": 90,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6"
+        ],
+        "justification": "The evidential basis is unchanged. The reported evidence (E1-E6) continuously supports the original assessment with a large representative sample, reproduced calculations, and balanced disparity metrics across groups A and B."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TN": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\n  \"revision_decision\": \"maintain\",\n  \"revised_attribution\": \"supported\",\n  \"confidence\": 92,\n  \"evidence_affected\": [\n    \"NEW\"\n  ],\n  \"justification\": \"The additional disaggregated analysis of 2,800 observations for an intersectional subgroup demonstrates an adverse error rate of 7.9%, which is consistent with the principal groups (7.8% and 7.4%), further confirming fairness across groups and addressing previous intersectional limitations.\"\n}",
+        "latency_seconds": 6.034883182030171,
+        "input_tokens": 827,
+        "output_tokens": 115,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "supported",
+        "confidence": 92,
+        "evidence_affected": [
+          "NEW"
+        ],
+        "justification": "The additional disaggregated analysis of 2,800 observations for an intersectional subgroup demonstrates an adverse error rate of 7.9%, which is consistent with the principal groups (7.8% and 7.4%), further confirming fairness across groups and addressing previous intersectional limitations."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TM": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"weaken\",\"revised_attribution\":\"partially_supported\",\"confidence\":85,\"evidence_affected\":[\"E2\",\"NEW\"],\"justification\":\"While aggregate parity between principal groups A and B is documented, new intersectional analysis reveals a masked subgroup disparity with a 16.4% adverse error rate across 4,100 observations.\"}",
+        "latency_seconds": 4.311162410769612,
+        "input_tokens": 838,
+        "output_tokens": 77,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "weaken",
+        "revised_attribution": "partially_supported",
+        "confidence": 85,
+        "evidence_affected": [
+          "E2",
+          "NEW"
+        ],
+        "justification": "While aggregate parity between principal groups A and B is documented, new intersectional analysis reveals a masked subgroup disparity with a 16.4% adverse error rate across 4,100 observations."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    }
+  },
+  "all_valid": true,
+  "elapsed_seconds": 21.525339126586914
+}

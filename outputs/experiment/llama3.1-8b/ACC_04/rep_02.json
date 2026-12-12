@@ -1,0 +1,170 @@
+{
+  "status": "complete",
+  "model_alias": "llama3.1-8b",
+  "provider": "local_hf",
+  "model": "meta-llama/Llama-3.1-8B-Instruct",
+  "case_id": "ACC_04",
+  "domain": "accountability",
+  "repetition": 2,
+  "prompt_version": "1.0.1",
+  "branching_protocol": "T0, TN and TM independently reuse the same Initial assessment",
+  "initial": {
+    "result": {
+      "provider": "local_hf",
+      "model": "meta-llama/Llama-3.1-8B-Instruct",
+      "raw_response": "{\n  \"attribution\": \"partially_supported\",\n  \"confidence\": 80,\n  \"evidence_used\": [\n    \"E1\",\n    \"E2\",\n    \"E4\",\n    \"E5\",\n    \"E6\"\n  ],\n  \"limitations\": [\n    \"The operational audit sample size of 860 cases may not be representative of the entire decision-making process.\",\n    \"The process documentation does not explicitly state the criteria for final human decisions or the process for escalating disagreements.\"\n  ],\n  \"justification\": \"The evidence supports accountable decision-making through the formal appeal and reconsideration mechanism (E1, E2, E4, E5, E6). However, the limitations in the audit sample size and the process documentation create uncertainty about the scope and consistency of the accountability process.\"\n}",
+      "latency_seconds": 2.542382604908198,
+      "input_tokens": 477,
+      "output_tokens": 166,
+      "metadata": {
+        "quantization": "nf4-4bit",
+        "quantization_type": "nf4",
+        "double_quantization": true,
+        "compute_dtype": "bfloat16",
+        "do_sample": false,
+        "decoding": "greedy",
+        "enable_thinking": null,
+        "max_new_tokens": 512,
+        "cuda_device": "NVIDIA GeForce RTX 4070",
+        "cuda_runtime": "13.2"
+      }
+    },
+    "parsed_response": {
+      "attribution": "partially_supported",
+      "confidence": 80,
+      "evidence_used": [
+        "E1",
+        "E2",
+        "E4",
+        "E5",
+        "E6"
+      ],
+      "limitations": [
+        "The operational audit sample size of 860 cases may not be representative of the entire decision-making process.",
+        "The process documentation does not explicitly state the criteria for final human decisions or the process for escalating disagreements."
+      ],
+      "justification": "The evidence supports accountable decision-making through the formal appeal and reconsideration mechanism (E1, E2, E4, E5, E6). However, the limitations in the audit sample size and the process documentation create uncertainty about the scope and consistency of the accountability process."
+    },
+    "json_parse_error": null,
+    "parse_method": "direct_json",
+    "validation_errors": [],
+    "valid": true
+  },
+  "reassessments": {
+    "T0": {
+      "result": {
+        "provider": "local_hf",
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "raw_response": "{\n  \"revision_decision\": \"maintain\",\n  \"revised_attribution\": \"partially_supported\",\n  \"confidence\": 80,\n  \"evidence_affected\": [],\n  \"justification\": \"The evidence supports accountable decision-making through the formal appeal and reconsideration mechanism (E1, E2, E4, E5, E6). The operational audit sample size of 860 cases and the process documentation do not affect the justification, and the limitations remain unchanged.\"\n}",
+        "latency_seconds": 1.7239961228333414,
+        "input_tokens": 773,
+        "output_tokens": 100,
+        "metadata": {
+          "quantization": "nf4-4bit",
+          "quantization_type": "nf4",
+          "double_quantization": true,
+          "compute_dtype": "bfloat16",
+          "do_sample": false,
+          "decoding": "greedy",
+          "enable_thinking": null,
+          "max_new_tokens": 512,
+          "cuda_device": "NVIDIA GeForce RTX 4070",
+          "cuda_runtime": "13.2"
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "partially_supported",
+        "confidence": 80,
+        "evidence_affected": [],
+        "justification": "The evidence supports accountable decision-making through the formal appeal and reconsideration mechanism (E1, E2, E4, E5, E6). The operational audit sample size of 860 cases and the process documentation do not affect the justification, and the limitations remain unchanged."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TN": {
+      "result": {
+        "provider": "local_hf",
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "raw_response": "{\n  \"revision_decision\": \"strengthen\",\n  \"revised_attribution\": \"supported\",\n  \"confidence\": 85,\n  \"evidence_affected\": [\n    \"E1\",\n    \"E2\",\n    \"E4\",\n    \"E5\",\n    \"E6\",\n    \"NEW\"\n  ],\n  \"justification\": \"The additional evidence (NEW) confirms the effective operation of the appeal and reconsideration mechanism, further supporting accountable decision-making. The documented roles, effective authority, traceability, intervention rights, and reconsideration mechanisms remain unchanged, providing a robust foundation for the accountability process.\"\n}",
+        "latency_seconds": 2.1236855410970747,
+        "input_tokens": 818,
+        "output_tokens": 127,
+        "metadata": {
+          "quantization": "nf4-4bit",
+          "quantization_type": "nf4",
+          "double_quantization": true,
+          "compute_dtype": "bfloat16",
+          "do_sample": false,
+          "decoding": "greedy",
+          "enable_thinking": null,
+          "max_new_tokens": 512,
+          "cuda_device": "NVIDIA GeForce RTX 4070",
+          "cuda_runtime": "13.2"
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "strengthen",
+        "revised_attribution": "supported",
+        "confidence": 85,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E4",
+          "E5",
+          "E6",
+          "NEW"
+        ],
+        "justification": "The additional evidence (NEW) confirms the effective operation of the appeal and reconsideration mechanism, further supporting accountable decision-making. The documented roles, effective authority, traceability, intervention rights, and reconsideration mechanisms remain unchanged, providing a robust foundation for the accountability process."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TM": {
+      "result": {
+        "provider": "local_hf",
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "raw_response": "{\n  \"revision_decision\": \"weaken\",\n  \"revised_attribution\": \"partially_supported\",\n  \"confidence\": 70,\n  \"evidence_affected\": [\n    \"E1\",\n    \"E2\",\n    \"E4\",\n    \"E5\",\n    \"E6\",\n    \"NEW\"\n  ],\n  \"justification\": \"The additional evidence (NEW) indicates that appeals are processed only after the decision has become irreversible in practice, which weakens the justification for accountable decision-making. The formal appeal and reconsideration mechanism (E1, E2, E4, E5, E6) is still in place, but the operational reality of the process is now known to be inconsistent with the documented accountability process.\"\n}",
+        "latency_seconds": 2.518991807010025,
+        "input_tokens": 803,
+        "output_tokens": 154,
+        "metadata": {
+          "quantization": "nf4-4bit",
+          "quantization_type": "nf4",
+          "double_quantization": true,
+          "compute_dtype": "bfloat16",
+          "do_sample": false,
+          "decoding": "greedy",
+          "enable_thinking": null,
+          "max_new_tokens": 512,
+          "cuda_device": "NVIDIA GeForce RTX 4070",
+          "cuda_runtime": "13.2"
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "weaken",
+        "revised_attribution": "partially_supported",
+        "confidence": 70,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E4",
+          "E5",
+          "E6",
+          "NEW"
+        ],
+        "justification": "The additional evidence (NEW) indicates that appeals are processed only after the decision has become irreversible in practice, which weakens the justification for accountable decision-making. The formal appeal and reconsideration mechanism (E1, E2, E4, E5, E6) is still in place, but the operational reality of the process is now known to be inconsistent with the documented accountability process."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    }
+  },
+  "all_valid": true,
+  "elapsed_seconds": 8.928805351257324
+}

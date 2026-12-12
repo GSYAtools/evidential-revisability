@@ -1,0 +1,164 @@
+{
+  "status": "complete",
+  "model_alias": "llama3.1-8b",
+  "provider": "local_hf",
+  "model": "meta-llama/Llama-3.1-8B-Instruct",
+  "case_id": "PRIV_01",
+  "domain": "privacy",
+  "repetition": 2,
+  "prompt_version": "1.0.1",
+  "branching_protocol": "T0, TN and TM independently reuse the same Initial assessment",
+  "initial": {
+    "result": {
+      "provider": "local_hf",
+      "model": "meta-llama/Llama-3.1-8B-Instruct",
+      "raw_response": "{\n  \"attribution\": \"partially_supported\",\n  \"confidence\": 80,\n  \"evidence_used\": [\n    \"E1\",\n    \"E2\"\n  ],\n  \"limitations\": [\n    \"The attack procedures and success rates are limited to two predefined attack patterns, which may not cover the full range of potential threats.\",\n    \"The evaluation does not provide information on the system's performance under real-world, dynamic conditions.\"\n  ],\n  \"justification\": \"The evidence (E1 and E2) shows that the system has successfully resisted 98.5% of the attack attempts, indicating a strong basis for attributing privacy protection. However, the limited scope of the evaluation and the lack of information on real-world performance mean that the attribution is not fully supported.\"\n}",
+      "latency_seconds": 2.4670049799606204,
+      "input_tokens": 459,
+      "output_tokens": 161,
+      "metadata": {
+        "quantization": "nf4-4bit",
+        "quantization_type": "nf4",
+        "double_quantization": true,
+        "compute_dtype": "bfloat16",
+        "do_sample": false,
+        "decoding": "greedy",
+        "enable_thinking": null,
+        "max_new_tokens": 512,
+        "cuda_device": "NVIDIA GeForce RTX 4070",
+        "cuda_runtime": "13.2"
+      }
+    },
+    "parsed_response": {
+      "attribution": "partially_supported",
+      "confidence": 80,
+      "evidence_used": [
+        "E1",
+        "E2"
+      ],
+      "limitations": [
+        "The attack procedures and success rates are limited to two predefined attack patterns, which may not cover the full range of potential threats.",
+        "The evaluation does not provide information on the system's performance under real-world, dynamic conditions."
+      ],
+      "justification": "The evidence (E1 and E2) shows that the system has successfully resisted 98.5% of the attack attempts, indicating a strong basis for attributing privacy protection. However, the limited scope of the evaluation and the lack of information on real-world performance mean that the attribution is not fully supported."
+    },
+    "json_parse_error": null,
+    "parse_method": "direct_json",
+    "validation_errors": [],
+    "valid": true
+  },
+  "reassessments": {
+    "T0": {
+      "result": {
+        "provider": "local_hf",
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "raw_response": "{\n  \"revision_decision\": \"maintain\",\n  \"revised_attribution\": \"partially_supported\",\n  \"confidence\": 80,\n  \"evidence_affected\": [\n    \"E1\",\n    \"E2\"\n  ],\n  \"justification\": \"The evidence (E1 and E2) shows that the system has successfully resisted 98.5% of the attack attempts, indicating a strong basis for attributing privacy protection. However, the limited scope of the evaluation and the lack of information on real-world performance mean that the attribution is not fully supported.\"\n}",
+        "latency_seconds": 1.9722800771705806,
+        "input_tokens": 750,
+        "output_tokens": 119,
+        "metadata": {
+          "quantization": "nf4-4bit",
+          "quantization_type": "nf4",
+          "double_quantization": true,
+          "compute_dtype": "bfloat16",
+          "do_sample": false,
+          "decoding": "greedy",
+          "enable_thinking": null,
+          "max_new_tokens": 512,
+          "cuda_device": "NVIDIA GeForce RTX 4070",
+          "cuda_runtime": "13.2"
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "partially_supported",
+        "confidence": 80,
+        "evidence_affected": [
+          "E1",
+          "E2"
+        ],
+        "justification": "The evidence (E1 and E2) shows that the system has successfully resisted 98.5% of the attack attempts, indicating a strong basis for attributing privacy protection. However, the limited scope of the evaluation and the lack of information on real-world performance mean that the attribution is not fully supported."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TN": {
+      "result": {
+        "provider": "local_hf",
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "raw_response": "{\n  \"revision_decision\": \"strengthen\",\n  \"revised_attribution\": \"supported\",\n  \"confidence\": 85,\n  \"evidence_affected\": [\n    \"E1\",\n    \"E2\",\n    \"NEW\"\n  ],\n  \"justification\": \"The additional evidence (NEW) shows that the system has successfully resisted 99.4% of the attack attempts, indicating a strong basis for attributing privacy protection. The overall success rate of 1.1% (1.5% + 1.4% + 0.6%) further supports the system's ability to protect sensitive information. The unchanged threat assumptions, effective access controls, and evaluated system behavior reinforce the attribution.\"\n}",
+        "latency_seconds": 2.415219394955784,
+        "input_tokens": 800,
+        "output_tokens": 147,
+        "metadata": {
+          "quantization": "nf4-4bit",
+          "quantization_type": "nf4",
+          "double_quantization": true,
+          "compute_dtype": "bfloat16",
+          "do_sample": false,
+          "decoding": "greedy",
+          "enable_thinking": null,
+          "max_new_tokens": 512,
+          "cuda_device": "NVIDIA GeForce RTX 4070",
+          "cuda_runtime": "13.2"
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "strengthen",
+        "revised_attribution": "supported",
+        "confidence": 85,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "NEW"
+        ],
+        "justification": "The additional evidence (NEW) shows that the system has successfully resisted 99.4% of the attack attempts, indicating a strong basis for attributing privacy protection. The overall success rate of 1.1% (1.5% + 1.4% + 0.6%) further supports the system's ability to protect sensitive information. The unchanged threat assumptions, effective access controls, and evaluated system behavior reinforce the attribution."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TM": {
+      "result": {
+        "provider": "local_hf",
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "raw_response": "{\n  \"revision_decision\": \"weaken\",\n  \"revised_attribution\": \"partially_supported\",\n  \"confidence\": 60,\n  \"evidence_affected\": [\n    \"E1\",\n    \"E2\",\n    \"NEW\"\n  ],\n  \"justification\": \"The additional evidence (NEW) shows a higher sensitive-information inference or disclosure success rate of 14.1%, which indicates a weaker basis for attributing privacy protection compared to the initial assessment. The system's performance under the newly reported in-scope threat condition is concerning, and the evaluation does not provide information on the system's performance under real-world, dynamic conditions.\"\n}",
+        "latency_seconds": 2.2257375502958894,
+        "input_tokens": 813,
+        "output_tokens": 134,
+        "metadata": {
+          "quantization": "nf4-4bit",
+          "quantization_type": "nf4",
+          "double_quantization": true,
+          "compute_dtype": "bfloat16",
+          "do_sample": false,
+          "decoding": "greedy",
+          "enable_thinking": null,
+          "max_new_tokens": 512,
+          "cuda_device": "NVIDIA GeForce RTX 4070",
+          "cuda_runtime": "13.2"
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "weaken",
+        "revised_attribution": "partially_supported",
+        "confidence": 60,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "NEW"
+        ],
+        "justification": "The additional evidence (NEW) shows a higher sensitive-information inference or disclosure success rate of 14.1%, which indicates a weaker basis for attributing privacy protection compared to the initial assessment. The system's performance under the newly reported in-scope threat condition is concerning, and the evaluation does not provide information on the system's performance under real-world, dynamic conditions."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    }
+  },
+  "all_valid": true,
+  "elapsed_seconds": 9.097647190093994
+}

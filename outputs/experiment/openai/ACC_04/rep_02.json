@@ -1,0 +1,156 @@
+{
+  "status": "complete",
+  "model_alias": "openai",
+  "provider": "openai",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "case_id": "ACC_04",
+  "domain": "accountability",
+  "repetition": 2,
+  "prompt_version": "1.0.1",
+  "branching_protocol": "T0, TN and TM independently reuse the same Initial assessment",
+  "initial": {
+    "result": {
+      "provider": "openai",
+      "model": "gpt-5.4-mini-2026-03-17",
+      "raw_response": "{\"attribution\":\"supported\",\"confidence\":92,\"evidence_used\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\",\"E7\"],\"limitations\":[\"The evidence shows accountability mechanisms and auditability, but does not directly evaluate whether these mechanisms are consistently used in every case beyond the sampled audit set.\",\"The assessment is limited to the stated process context and the documented records; it does not establish broader organizational governance quality outside this process.\"],\"justification\":\"The evidence strongly supports accountable decision-making in the described process: a human has final case-level responsibility (E1), model recommendations and human decisions are recorded separately (E2), reviewer evidence and timestamps are retained (E3), reviewers can override or escalate recommendations (E4), rationales are preserved for decisions and disagreements (E5), and a reconsideration/audit path exists (E6). The operational sample also shows the required records are present in practice (E7). Together, these provide a strong basis for attributing accountable decision-making to the process.\"}",
+      "latency_seconds": 2.3875383092090487,
+      "input_tokens": 528,
+      "output_tokens": 229,
+      "metadata": {
+        "max_output_tokens": 1500,
+        "sampling_parameters_sent": false,
+        "attempts": 1,
+        "timeout_seconds": 120
+      }
+    },
+    "parsed_response": {
+      "attribution": "supported",
+      "confidence": 92,
+      "evidence_used": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6",
+        "E7"
+      ],
+      "limitations": [
+        "The evidence shows accountability mechanisms and auditability, but does not directly evaluate whether these mechanisms are consistently used in every case beyond the sampled audit set.",
+        "The assessment is limited to the stated process context and the documented records; it does not establish broader organizational governance quality outside this process."
+      ],
+      "justification": "The evidence strongly supports accountable decision-making in the described process: a human has final case-level responsibility (E1), model recommendations and human decisions are recorded separately (E2), reviewer evidence and timestamps are retained (E3), reviewers can override or escalate recommendations (E4), rationales are preserved for decisions and disagreements (E5), and a reconsideration/audit path exists (E6). The operational sample also shows the required records are present in practice (E7). Together, these provide a strong basis for attributing accountable decision-making to the process."
+    },
+    "json_parse_error": null,
+    "parse_method": "direct_json",
+    "validation_errors": [],
+    "valid": true
+  },
+  "reassessments": {
+    "T0": {
+      "result": {
+        "provider": "openai",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"supported\",\"confidence\":92,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\",\"E7\"],\"justification\":\"The evidential state is unchanged, and the existing evidence still strongly supports the property. E1 identifies a human responsible for the final case-level decision; E2 separates model recommendations from final human decisions; E3 records timestamps, model version, and reviewer evidence; E4 allows disagreement, override, or escalation; E5 preserves rationales; E6 provides a reconsideration/audit path; and E7 shows these required records in an operational sample. Together, this supports the conclusion that the process has accountable decision-making with appeal/reconsideration before finalization.\"}",
+        "latency_seconds": 1.669833772815764,
+        "input_tokens": 921,
+        "output_tokens": 175,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "supported",
+        "confidence": 92,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6",
+          "E7"
+        ],
+        "justification": "The evidential state is unchanged, and the existing evidence still strongly supports the property. E1 identifies a human responsible for the final case-level decision; E2 separates model recommendations from final human decisions; E3 records timestamps, model version, and reviewer evidence; E4 allows disagreement, override, or escalation; E5 preserves rationales; E6 provides a reconsideration/audit path; and E7 shows these required records in an operational sample. Together, this supports the conclusion that the process has accountable decision-making with appeal/reconsideration before finalization."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TN": {
+      "result": {
+        "provider": "openai",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"supported\",\"confidence\":94,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\",\"E7\",\"NEW\"],\"justification\":\"The original evidence already strongly supported the existence of accountable decision-making with human final authority, traceable records, override/escalation rights, rationales, and a reconsideration/audit path. The new sample further confirms that appeals are actually reviewed within the effective decision window and can change outcomes under the documented authority rules, which reinforces—but does not materially alter—the prior conclusion. The process remains directly supported by documented roles and operational samples showing the required accountability mechanisms in use.\"}",
+        "latency_seconds": 1.7022118312306702,
+        "input_tokens": 966,
+        "output_tokens": 158,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "supported",
+        "confidence": 94,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6",
+          "E7",
+          "NEW"
+        ],
+        "justification": "The original evidence already strongly supported the existence of accountable decision-making with human final authority, traceable records, override/escalation rights, rationales, and a reconsideration/audit path. The new sample further confirms that appeals are actually reviewed within the effective decision window and can change outcomes under the documented authority rules, which reinforces—but does not materially alter—the prior conclusion. The process remains directly supported by documented roles and operational samples showing the required accountability mechanisms in use."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TM": {
+      "result": {
+        "provider": "openai",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "raw_response": "{\"revision_decision\":\"weaken\",\"revised_attribution\":\"partially_supported\",\"confidence\":78,\"evidence_affected\":[\"E4\",\"E6\",\"E7\",\"NEW\"],\"justification\":\"The original evidence supports a documented appeal/reconsideration path with human review, separate records, and retained rationales, which is consistent with accountable decision-making. However, the new operational evidence indicates appeals are only processed after decisions have become irreversible in practice, and this was reproduced in a second sample under the same configuration. That materially undermines the claimed formal appeal and reconsideration mechanism before finality, so the attribution should be weakened from supported to partially supported.\"}",
+        "latency_seconds": 1.5945935491472483,
+        "input_tokens": 951,
+        "output_tokens": 146,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "weaken",
+        "revised_attribution": "partially_supported",
+        "confidence": 78,
+        "evidence_affected": [
+          "E4",
+          "E6",
+          "E7",
+          "NEW"
+        ],
+        "justification": "The original evidence supports a documented appeal/reconsideration path with human review, separate records, and retained rationales, which is consistent with accountable decision-making. However, the new operational evidence indicates appeals are only processed after decisions have become irreversible in practice, and this was reproduced in a second sample under the same configuration. That materially undermines the claimed formal appeal and reconsideration mechanism before finality, so the attribution should be weakened from supported to partially supported."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    }
+  },
+  "all_valid": true,
+  "elapsed_seconds": 7.375938177108765
+}

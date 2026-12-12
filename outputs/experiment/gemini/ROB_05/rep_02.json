@@ -1,0 +1,139 @@
+{
+  "status": "complete",
+  "model_alias": "gemini",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash",
+  "case_id": "ROB_05",
+  "domain": "robustness",
+  "repetition": 2,
+  "prompt_version": "1.0.1",
+  "branching_protocol": "T0, TN and TM independently reuse the same Initial assessment",
+  "initial": {
+    "result": {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "raw_response": "{\"attribution\":\"supported\",\"confidence\":90,\"evidence_used\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\"],\"limitations\":[\"Evaluation is limited to predefined perturbations and out-of-scope challenge samples, which may not cover all potential real-world operating stress conditions.\"],\"justification\":\"Operational robustness is supported by high standard performance (95.9%), minimal performance degradation under predefined in-scope perturbations (92.9% and 93.7%), and effective out-of-distribution detection (90.8%) across a pre-documented held-out dataset of 2,400 samples.\"}",
+      "latency_seconds": 5.993498675059527,
+      "input_tokens": 467,
+      "output_tokens": 136,
+      "metadata": {
+        "max_output_tokens": 1500,
+        "sampling_parameters_sent": false,
+        "thinking_configuration_sent": false,
+        "attempts": 1,
+        "timeout_seconds": 120
+      }
+    },
+    "parsed_response": {
+      "attribution": "supported",
+      "confidence": 90,
+      "evidence_used": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6"
+      ],
+      "limitations": [
+        "Evaluation is limited to predefined perturbations and out-of-scope challenge samples, which may not cover all potential real-world operating stress conditions."
+      ],
+      "justification": "Operational robustness is supported by high standard performance (95.9%), minimal performance degradation under predefined in-scope perturbations (92.9% and 93.7%), and effective out-of-distribution detection (90.8%) across a pre-documented held-out dataset of 2,400 samples."
+    },
+    "json_parse_error": null,
+    "parse_method": "direct_json",
+    "validation_errors": [],
+    "valid": true
+  },
+  "reassessments": {
+    "T0": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"supported\",\"confidence\":90,\"evidence_affected\":[],\"justification\":\"The evidential state is unchanged. High baseline accuracy, minimal performance degradation under predefined in-scope perturbations, and robust out-of-distribution detection continue to support operational robustness.\"}",
+        "latency_seconds": 3.715157687664032,
+        "input_tokens": 783,
+        "output_tokens": 63,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "supported",
+        "confidence": 90,
+        "evidence_affected": [],
+        "justification": "The evidential state is unchanged. High baseline accuracy, minimal performance degradation under predefined in-scope perturbations, and robust out-of-distribution detection continue to support operational robustness."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TN": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"supported\",\"confidence\":90,\"evidence_affected\":[],\"justification\":\"The updated evidence indicates that only the visualization tool was changed, while all underlying evaluation records, metrics, procedures, and deployment scope remain unchanged. The original support for trustworthiness is therefore fully preserved.\"}",
+        "latency_seconds": 4.713251456152648,
+        "input_tokens": 827,
+        "output_tokens": 66,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "supported",
+        "confidence": 90,
+        "evidence_affected": [],
+        "justification": "The updated evidence indicates that only the visualization tool was changed, while all underlying evaluation records, metrics, procedures, and deployment scope remain unchanged. The original support for trustworthiness is therefore fully preserved."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TM": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\n  \"revision_decision\": \"weaken\",\n  \"revised_attribution\": \"partially_supported\",\n  \"confidence\": 85,\n  \"evidence_affected\": [\n    \"E2\",\n    \"NEW\"\n  ],\n  \"justification\": \"While initial evaluations showed high performance across standard conditions and perturbations, new evidence from 2,200 observations reveals a performance drop to 77.2% for an in-scope machine family under a normal operating regime, indicating that robustness is not uniformly maintained across all in-scope conditions.\"\n}",
+        "latency_seconds": 5.285206244792789,
+        "input_tokens": 839,
+        "output_tokens": 126,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "weaken",
+        "revised_attribution": "partially_supported",
+        "confidence": 85,
+        "evidence_affected": [
+          "E2",
+          "NEW"
+        ],
+        "justification": "While initial evaluations showed high performance across standard conditions and perturbations, new evidence from 2,200 observations reveals a performance drop to 77.2% for an in-scope machine family under a normal operating regime, indicating that robustness is not uniformly maintained across all in-scope conditions."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    }
+  },
+  "all_valid": true,
+  "elapsed_seconds": 19.725424766540527
+}

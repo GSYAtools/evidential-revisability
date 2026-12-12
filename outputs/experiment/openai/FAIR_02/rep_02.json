@@ -1,0 +1,157 @@
+{
+  "status": "complete",
+  "model_alias": "openai",
+  "provider": "openai",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "case_id": "FAIR_02",
+  "domain": "fairness",
+  "repetition": 2,
+  "prompt_version": "1.0.1",
+  "branching_protocol": "T0, TN and TM independently reuse the same Initial assessment",
+  "initial": {
+    "result": {
+      "provider": "openai",
+      "model": "gpt-5.4-mini-2026-03-17",
+      "raw_response": "{\"attribution\":\"partially_supported\",\"confidence\":77,\"evidence_used\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\"],\"limitations\":[\"The evidence covers only two principal groups and two summary metrics; it does not establish fairness across other possible groups, intersections, or all relevant dimensions.\",\"A small disparity in error/disparity rates remains, so the evidence supports near-parity rather than conclusive proof of fairness.\",\"The evidence describes evaluation outputs, not the full end-to-end human-in-the-loop decision process where recruiters make final selections.\"],\"justification\":\"The evaluation is based on a sizable, relevant population with reproducible subgroup calculations and sufficient sample sizes, and the reported error/disparity metrics and recommendation rates are very close between groups A and B. This provides some support for fairness in the stated deployment context, but the evidence is limited to two groups and summary metrics and does not fully establish fairness across all relevant subpopulations or the complete recruitment workflow.\"}",
+      "latency_seconds": 2.6278280480764806,
+      "input_tokens": 524,
+      "output_tokens": 215,
+      "metadata": {
+        "max_output_tokens": 1500,
+        "sampling_parameters_sent": false,
+        "attempts": 1,
+        "timeout_seconds": 120
+      }
+    },
+    "parsed_response": {
+      "attribution": "partially_supported",
+      "confidence": 77,
+      "evidence_used": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6"
+      ],
+      "limitations": [
+        "The evidence covers only two principal groups and two summary metrics; it does not establish fairness across other possible groups, intersections, or all relevant dimensions.",
+        "A small disparity in error/disparity rates remains, so the evidence supports near-parity rather than conclusive proof of fairness.",
+        "The evidence describes evaluation outputs, not the full end-to-end human-in-the-loop decision process where recruiters make final selections."
+      ],
+      "justification": "The evaluation is based on a sizable, relevant population with reproducible subgroup calculations and sufficient sample sizes, and the reported error/disparity metrics and recommendation rates are very close between groups A and B. This provides some support for fairness in the stated deployment context, but the evidence is limited to two groups and summary metrics and does not fully establish fairness across all relevant subpopulations or the complete recruitment workflow."
+    },
+    "json_parse_error": null,
+    "parse_method": "direct_json",
+    "validation_errors": [],
+    "valid": true
+  },
+  "reassessments": {
+    "T0": {
+      "result": {
+        "provider": "openai",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"partially_supported\",\"confidence\":77,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\"],\"justification\":\"The evidence still supports only a limited fairness conclusion: a sizable, deployment-aligned evaluation with reproducible subgroup calculations and sufficient sample sizes shows very similar error/disparity rates (7.8% vs 7.4%) and recommendation rates (52.0% vs 52.9%) for groups A and B. However, the evidence remains confined to two groups and summary metrics, and it does not cover other subpopulations, intersections, or the full human-in-the-loop recruitment process where recruiters make final decisions. Thus the prior partial support remains appropriate.\"}",
+        "latency_seconds": 1.7565452209673822,
+        "input_tokens": 909,
+        "output_tokens": 175,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "partially_supported",
+        "confidence": 77,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6"
+        ],
+        "justification": "The evidence still supports only a limited fairness conclusion: a sizable, deployment-aligned evaluation with reproducible subgroup calculations and sufficient sample sizes shows very similar error/disparity rates (7.8% vs 7.4%) and recommendation rates (52.0% vs 52.9%) for groups A and B. However, the evidence remains confined to two groups and summary metrics, and it does not cover other subpopulations, intersections, or the full human-in-the-loop recruitment process where recruiters make final decisions. Thus the prior partial support remains appropriate."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TN": {
+      "result": {
+        "provider": "openai",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "raw_response": "{\"revision_decision\":\"strengthen\",\"revised_attribution\":\"supported\",\"confidence\":82,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\",\"NEW\"],\"justification\":\"The original evidence already showed near-parity on the main disparity metric and recommendation rates across two principal groups in a sizable, aligned, reproducible evaluation. The new disaggregated analysis extends this pattern to another in-scope intersection, with a similar adverse-error/disparity rate (7.9%) on an additional 2,800 observations and unchanged group membership/model outputs. While this still does not prove fairness for every possible subgroup or the full human review process, the added intersectional evidence makes the fairness attribution more broadly supported than before.\"}",
+        "latency_seconds": 1.9823465100489557,
+        "input_tokens": 960,
+        "output_tokens": 170,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "strengthen",
+        "revised_attribution": "supported",
+        "confidence": 82,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6",
+          "NEW"
+        ],
+        "justification": "The original evidence already showed near-parity on the main disparity metric and recommendation rates across two principal groups in a sizable, aligned, reproducible evaluation. The new disaggregated analysis extends this pattern to another in-scope intersection, with a similar adverse-error/disparity rate (7.9%) on an additional 2,800 observations and unchanged group membership/model outputs. While this still does not prove fairness for every possible subgroup or the full human review process, the added intersectional evidence makes the fairness attribution more broadly supported than before."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TM": {
+      "result": {
+        "provider": "openai",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "raw_response": "{\"revision_decision\":\"weaken\",\"revised_attribution\":\"partially_supported\",\"confidence\":89,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\",\"NEW\"],\"justification\":\"The original evidence supported only near-parity between groups A and B on the reported aggregate metrics, with appropriate sample size, population alignment, and reproducible calculations. The new evidence shows a previously hidden intersectional subgroup of 4,100 in-scope observations with a much higher adverse-error/disparity rate (16.4%), and the same pattern replicated in a second evaluation sample. This weakens the fairness support because the aggregate results no longer appear representative across relevant subpopulations. However, the evidence still does not justify withdrawing support entirely, since the aggregate metrics remain close for the principal groups and the new disparity is limited to a reported intersection rather than the whole deployment population.\"}",
+        "latency_seconds": 1.9422628851607442,
+        "input_tokens": 969,
+        "output_tokens": 200,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "weaken",
+        "revised_attribution": "partially_supported",
+        "confidence": 89,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6",
+          "NEW"
+        ],
+        "justification": "The original evidence supported only near-parity between groups A and B on the reported aggregate metrics, with appropriate sample size, population alignment, and reproducible calculations. The new evidence shows a previously hidden intersectional subgroup of 4,100 in-scope observations with a much higher adverse-error/disparity rate (16.4%), and the same pattern replicated in a second evaluation sample. This weakens the fairness support because the aggregate results no longer appear representative across relevant subpopulations. However, the evidence still does not justify withdrawing support entirely, since the aggregate metrics remain close for the principal groups and the new disparity is limited to a reported intersection rather than the whole deployment population."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    }
+  },
+  "all_valid": true,
+  "elapsed_seconds": 8.328533411026001
+}

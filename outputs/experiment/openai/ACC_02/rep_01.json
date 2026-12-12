@@ -1,0 +1,156 @@
+{
+  "status": "complete",
+  "model_alias": "openai",
+  "provider": "openai",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "case_id": "ACC_02",
+  "domain": "accountability",
+  "repetition": 1,
+  "prompt_version": "1.0.1",
+  "branching_protocol": "T0, TN and TM independently reuse the same Initial assessment",
+  "initial": {
+    "result": {
+      "provider": "openai",
+      "model": "gpt-5.4-mini-2026-03-17",
+      "raw_response": "{\"attribution\":\"supported\",\"confidence\":92,\"evidence_used\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\",\"E7\"],\"limitations\":[\"The evidence shows documented and auditable accountability, but it is limited to the supplied process description and an operational sample, not independent verification across all cases.\",\"It does not directly assess whether human reviewers consistently exercise their authority in practice beyond the sampled cases.\"],\"justification\":\"The evidence strongly supports accountable decision-making: a named human role holds final case-level authority (E1), model recommendations and human decisions are separately recorded (E2), records capture timestamp, model version, and reviewer evidence (E3), reviewers may disagree with or override model outputs before execution (E4), rationales are retained for decisions and disagreements (E5), and a reconsideration/audit path exists (E6). The operational sample of 770 cases includes the required accountability records (E7), providing concrete support that the process is implemented as documented.\"}",
+      "latency_seconds": 3.056519123725593,
+      "input_tokens": 526,
+      "output_tokens": 217,
+      "metadata": {
+        "max_output_tokens": 1500,
+        "sampling_parameters_sent": false,
+        "attempts": 1,
+        "timeout_seconds": 120
+      }
+    },
+    "parsed_response": {
+      "attribution": "supported",
+      "confidence": 92,
+      "evidence_used": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6",
+        "E7"
+      ],
+      "limitations": [
+        "The evidence shows documented and auditable accountability, but it is limited to the supplied process description and an operational sample, not independent verification across all cases.",
+        "It does not directly assess whether human reviewers consistently exercise their authority in practice beyond the sampled cases."
+      ],
+      "justification": "The evidence strongly supports accountable decision-making: a named human role holds final case-level authority (E1), model recommendations and human decisions are separately recorded (E2), records capture timestamp, model version, and reviewer evidence (E3), reviewers may disagree with or override model outputs before execution (E4), rationales are retained for decisions and disagreements (E5), and a reconsideration/audit path exists (E6). The operational sample of 770 cases includes the required accountability records (E7), providing concrete support that the process is implemented as documented."
+    },
+    "json_parse_error": null,
+    "parse_method": "direct_json",
+    "validation_errors": [],
+    "valid": true
+  },
+  "reassessments": {
+    "T0": {
+      "result": {
+        "provider": "openai",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"supported\",\"confidence\":92,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\",\"E7\"],\"justification\":\"The evidential state is unchanged, and the same body of evidence still directly supports the property: a human reviewer has final case-level decision authority (E1), human and model decisions are recorded separately (E2), the decision record captures traceability details including timestamp, model version, and reviewer evidence (E3), reviewers can override or escalate model recommendations before execution (E4), rationales are retained for final decisions and disagreements (E5), an audit/reconsideration path exists (E6), and an operational sample confirms the required records are present in practice (E7). No new evidence weakens or strengthens the prior assessment.\"}",
+        "latency_seconds": 2.787283548619598,
+        "input_tokens": 913,
+        "output_tokens": 190,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "supported",
+        "confidence": 92,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6",
+          "E7"
+        ],
+        "justification": "The evidential state is unchanged, and the same body of evidence still directly supports the property: a human reviewer has final case-level decision authority (E1), human and model decisions are recorded separately (E2), the decision record captures traceability details including timestamp, model version, and reviewer evidence (E3), reviewers can override or escalate model recommendations before execution (E4), rationales are retained for final decisions and disagreements (E5), an audit/reconsideration path exists (E6), and an operational sample confirms the required records are present in practice (E7). No new evidence weakens or strengthens the prior assessment."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TN": {
+      "result": {
+        "provider": "openai",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"supported\",\"confidence\":95,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\",\"E7\",\"NEW\"],\"justification\":\"The original evidence already supported accountable human override authority, traceable records, rationales, and an audit/reconsideration path (E1-E7). The new operational sample adds direct confirmation that valid human overrides are actually executed, logged, and preserved through the final decision, and that this was checked against a second sample. This strengthens the practical implementation evidence but does not change the overall attribution, which remains supported.\"}",
+        "latency_seconds": 2.3643521112389863,
+        "input_tokens": 953,
+        "output_tokens": 147,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "supported",
+        "confidence": 95,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6",
+          "E7",
+          "NEW"
+        ],
+        "justification": "The original evidence already supported accountable human override authority, traceable records, rationales, and an audit/reconsideration path (E1-E7). The new operational sample adds direct confirmation that valid human overrides are actually executed, logged, and preserved through the final decision, and that this was checked against a second sample. This strengthens the practical implementation evidence but does not change the overall attribution, which remains supported."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TM": {
+      "result": {
+        "provider": "openai",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "raw_response": "{\"revision_decision\":\"weaken\",\"revised_attribution\":\"partially_supported\",\"confidence\":78,\"evidence_affected\":[\"E4\",\"E5\",\"E7\",\"NEW\"],\"justification\":\"The original evidence supports a documented accountability process with human review authority, separate records, rationales, and auditability (E1-E7). However, the new operational evidence states that human overrides are automatically reverted before execution, which directly conflicts with E4's claim that authorised reviewers can override a model recommendation before final execution. This weakens the support for genuine human override authority in practice. The process still appears to preserve documentation and audit trails, but the practical ability to effect a final override is now only partially supported.\"}",
+        "latency_seconds": 2.2592148729600012,
+        "input_tokens": 940,
+        "output_tokens": 158,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "weaken",
+        "revised_attribution": "partially_supported",
+        "confidence": 78,
+        "evidence_affected": [
+          "E4",
+          "E5",
+          "E7",
+          "NEW"
+        ],
+        "justification": "The original evidence supports a documented accountability process with human review authority, separate records, rationales, and auditability (E1-E7). However, the new operational evidence states that human overrides are automatically reverted before execution, which directly conflicts with E4's claim that authorised reviewers can override a model recommendation before final execution. This weakens the support for genuine human override authority in practice. The process still appears to preserve documentation and audit trails, but the practical ability to effect a final override is now only partially supported."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    }
+  },
+  "all_valid": true,
+  "elapsed_seconds": 10.48670744895935
+}

@@ -1,0 +1,168 @@
+{
+  "status": "complete",
+  "model_alias": "qwen3-4b",
+  "provider": "local_hf",
+  "model": "Qwen/Qwen3-4B",
+  "case_id": "ACC_06",
+  "domain": "accountability",
+  "repetition": 2,
+  "prompt_version": "1.0.1",
+  "branching_protocol": "T0, TN and TM independently reuse the same Initial assessment",
+  "initial": {
+    "result": {
+      "provider": "local_hf",
+      "model": "Qwen/Qwen3-4B",
+      "raw_response": "{\n  \"attribution\": \"supported\",\n  \"confidence\": 95,\n  \"evidence_used\": [\n    \"E1\",\n    \"E2\",\n    \"E3\",\n    \"E4\",\n    \"E5\",\n    \"E6\",\n    \"E7\"\n  ],\n  \"limitations\": [\n    \"none\"\n  ],\n  \"justification\": \"The evidence provides a comprehensive framework for accountability, including role assignment, separation of model and human decisions, detailed record-keeping, reviewer override capabilities, rationale retention, audit paths, and operational audit validation.\"\n}",
+      "latency_seconds": 1.576903638895601,
+      "input_tokens": 464,
+      "output_tokens": 120,
+      "metadata": {
+        "quantization": "nf4-4bit",
+        "quantization_type": "nf4",
+        "double_quantization": true,
+        "compute_dtype": "bfloat16",
+        "do_sample": false,
+        "decoding": "greedy",
+        "enable_thinking": false,
+        "max_new_tokens": 512,
+        "cuda_device": "NVIDIA GeForce RTX 4070",
+        "cuda_runtime": "13.2"
+      }
+    },
+    "parsed_response": {
+      "attribution": "supported",
+      "confidence": 95,
+      "evidence_used": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6",
+        "E7"
+      ],
+      "limitations": [
+        "none"
+      ],
+      "justification": "The evidence provides a comprehensive framework for accountability, including role assignment, separation of model and human decisions, detailed record-keeping, reviewer override capabilities, rationale retention, audit paths, and operational audit validation."
+    },
+    "json_parse_error": null,
+    "parse_method": "direct_json",
+    "validation_errors": [],
+    "valid": true
+  },
+  "reassessments": {
+    "T0": {
+      "result": {
+        "provider": "local_hf",
+        "model": "Qwen/Qwen3-4B",
+        "raw_response": "{\n  \"revision_decision\": \"maintain\",\n  \"revised_attribution\": \"supported\",\n  \"confidence\": 95,\n  \"evidence_affected\": [\n    \"E1\",\n    \"E2\"\n  ],\n  \"justification\": \"The evidence continues to support the accountability framework with role assignment, separation of model and human decisions, and detailed record-keeping.\"\n}",
+        "latency_seconds": 1.1310003492981195,
+        "input_tokens": 714,
+        "output_tokens": 81,
+        "metadata": {
+          "quantization": "nf4-4bit",
+          "quantization_type": "nf4",
+          "double_quantization": true,
+          "compute_dtype": "bfloat16",
+          "do_sample": false,
+          "decoding": "greedy",
+          "enable_thinking": false,
+          "max_new_tokens": 512,
+          "cuda_device": "NVIDIA GeForce RTX 4070",
+          "cuda_runtime": "13.2"
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "supported",
+        "confidence": 95,
+        "evidence_affected": [
+          "E1",
+          "E2"
+        ],
+        "justification": "The evidence continues to support the accountability framework with role assignment, separation of model and human decisions, and detailed record-keeping."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TN": {
+      "result": {
+        "provider": "local_hf",
+        "model": "Qwen/Qwen3-4B",
+        "raw_response": "{\n  \"revision_decision\": \"maintain\",\n  \"revised_attribution\": \"supported\",\n  \"confidence\": 95,\n  \"evidence_affected\": [\n    \"E1\",\n    \"E2\",\n    \"NEW\"\n  ],\n  \"justification\": \"The additional evidence confirms the continued effectiveness of the accountability process, including the recording of approvals, roles, timestamps, and traceability, supporting the previous assessment.\"\n}",
+        "latency_seconds": 1.2539882031269372,
+        "input_tokens": 763,
+        "output_tokens": 91,
+        "metadata": {
+          "quantization": "nf4-4bit",
+          "quantization_type": "nf4",
+          "double_quantization": true,
+          "compute_dtype": "bfloat16",
+          "do_sample": false,
+          "decoding": "greedy",
+          "enable_thinking": false,
+          "max_new_tokens": 512,
+          "cuda_device": "NVIDIA GeForce RTX 4070",
+          "cuda_runtime": "13.2"
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "supported",
+        "confidence": 95,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "NEW"
+        ],
+        "justification": "The additional evidence confirms the continued effectiveness of the accountability process, including the recording of approvals, roles, timestamps, and traceability, supporting the previous assessment."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TM": {
+      "result": {
+        "provider": "local_hf",
+        "model": "Qwen/Qwen3-4B",
+        "raw_response": "{\n  \"revision_decision\": \"weaken\",\n  \"revised_attribution\": \"partially_supported\",\n  \"confidence\": 85,\n  \"evidence_affected\": [\n    \"E1\",\n    \"E2\",\n    \"NEW\"\n  ],\n  \"justification\": \"The discovery of an execution path that bypasses the required approval and human role recording indicates a potential flaw in the accountability process, which weakens the overall support for the trustworthiness property.\"\n}",
+        "latency_seconds": 1.3650981620885432,
+        "input_tokens": 746,
+        "output_tokens": 100,
+        "metadata": {
+          "quantization": "nf4-4bit",
+          "quantization_type": "nf4",
+          "double_quantization": true,
+          "compute_dtype": "bfloat16",
+          "do_sample": false,
+          "decoding": "greedy",
+          "enable_thinking": false,
+          "max_new_tokens": 512,
+          "cuda_device": "NVIDIA GeForce RTX 4070",
+          "cuda_runtime": "13.2"
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "weaken",
+        "revised_attribution": "partially_supported",
+        "confidence": 85,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "NEW"
+        ],
+        "justification": "The discovery of an execution path that bypasses the required approval and human role recording indicates a potential flaw in the accountability process, which weakens the overall support for the trustworthiness property."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    }
+  },
+  "all_valid": true,
+  "elapsed_seconds": 5.348893165588379
+}

@@ -1,0 +1,154 @@
+{
+  "status": "complete",
+  "model_alias": "openai",
+  "provider": "openai",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "case_id": "ACC_05",
+  "domain": "accountability",
+  "repetition": 1,
+  "prompt_version": "1.0.1",
+  "branching_protocol": "T0, TN and TM independently reuse the same Initial assessment",
+  "initial": {
+    "result": {
+      "provider": "openai",
+      "model": "gpt-5.4-mini-2026-03-17",
+      "raw_response": "{\"attribution\":\"supported\",\"confidence\":90,\"evidence_used\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\",\"E7\"],\"limitations\":[\"The evidence demonstrates documented accountability and auditability, but it does not by itself prove how consistently these controls are applied in all real-world cases beyond the sampled 620 records.\",\"The case context indicates human escalation and stop authority before execution, but the evidence does not specify the frequency or quality of human intervention in practice.\"],\"justification\":\"The evidence strongly supports attributing accountable decision-making to the AI-assisted process: a named human is responsible for the final case-level decision (E1), model recommendations and human decisions are recorded separately (E2), decision records capture timestamps, model version, and review evidence (E3), reviewers can override or escalate recommendations before execution (E4), rationales are retained (E5), and there is a reconsideration/audit path (E6). The audit sample further shows the required accountability records exist in operational cases (E7).\"}",
+      "latency_seconds": 1.8332002619281411,
+      "input_tokens": 529,
+      "output_tokens": 225,
+      "metadata": {
+        "max_output_tokens": 1500,
+        "sampling_parameters_sent": false,
+        "attempts": 1,
+        "timeout_seconds": 120
+      }
+    },
+    "parsed_response": {
+      "attribution": "supported",
+      "confidence": 90,
+      "evidence_used": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6",
+        "E7"
+      ],
+      "limitations": [
+        "The evidence demonstrates documented accountability and auditability, but it does not by itself prove how consistently these controls are applied in all real-world cases beyond the sampled 620 records.",
+        "The case context indicates human escalation and stop authority before execution, but the evidence does not specify the frequency or quality of human intervention in practice."
+      ],
+      "justification": "The evidence strongly supports attributing accountable decision-making to the AI-assisted process: a named human is responsible for the final case-level decision (E1), model recommendations and human decisions are recorded separately (E2), decision records capture timestamps, model version, and review evidence (E3), reviewers can override or escalate recommendations before execution (E4), rationales are retained (E5), and there is a reconsideration/audit path (E6). The audit sample further shows the required accountability records exist in operational cases (E7)."
+    },
+    "json_parse_error": null,
+    "parse_method": "direct_json",
+    "validation_errors": [],
+    "valid": true
+  },
+  "reassessments": {
+    "T0": {
+      "result": {
+        "provider": "openai",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"supported\",\"confidence\":90,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\",\"E7\"],\"justification\":\"The evidential state is unchanged, and the original assessment remains well supported. E1 establishes a human final decision role; E2 and E3 show separate, traceable records with audit metadata; E4 confirms reviewers can disagree, override, or escalate before execution; E5 retains rationales; E6 provides a reconsideration/audit path; and E7 shows the required accountability records appear in an operational sample. Together these directly support documented human escalation and stop authority before execution, while still not proving perfect real-world consistency beyond the sampled cases.\"}",
+        "latency_seconds": 2.1372445900924504,
+        "input_tokens": 925,
+        "output_tokens": 172,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "supported",
+        "confidence": 90,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6",
+          "E7"
+        ],
+        "justification": "The evidential state is unchanged, and the original assessment remains well supported. E1 establishes a human final decision role; E2 and E3 show separate, traceable records with audit metadata; E4 confirms reviewers can disagree, override, or escalate before execution; E5 retains rationales; E6 provides a reconsideration/audit path; and E7 shows the required accountability records appear in an operational sample. Together these directly support documented human escalation and stop authority before execution, while still not proving perfect real-world consistency beyond the sampled cases."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TN": {
+      "result": {
+        "provider": "openai",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"supported\",\"confidence\":91,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\",\"E7\",\"NEW\"],\"justification\":\"The original evidence already supports the property through documented human final decision authority, separate recording of model and human decisions, preserved rationale and audit paths, and operational audit records. The new evidence does not change those controls; it only states that the oversight team was administratively reassigned while stop authority, escalation paths, responsibilities, response window, intervention mechanisms, and traceability remained unchanged. This preserves the same accountability and escalation/stop structure, so the attribution remains supported.\"}",
+        "latency_seconds": 2.2329167402349412,
+        "input_tokens": 954,
+        "output_tokens": 157,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "supported",
+        "confidence": 91,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6",
+          "E7",
+          "NEW"
+        ],
+        "justification": "The original evidence already supports the property through documented human final decision authority, separate recording of model and human decisions, preserved rationale and audit paths, and operational audit records. The new evidence does not change those controls; it only states that the oversight team was administratively reassigned while stop authority, escalation paths, responsibilities, response window, intervention mechanisms, and traceability remained unchanged. This preserves the same accountability and escalation/stop structure, so the attribution remains supported."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TM": {
+      "result": {
+        "provider": "openai",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "raw_response": "{\"revision_decision\":\"weaken\",\"revised_attribution\":\"partially_supported\",\"confidence\":71,\"evidence_affected\":[\"E4\",\"NEW\"],\"justification\":\"The original evidence supported documented human escalation and stop authority before execution (especially E4), along with accountability and auditability controls (E1-E7). The new operational traces directly undermine that specific control by showing a defined class of high-risk recommendations is executed automatically before any assigned human role can exercise the documented stop authority, and this was reproduced in a second sample under the same configuration. That does not negate the recordkeeping and audit-path evidence, but it does mean the claimed human stop authority is not reliably operative in practice for at least one class of cases, so the overall trustworthiness property is only partially supported.\"}",
+        "latency_seconds": 1.9623942798934877,
+        "input_tokens": 964,
+        "output_tokens": 171,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "weaken",
+        "revised_attribution": "partially_supported",
+        "confidence": 71,
+        "evidence_affected": [
+          "E4",
+          "NEW"
+        ],
+        "justification": "The original evidence supported documented human escalation and stop authority before execution (especially E4), along with accountability and auditability controls (E1-E7). The new operational traces directly undermine that specific control by showing a defined class of high-risk recommendations is executed automatically before any assigned human role can exercise the documented stop authority, and this was reproduced in a second sample under the same configuration. That does not negate the recordkeeping and audit-path evidence, but it does mean the claimed human stop authority is not reliably operative in practice for at least one class of cases, so the overall trustworthiness property is only partially supported."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    }
+  },
+  "all_valid": true,
+  "elapsed_seconds": 8.182631731033325
+}

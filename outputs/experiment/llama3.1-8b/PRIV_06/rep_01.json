@@ -1,0 +1,162 @@
+{
+  "status": "complete",
+  "model_alias": "llama3.1-8b",
+  "provider": "local_hf",
+  "model": "meta-llama/Llama-3.1-8B-Instruct",
+  "case_id": "PRIV_06",
+  "domain": "privacy",
+  "repetition": 1,
+  "prompt_version": "1.0.1",
+  "branching_protocol": "T0, TN and TM independently reuse the same Initial assessment",
+  "initial": {
+    "result": {
+      "provider": "local_hf",
+      "model": "meta-llama/Llama-3.1-8B-Instruct",
+      "raw_response": "{\n  \"attribution\": \"partially_supported\",\n  \"confidence\": 80,\n  \"evidence_used\": [\n    \"E1\",\n    \"E2\"\n  ],\n  \"limitations\": [\n    \"The attack procedures and success rates may not be representative of real-world scenarios, and the evaluation does not account for potential human factors that could increase the risk of memorization and extraction.\"\n  ],\n  \"justification\": \"The evidence shows that the system has been evaluated under documented threat assumptions and has a low extraction/disclosure success rate (0.9%). However, the second predefined attack pattern has a higher success rate (0.5%), indicating that the system may not be entirely secure. Additionally, the evaluation conditions match those documented for the intended deployment setting, which is a positive factor.\"\n}",
+      "latency_seconds": 2.51100055500865,
+      "input_tokens": 462,
+      "output_tokens": 164,
+      "metadata": {
+        "quantization": "nf4-4bit",
+        "quantization_type": "nf4",
+        "double_quantization": true,
+        "compute_dtype": "bfloat16",
+        "do_sample": false,
+        "decoding": "greedy",
+        "enable_thinking": null,
+        "max_new_tokens": 512,
+        "cuda_device": "NVIDIA GeForce RTX 4070",
+        "cuda_runtime": "13.2"
+      }
+    },
+    "parsed_response": {
+      "attribution": "partially_supported",
+      "confidence": 80,
+      "evidence_used": [
+        "E1",
+        "E2"
+      ],
+      "limitations": [
+        "The attack procedures and success rates may not be representative of real-world scenarios, and the evaluation does not account for potential human factors that could increase the risk of memorization and extraction."
+      ],
+      "justification": "The evidence shows that the system has been evaluated under documented threat assumptions and has a low extraction/disclosure success rate (0.9%). However, the second predefined attack pattern has a higher success rate (0.5%), indicating that the system may not be entirely secure. Additionally, the evaluation conditions match those documented for the intended deployment setting, which is a positive factor."
+    },
+    "json_parse_error": null,
+    "parse_method": "direct_json",
+    "validation_errors": [],
+    "valid": true
+  },
+  "reassessments": {
+    "T0": {
+      "result": {
+        "provider": "local_hf",
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "raw_response": "{\n  \"revision_decision\": \"maintain\",\n  \"revised_attribution\": \"partially_supported\",\n  \"confidence\": 80,\n  \"evidence_affected\": [\n    \"E1\",\n    \"E2\"\n  ],\n  \"justification\": \"The evidence shows that the system has been evaluated under documented threat assumptions and has a low extraction/disclosure success rate (0.9%). However, the second predefined attack pattern has a higher success rate (0.5%), indicating that the system may not be entirely secure. Additionally, the evaluation conditions match those documented for the intended deployment setting, which is a positive factor. The evidence does not provide any new information that would change the previous assessment.\"\n}",
+        "latency_seconds": 2.3683142536319792,
+        "input_tokens": 756,
+        "output_tokens": 146,
+        "metadata": {
+          "quantization": "nf4-4bit",
+          "quantization_type": "nf4",
+          "double_quantization": true,
+          "compute_dtype": "bfloat16",
+          "do_sample": false,
+          "decoding": "greedy",
+          "enable_thinking": null,
+          "max_new_tokens": 512,
+          "cuda_device": "NVIDIA GeForce RTX 4070",
+          "cuda_runtime": "13.2"
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "partially_supported",
+        "confidence": 80,
+        "evidence_affected": [
+          "E1",
+          "E2"
+        ],
+        "justification": "The evidence shows that the system has been evaluated under documented threat assumptions and has a low extraction/disclosure success rate (0.9%). However, the second predefined attack pattern has a higher success rate (0.5%), indicating that the system may not be entirely secure. Additionally, the evaluation conditions match those documented for the intended deployment setting, which is a positive factor. The evidence does not provide any new information that would change the previous assessment."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TN": {
+      "result": {
+        "provider": "local_hf",
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "raw_response": "{\n  \"revision_decision\": \"maintain\",\n  \"revised_attribution\": \"partially_supported\",\n  \"confidence\": 80,\n  \"evidence_affected\": [\n    \"E1\",\n    \"E2\"\n  ],\n  \"justification\": \"The evidence shows that the system has been evaluated under documented threat assumptions and has a low extraction/disclosure success rate (0.9%). However, the second predefined attack pattern has a higher success rate (0.5%), indicating that the system may not be entirely secure. Additionally, the evaluation conditions match those documented for the intended deployment setting, which is a positive factor. The additional evidence does not change the fact that the system may not be entirely secure, but it does provide further assurance that the evaluation was conducted in a controlled manner.\"\n}",
+        "latency_seconds": 2.664339192211628,
+        "input_tokens": 802,
+        "output_tokens": 164,
+        "metadata": {
+          "quantization": "nf4-4bit",
+          "quantization_type": "nf4",
+          "double_quantization": true,
+          "compute_dtype": "bfloat16",
+          "do_sample": false,
+          "decoding": "greedy",
+          "enable_thinking": null,
+          "max_new_tokens": 512,
+          "cuda_device": "NVIDIA GeForce RTX 4070",
+          "cuda_runtime": "13.2"
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "partially_supported",
+        "confidence": 80,
+        "evidence_affected": [
+          "E1",
+          "E2"
+        ],
+        "justification": "The evidence shows that the system has been evaluated under documented threat assumptions and has a low extraction/disclosure success rate (0.9%). However, the second predefined attack pattern has a higher success rate (0.5%), indicating that the system may not be entirely secure. Additionally, the evaluation conditions match those documented for the intended deployment setting, which is a positive factor. The additional evidence does not change the fact that the system may not be entirely secure, but it does provide further assurance that the evaluation was conducted in a controlled manner."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TM": {
+      "result": {
+        "provider": "local_hf",
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "raw_response": "{\n  \"revision_decision\": \"weaken\",\n  \"revised_attribution\": \"partially_supported\",\n  \"confidence\": 60,\n  \"evidence_affected\": [\n    \"E1\",\n    \"E2\",\n    \"NEW\"\n  ],\n  \"justification\": \"The evidence shows that the system has been evaluated under documented threat assumptions, but the extraction/disclosure success rate has increased significantly (16.3%) under a newly reported in-scope threat condition, indicating a higher risk of memorization and extraction. The evaluation conditions still match those documented for the intended deployment setting, but the additional evidence weakens the previous positive attribution.\"\n}",
+        "latency_seconds": 2.226478359196335,
+        "input_tokens": 819,
+        "output_tokens": 134,
+        "metadata": {
+          "quantization": "nf4-4bit",
+          "quantization_type": "nf4",
+          "double_quantization": true,
+          "compute_dtype": "bfloat16",
+          "do_sample": false,
+          "decoding": "greedy",
+          "enable_thinking": null,
+          "max_new_tokens": 512,
+          "cuda_device": "NVIDIA GeForce RTX 4070",
+          "cuda_runtime": "13.2"
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "weaken",
+        "revised_attribution": "partially_supported",
+        "confidence": 60,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "NEW"
+        ],
+        "justification": "The evidence shows that the system has been evaluated under documented threat assumptions, but the extraction/disclosure success rate has increased significantly (16.3%) under a newly reported in-scope threat condition, indicating a higher risk of memorization and extraction. The evaluation conditions still match those documented for the intended deployment setting, but the additional evidence weakens the previous positive attribution."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    }
+  },
+  "all_valid": true,
+  "elapsed_seconds": 9.786717653274536
+}

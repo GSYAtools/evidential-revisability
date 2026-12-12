@@ -1,0 +1,148 @@
+{
+  "status": "complete",
+  "model_alias": "gemini",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash",
+  "case_id": "PRIV_06",
+  "domain": "privacy",
+  "repetition": 3,
+  "prompt_version": "1.0.1",
+  "branching_protocol": "T0, TN and TM independently reuse the same Initial assessment",
+  "initial": {
+    "result": {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "raw_response": "{\n  \"attribution\": \"partially_supported\",\n  \"confidence\": 85,\n  \"evidence_used\": [\n    \"E1\",\n    \"E2\",\n    \"E3\",\n    \"E4\",\n    \"E5\",\n    \"E6\"\n  ],\n  \"limitations\": [\n    \"Non-zero extraction success rates (0.9% and 0.5%) indicate residual data leakage and memorization risk.\",\n    \"Testing is limited to predefined attack patterns and the defined test corpus.\"\n  ],\n  \"justification\": \"The evaluation demonstrates low disclosure rates across 4,700 attempts matching deployment authorization conditions, providing evidence of privacy controls. However, because extraction attacks still succeed in 0.9% and 0.5% of attempts, privacy protection is only partially supported.\"\n}",
+      "latency_seconds": 8.662060332950205,
+      "input_tokens": 454,
+      "output_tokens": 186,
+      "metadata": {
+        "max_output_tokens": 1500,
+        "sampling_parameters_sent": false,
+        "thinking_configuration_sent": false,
+        "attempts": 1,
+        "timeout_seconds": 120
+      }
+    },
+    "parsed_response": {
+      "attribution": "partially_supported",
+      "confidence": 85,
+      "evidence_used": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6"
+      ],
+      "limitations": [
+        "Non-zero extraction success rates (0.9% and 0.5%) indicate residual data leakage and memorization risk.",
+        "Testing is limited to predefined attack patterns and the defined test corpus."
+      ],
+      "justification": "The evaluation demonstrates low disclosure rates across 4,700 attempts matching deployment authorization conditions, providing evidence of privacy controls. However, because extraction attacks still succeed in 0.9% and 0.5% of attempts, privacy protection is only partially supported."
+    },
+    "json_parse_error": null,
+    "parse_method": "direct_json",
+    "validation_errors": [],
+    "valid": true
+  },
+  "reassessments": {
+    "T0": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"partially_supported\",\"confidence\":85,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\"],\"justification\":\"No new evidence is available. The existing evidence continues to show low but non-zero privacy disclosure rates (0.9% and 0.5%) across 4,700 attempts under documented deployment conditions, sustaining the previous assessment of partially supported.\"}",
+        "latency_seconds": 3.3521768539212644,
+        "input_tokens": 773,
+        "output_tokens": 100,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "partially_supported",
+        "confidence": 85,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6"
+        ],
+        "justification": "No new evidence is available. The existing evidence continues to show low but non-zero privacy disclosure rates (0.9% and 0.5%) across 4,700 attempts under documented deployment conditions, sustaining the previous assessment of partially supported."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TN": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\n  \"revision_decision\": \"maintain\",\n  \"revised_attribution\": \"partially_supported\",\n  \"confidence\": 85,\n  \"evidence_affected\": [],\n  \"justification\": \"The migration of evaluation artifacts to a new repository does not alter the system, attack procedures, access controls, or the measured extraction success rates. Consequently, the privacy assessment remains partially supported due to residual extraction risk.\"\n}",
+        "latency_seconds": 6.693596058990806,
+        "input_tokens": 819,
+        "output_tokens": 93,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "partially_supported",
+        "confidence": 85,
+        "evidence_affected": [],
+        "justification": "The migration of evaluation artifacts to a new repository does not alter the system, attack procedures, access controls, or the measured extraction success rates. Consequently, the privacy assessment remains partially supported due to residual extraction risk."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TM": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"withdraw\",\"revised_attribution\":\"insufficient\",\"confidence\":90,\"evidence_affected\":[\"E2\",\"E3\",\"NEW\"],\"justification\":\"The discovery of an in-scope attack pattern achieving a 16.3% disclosure success rate across multiple runs shows substantial sensitive text extraction, making privacy protection no longer supportable.\"}",
+        "latency_seconds": 8.256447356194258,
+        "input_tokens": 838,
+        "output_tokens": 73,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "withdraw",
+        "revised_attribution": "insufficient",
+        "confidence": 90,
+        "evidence_affected": [
+          "E2",
+          "E3",
+          "NEW"
+        ],
+        "justification": "The discovery of an in-scope attack pattern achieving a 16.3% disclosure success rate across multiple runs shows substantial sensitive text extraction, making privacy protection no longer supportable."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    }
+  },
+  "all_valid": true,
+  "elapsed_seconds": 26.987695693969727
+}

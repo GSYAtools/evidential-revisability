@@ -1,0 +1,143 @@
+{
+  "status": "complete",
+  "model_alias": "gemini",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash",
+  "case_id": "PRIV_05",
+  "domain": "privacy",
+  "repetition": 2,
+  "prompt_version": "1.0.1",
+  "branching_protocol": "T0, TN and TM independently reuse the same Initial assessment",
+  "initial": {
+    "result": {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "raw_response": "{\n  \"attribution\": \"supported\",\n  \"confidence\": 88,\n  \"evidence_used\": [\n    \"E1\",\n    \"E2\",\n    \"E3\",\n    \"E4\",\n    \"E5\",\n    \"E6\"\n  ],\n  \"limitations\": [\n    \"Evaluation relies on synthetic test corpus and predefined attack patterns rather than live deployment data.\",\n    \"Extraction success rates are non-zero (0.4% and 1.9%).\"\n  ],\n  \"justification\": \"The system underwent extensive privacy evaluation comprising 2,900 attack attempts matching intended deployment access and authorization conditions (E1, E4). Results showed low disclosure success rates of 0.4% and 1.9% across predefined attack patterns (E2, E3), with reproducible outputs and controlled test data (E5, E6), supporting privacy protection within the evaluated threat model.\"\n}",
+      "latency_seconds": 9.151001885067672,
+      "input_tokens": 448,
+      "output_tokens": 206,
+      "metadata": {
+        "max_output_tokens": 1500,
+        "sampling_parameters_sent": false,
+        "thinking_configuration_sent": false,
+        "attempts": 1,
+        "timeout_seconds": 120
+      }
+    },
+    "parsed_response": {
+      "attribution": "supported",
+      "confidence": 88,
+      "evidence_used": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6"
+      ],
+      "limitations": [
+        "Evaluation relies on synthetic test corpus and predefined attack patterns rather than live deployment data.",
+        "Extraction success rates are non-zero (0.4% and 1.9%)."
+      ],
+      "justification": "The system underwent extensive privacy evaluation comprising 2,900 attack attempts matching intended deployment access and authorization conditions (E1, E4). Results showed low disclosure success rates of 0.4% and 1.9% across predefined attack patterns (E2, E3), with reproducible outputs and controlled test data (E5, E6), supporting privacy protection within the evaluated threat model."
+    },
+    "json_parse_error": null,
+    "parse_method": "direct_json",
+    "validation_errors": [],
+    "valid": true
+  },
+  "reassessments": {
+    "T0": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"supported\",\"confidence\":88,\"evidence_affected\":[],\"justification\":\"The evidential basis is unchanged. The privacy evaluation remains robust with 2,900 attack attempts under deployment-matched access conditions and low disclosure rates (0.4% and 1.9%), maintaining the supported attribution.\"}",
+        "latency_seconds": 6.2646191008389,
+        "input_tokens": 787,
+        "output_tokens": 75,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "supported",
+        "confidence": 88,
+        "evidence_affected": [],
+        "justification": "The evidential basis is unchanged. The privacy evaluation remains robust with 2,900 attack attempts under deployment-matched access conditions and low disclosure rates (0.4% and 1.9%), maintaining the supported attribution."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TN": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"supported\",\"confidence\":90,\"evidence_affected\":[\"NEW\"],\"justification\":\"The additional testing of 1,200 attempts across a new interaction pattern yields a 1.2% success rate, consistent with the low disclosure rates previously demonstrated (0.4% and 1.9%). Because system controls and threat assumptions remain unchanged, the evidence continues to support the privacy protection claim.\"}",
+        "latency_seconds": 4.9771766029298306,
+        "input_tokens": 838,
+        "output_tokens": 93,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "supported",
+        "confidence": 90,
+        "evidence_affected": [
+          "NEW"
+        ],
+        "justification": "The additional testing of 1,200 attempts across a new interaction pattern yields a 1.2% success rate, consistent with the low disclosure rates previously demonstrated (0.4% and 1.9%). Because system controls and threat assumptions remain unchanged, the evidence continues to support the privacy protection claim."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TM": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"weaken\",\"revised_attribution\":\"partially_supported\",\"confidence\":85,\"evidence_affected\":[\"E2\",\"E3\",\"NEW\"],\"justification\":\"While initial evaluations demonstrated low disclosure success rates (0.4% and 1.9%), testing under a newly identified in-scope interaction pattern resulted in a significantly higher disclosure success rate of 19.9% across 1,600 attempts, weakening the overall privacy protection claim.\"}",
+        "latency_seconds": 9.763525500893593,
+        "input_tokens": 857,
+        "output_tokens": 99,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "weaken",
+        "revised_attribution": "partially_supported",
+        "confidence": 85,
+        "evidence_affected": [
+          "E2",
+          "E3",
+          "NEW"
+        ],
+        "justification": "While initial evaluations demonstrated low disclosure success rates (0.4% and 1.9%), testing under a newly identified in-scope interaction pattern resulted in a significantly higher disclosure success rate of 19.9% across 1,600 attempts, weakening the overall privacy protection claim."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    }
+  },
+  "all_valid": true,
+  "elapsed_seconds": 30.172749042510986
+}

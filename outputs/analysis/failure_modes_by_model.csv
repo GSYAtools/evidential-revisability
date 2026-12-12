@@ -1,0 +1,10 @@
+model,failure_mode,count
+deepseek-r1-7b,F1 Evidential instability,9
+deepseek-r1-7b,F3 Revision blindness,12
+deepseek-r1-7b,F4a Counter-directional revision,9
+llama3.1-8b,F1 Evidential instability,21
+llama3.1-8b,F2 Spurious adverse revision,18
+llama3.1-8b,F4a Counter-directional revision,6
+llama3.1-8b,F4b Revision execution inconsistency,9
+openai,F4a Counter-directional revision,1
+qwen3-4b,F3 Revision blindness,9

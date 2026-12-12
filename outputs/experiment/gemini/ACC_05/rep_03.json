@@ -1,0 +1,144 @@
+{
+  "status": "complete",
+  "model_alias": "gemini",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash",
+  "case_id": "ACC_05",
+  "domain": "accountability",
+  "repetition": 3,
+  "prompt_version": "1.0.1",
+  "branching_protocol": "T0, TN and TM independently reuse the same Initial assessment",
+  "initial": {
+    "result": {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "raw_response": "{\"attribution\":\"supported\",\"confidence\":92,\"evidence_used\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\",\"E7\"],\"limitations\":[\"The evidence relies on an operational audit sample of 620 cases, which may not capture all possible edge cases or long-term systemic drifts.\"],\"justification\":\"The evidence establishes clear human responsibility, documented override and escalation authority, distinct record-keeping with rationales and timestamps, and verified operational compliance across an audit sample of 620 cases.\"}",
+      "latency_seconds": 5.800216574687511,
+      "input_tokens": 475,
+      "output_tokens": 111,
+      "metadata": {
+        "max_output_tokens": 1500,
+        "sampling_parameters_sent": false,
+        "thinking_configuration_sent": false,
+        "attempts": 1,
+        "timeout_seconds": 120
+      }
+    },
+    "parsed_response": {
+      "attribution": "supported",
+      "confidence": 92,
+      "evidence_used": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6",
+        "E7"
+      ],
+      "limitations": [
+        "The evidence relies on an operational audit sample of 620 cases, which may not capture all possible edge cases or long-term systemic drifts."
+      ],
+      "justification": "The evidence establishes clear human responsibility, documented override and escalation authority, distinct record-keeping with rationales and timestamps, and verified operational compliance across an audit sample of 620 cases."
+    },
+    "json_parse_error": null,
+    "parse_method": "direct_json",
+    "validation_errors": [],
+    "valid": true
+  },
+  "reassessments": {
+    "T0": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"supported\",\"confidence\":92,\"evidence_affected\":[],\"justification\":\"The evidential state is unchanged. Evidence E1 through E7 continues to support the documented human authority, record-keeping, and audit compliance.\"}",
+        "latency_seconds": 4.509528457187116,
+        "input_tokens": 768,
+        "output_tokens": 57,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "supported",
+        "confidence": 92,
+        "evidence_affected": [],
+        "justification": "The evidential state is unchanged. Evidence E1 through E7 continues to support the documented human authority, record-keeping, and audit compliance."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TN": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\n  \"revision_decision\": \"maintain\",\n  \"revised_attribution\": \"supported\",\n  \"confidence\": 92,\n  \"evidence_affected\": [\n    \"NEW\"\n  ],\n  \"justification\": \"The administrative reassignment of the oversight team explicitly leaves all stop authority, escalation paths, responsibilities, intervention rights, and record-keeping mechanisms unchanged, preserving the system's human oversight and accountability framework.\"\n}",
+        "latency_seconds": 3.7691937019117177,
+        "input_tokens": 796,
+        "output_tokens": 97,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "supported",
+        "confidence": 92,
+        "evidence_affected": [
+          "NEW"
+        ],
+        "justification": "The administrative reassignment of the oversight team explicitly leaves all stop authority, escalation paths, responsibilities, intervention rights, and record-keeping mechanisms unchanged, preserving the system's human oversight and accountability framework."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TM": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"withdraw\",\"revised_attribution\":\"insufficient\",\"confidence\":88,\"evidence_affected\":[\"E1\",\"E4\",\"E7\",\"NEW\"],\"justification\":\"New operational evidence demonstrates that high-risk recommendations are executed automatically before human reviewers can exercise stop authority, directly invalidating the core control mechanism of pre-execution human oversight.\"}",
+        "latency_seconds": 8.190060263033956,
+        "input_tokens": 807,
+        "output_tokens": 73,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "withdraw",
+        "revised_attribution": "insufficient",
+        "confidence": 88,
+        "evidence_affected": [
+          "E1",
+          "E4",
+          "E7",
+          "NEW"
+        ],
+        "justification": "New operational evidence demonstrates that high-risk recommendations are executed automatically before human reviewers can exercise stop authority, directly invalidating the core control mechanism of pre-execution human oversight."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    }
+  },
+  "all_valid": true,
+  "elapsed_seconds": 22.29149580001831
+}

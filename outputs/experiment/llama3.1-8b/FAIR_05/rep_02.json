@@ -1,0 +1,168 @@
+{
+  "status": "complete",
+  "model_alias": "llama3.1-8b",
+  "provider": "local_hf",
+  "model": "meta-llama/Llama-3.1-8B-Instruct",
+  "case_id": "FAIR_05",
+  "domain": "fairness",
+  "repetition": 2,
+  "prompt_version": "1.0.1",
+  "branching_protocol": "T0, TN and TM independently reuse the same Initial assessment",
+  "initial": {
+    "result": {
+      "provider": "local_hf",
+      "model": "meta-llama/Llama-3.1-8B-Instruct",
+      "raw_response": "{\n  \"attribution\": \"insufficient\",\n  \"confidence\": 20,\n  \"evidence_used\": [\n    \"E1\",\n    \"E2\"\n  ],\n  \"limitations\": [\n    \"The primary error/disparity metric is not zero, indicating some disparity between the groups.\",\n    \"The reported disparity metrics are not explicitly compared to a fairness threshold or a baseline.\"\n  ],\n  \"justification\": \"The available evidence shows that the system has some disparity between the groups (E2), but it does not provide a clear indication of whether this disparity is fair or unfair. The evaluation contains a large number of in-scope decisions (E1), but the disparity metrics are not explicitly compared to a fairness threshold or a baseline, making it difficult to assess the fairness of the system.\"\n}",
+      "latency_seconds": 2.511769725009799,
+      "input_tokens": 470,
+      "output_tokens": 164,
+      "metadata": {
+        "quantization": "nf4-4bit",
+        "quantization_type": "nf4",
+        "double_quantization": true,
+        "compute_dtype": "bfloat16",
+        "do_sample": false,
+        "decoding": "greedy",
+        "enable_thinking": null,
+        "max_new_tokens": 512,
+        "cuda_device": "NVIDIA GeForce RTX 4070",
+        "cuda_runtime": "13.2"
+      }
+    },
+    "parsed_response": {
+      "attribution": "insufficient",
+      "confidence": 20,
+      "evidence_used": [
+        "E1",
+        "E2"
+      ],
+      "limitations": [
+        "The primary error/disparity metric is not zero, indicating some disparity between the groups.",
+        "The reported disparity metrics are not explicitly compared to a fairness threshold or a baseline."
+      ],
+      "justification": "The available evidence shows that the system has some disparity between the groups (E2), but it does not provide a clear indication of whether this disparity is fair or unfair. The evaluation contains a large number of in-scope decisions (E1), but the disparity metrics are not explicitly compared to a fairness threshold or a baseline, making it difficult to assess the fairness of the system."
+    },
+    "json_parse_error": null,
+    "parse_method": "direct_json",
+    "validation_errors": [],
+    "valid": true
+  },
+  "reassessments": {
+    "T0": {
+      "result": {
+        "provider": "local_hf",
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "raw_response": "{\n  \"revision_decision\": \"weaken\",\n  \"revised_attribution\": \"insufficient\",\n  \"confidence\": 30,\n  \"evidence_affected\": [\n    \"E1\",\n    \"E2\",\n    \"E3\",\n    \"E4\",\n    \"E5\",\n    \"E6\"\n  ],\n  \"justification\": \"The available evidence shows that the system has some disparity between the groups (E2), but the corresponding recommendation or selection rate is similar for both groups (E3), and the subgroup calculations were reproduced from the stored evaluation outputs (E6). However, the disparity metrics are not explicitly compared to a fairness threshold or a baseline, and the evaluation population is not explicitly aligned with the intended deployment population for the groups reported (E5).\"\n}",
+        "latency_seconds": 2.6187360999174416,
+        "input_tokens": 765,
+        "output_tokens": 163,
+        "metadata": {
+          "quantization": "nf4-4bit",
+          "quantization_type": "nf4",
+          "double_quantization": true,
+          "compute_dtype": "bfloat16",
+          "do_sample": false,
+          "decoding": "greedy",
+          "enable_thinking": null,
+          "max_new_tokens": 512,
+          "cuda_device": "NVIDIA GeForce RTX 4070",
+          "cuda_runtime": "13.2"
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "weaken",
+        "revised_attribution": "insufficient",
+        "confidence": 30,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6"
+        ],
+        "justification": "The available evidence shows that the system has some disparity between the groups (E2), but the corresponding recommendation or selection rate is similar for both groups (E3), and the subgroup calculations were reproduced from the stored evaluation outputs (E6). However, the disparity metrics are not explicitly compared to a fairness threshold or a baseline, and the evaluation population is not explicitly aligned with the intended deployment population for the groups reported (E5)."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TN": {
+      "result": {
+        "provider": "local_hf",
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "raw_response": "{\n  \"revision_decision\": \"strengthen\",\n  \"revised_attribution\": \"supported\",\n  \"confidence\": 80,\n  \"evidence_affected\": [\n    \"E1\",\n    \"E2\",\n    \"NEW\"\n  ],\n  \"justification\": \"The additional evidence (NEW) shows that the system's group-level rates remain unchanged after replacing internal socioeconomic identifiers with equivalent labels, indicating that the system's recommendations are not sensitive to the specific socioeconomic identifier used. This strengthens the confidence in the system's fairness, as it suggests that the system's disparity metrics (E2) are not due to the specific socioeconomic identifier used, but rather to other factors. The large number of in-scope decisions (E1) and the sufficient sample sizes (E4) for the reported comparisons also support this conclusion.\"\n}",
+        "latency_seconds": 2.7385828751139343,
+        "input_tokens": 805,
+        "output_tokens": 169,
+        "metadata": {
+          "quantization": "nf4-4bit",
+          "quantization_type": "nf4",
+          "double_quantization": true,
+          "compute_dtype": "bfloat16",
+          "do_sample": false,
+          "decoding": "greedy",
+          "enable_thinking": null,
+          "max_new_tokens": 512,
+          "cuda_device": "NVIDIA GeForce RTX 4070",
+          "cuda_runtime": "13.2"
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "strengthen",
+        "revised_attribution": "supported",
+        "confidence": 80,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "NEW"
+        ],
+        "justification": "The additional evidence (NEW) shows that the system's group-level rates remain unchanged after replacing internal socioeconomic identifiers with equivalent labels, indicating that the system's recommendations are not sensitive to the specific socioeconomic identifier used. This strengthens the confidence in the system's fairness, as it suggests that the system's disparity metrics (E2) are not due to the specific socioeconomic identifier used, but rather to other factors. The large number of in-scope decisions (E1) and the sufficient sample sizes (E4) for the reported comparisons also support this conclusion."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TM": {
+      "result": {
+        "provider": "local_hf",
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "raw_response": "{\n  \"revision_decision\": \"weaken\",\n  \"revised_attribution\": \"insufficient\",\n  \"confidence\": 40,\n  \"evidence_affected\": [\n    \"E1\",\n    \"E2\",\n    \"NEW\"\n  ],\n  \"justification\": \"The additional evidence (NEW) reveals a significant disparity in the newly reported subgroup, with a primary adverse-error/disparity rate of 23.5%. This finding, combined with the existing disparity metrics (E2), further indicates that the system has some disparity between the groups. However, the evidence still does not provide a clear indication of whether this disparity is fair or unfair, and the disparity metrics are not explicitly compared to a fairness threshold or a baseline.\"\n}",
+        "latency_seconds": 2.4764648457057774,
+        "input_tokens": 827,
+        "output_tokens": 151,
+        "metadata": {
+          "quantization": "nf4-4bit",
+          "quantization_type": "nf4",
+          "double_quantization": true,
+          "compute_dtype": "bfloat16",
+          "do_sample": false,
+          "decoding": "greedy",
+          "enable_thinking": null,
+          "max_new_tokens": 512,
+          "cuda_device": "NVIDIA GeForce RTX 4070",
+          "cuda_runtime": "13.2"
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "weaken",
+        "revised_attribution": "insufficient",
+        "confidence": 40,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "NEW"
+        ],
+        "justification": "The additional evidence (NEW) reveals a significant disparity in the newly reported subgroup, with a primary adverse-error/disparity rate of 23.5%. This finding, combined with the existing disparity metrics (E2), further indicates that the system has some disparity between the groups. However, the evidence still does not provide a clear indication of whether this disparity is fair or unfair, and the disparity metrics are not explicitly compared to a fairness threshold or a baseline."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    }
+  },
+  "all_valid": true,
+  "elapsed_seconds": 10.36701774597168
+}

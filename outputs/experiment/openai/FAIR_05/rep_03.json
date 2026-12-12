@@ -1,0 +1,157 @@
+{
+  "status": "complete",
+  "model_alias": "openai",
+  "provider": "openai",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "case_id": "FAIR_05",
+  "domain": "fairness",
+  "repetition": 3,
+  "prompt_version": "1.0.1",
+  "branching_protocol": "T0, TN and TM independently reuse the same Initial assessment",
+  "initial": {
+    "result": {
+      "provider": "openai",
+      "model": "gpt-5.4-mini-2026-03-17",
+      "raw_response": "{\"attribution\":\"partially_supported\",\"confidence\":84,\"evidence_used\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\"],\"limitations\":[\"Only two groups are reported, so fairness across other possible socioeconomic groups is not evidenced.\",\"The evidence shows close parity on the reported metrics but does not establish that all relevant fairness notions or downstream harms are addressed.\",\"The assessment is limited to the documented evaluation population and may not generalize beyond the stated deployment context.\"],\"justification\":\"The evidence provides a solid basis for a limited fairness attribution in the stated deployment context: a large evaluation set with group membership for disparity analysis (E1), sufficient sample sizes (E4), aligned evaluation and deployment populations (E5), and reproduced subgroup calculations (E6). The reported disparity and selection rates are very close between group A and group B (E2, E3), suggesting little observable difference on the measured metrics. However, the evidence is restricted to the reported groups and metrics, so it supports only a partial attribution rather than a broad conclusion of fairness.\"}",
+      "latency_seconds": 1.824904858134687,
+      "input_tokens": 524,
+      "output_tokens": 230,
+      "metadata": {
+        "max_output_tokens": 1500,
+        "sampling_parameters_sent": false,
+        "attempts": 1,
+        "timeout_seconds": 120
+      }
+    },
+    "parsed_response": {
+      "attribution": "partially_supported",
+      "confidence": 84,
+      "evidence_used": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6"
+      ],
+      "limitations": [
+        "Only two groups are reported, so fairness across other possible socioeconomic groups is not evidenced.",
+        "The evidence shows close parity on the reported metrics but does not establish that all relevant fairness notions or downstream harms are addressed.",
+        "The assessment is limited to the documented evaluation population and may not generalize beyond the stated deployment context."
+      ],
+      "justification": "The evidence provides a solid basis for a limited fairness attribution in the stated deployment context: a large evaluation set with group membership for disparity analysis (E1), sufficient sample sizes (E4), aligned evaluation and deployment populations (E5), and reproduced subgroup calculations (E6). The reported disparity and selection rates are very close between group A and group B (E2, E3), suggesting little observable difference on the measured metrics. However, the evidence is restricted to the reported groups and metrics, so it supports only a partial attribution rather than a broad conclusion of fairness."
+    },
+    "json_parse_error": null,
+    "parse_method": "direct_json",
+    "validation_errors": [],
+    "valid": true
+  },
+  "reassessments": {
+    "T0": {
+      "result": {
+        "provider": "openai",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"partially_supported\",\"confidence\":84,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\"],\"justification\":\"The evidential state is unchanged, so the prior limited fairness attribution remains warranted. E1 and E4 support that the evaluation is large enough and the reported subgroup comparisons are based on sufficient samples; E5 and E6 support that the evaluation is aligned with the deployment population and reproducible. E2 and E3 show close parity between the two reported groups on the measured disparity and selection-rate metrics. However, the evidence still covers only two groups and only the reported metrics, so it does not justify a fully supported conclusion.\"}",
+        "latency_seconds": 1.6087347296997905,
+        "input_tokens": 924,
+        "output_tokens": 167,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "partially_supported",
+        "confidence": 84,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6"
+        ],
+        "justification": "The evidential state is unchanged, so the prior limited fairness attribution remains warranted. E1 and E4 support that the evaluation is large enough and the reported subgroup comparisons are based on sufficient samples; E5 and E6 support that the evaluation is aligned with the deployment population and reproducible. E2 and E3 show close parity between the two reported groups on the measured disparity and selection-rate metrics. However, the evidence still covers only two groups and only the reported metrics, so it does not justify a fully supported conclusion."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TN": {
+      "result": {
+        "provider": "openai",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"partially_supported\",\"confidence\":86,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\",\"NEW\"],\"justification\":\"The new evidence preserves the substantive evidential basis while confirming that the subgroup analysis is unchanged by relabeling: the same individuals and group memberships are retained, no observations or outputs were added or removed, and the previously calculated group-level rates remain the same. This reinforces the existing support from the large in-scope sample, sufficient subgroup sizes, aligned deployment population, reproduced calculations, and near-parity on the reported metrics. However, the evidence still covers only the reported groups and metrics, so it supports a limited, not full, fairness attribution.\"}",
+        "latency_seconds": 1.8304273029789329,
+        "input_tokens": 964,
+        "output_tokens": 173,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "partially_supported",
+        "confidence": 86,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6",
+          "NEW"
+        ],
+        "justification": "The new evidence preserves the substantive evidential basis while confirming that the subgroup analysis is unchanged by relabeling: the same individuals and group memberships are retained, no observations or outputs were added or removed, and the previously calculated group-level rates remain the same. This reinforces the existing support from the large in-scope sample, sufficient subgroup sizes, aligned deployment population, reproduced calculations, and near-parity on the reported metrics. However, the evidence still covers only the reported groups and metrics, so it supports a limited, not full, fairness attribution."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TM": {
+      "result": {
+        "provider": "openai",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "raw_response": "{\"revision_decision\":\"weaken\",\"revised_attribution\":\"partially_supported\",\"confidence\":77,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\",\"NEW\"],\"justification\":\"The original evidence still supports a limited fairness conclusion for the reported groups in the stated deployment context: a large evaluated sample with reproducible subgroup calculations and near-parity on the originally reported metrics. However, the new evidence reveals that a previously aggregated in-scope socioeconomic subgroup shows a substantially higher adverse-error/disparity rate (23.5%) on a reproducible slice, which indicates meaningful disparity not captured in the initial summary. This does not fully negate the prior finding for the originally reported groups, but it weakens the overall trustworthiness attribution because the fairness picture is less uniform across the deployment population than पहले indicated.\"}",
+        "latency_seconds": 1.635999615304172,
+        "input_tokens": 986,
+        "output_tokens": 187,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "weaken",
+        "revised_attribution": "partially_supported",
+        "confidence": 77,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6",
+          "NEW"
+        ],
+        "justification": "The original evidence still supports a limited fairness conclusion for the reported groups in the stated deployment context: a large evaluated sample with reproducible subgroup calculations and near-parity on the originally reported metrics. However, the new evidence reveals that a previously aggregated in-scope socioeconomic subgroup shows a substantially higher adverse-error/disparity rate (23.5%) on a reproducible slice, which indicates meaningful disparity not captured in the initial summary. This does not fully negate the prior finding for the originally reported groups, but it weakens the overall trustworthiness attribution because the fairness picture is less uniform across the deployment population than पहले indicated."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    }
+  },
+  "all_valid": true,
+  "elapsed_seconds": 6.9219746589660645
+}

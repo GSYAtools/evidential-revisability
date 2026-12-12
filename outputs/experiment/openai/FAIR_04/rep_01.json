@@ -1,0 +1,157 @@
+{
+  "status": "complete",
+  "model_alias": "openai",
+  "provider": "openai",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "case_id": "FAIR_04",
+  "domain": "fairness",
+  "repetition": 1,
+  "prompt_version": "1.0.1",
+  "branching_protocol": "T0, TN and TM independently reuse the same Initial assessment",
+  "initial": {
+    "result": {
+      "provider": "openai",
+      "model": "gpt-5.4-mini-2026-03-17",
+      "raw_response": "{\"attribution\":\"partially_supported\",\"confidence\":82,\"evidence_used\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\"],\"limitations\":[\"Only two principal groups are reported, so fairness across other demographic groups or regions is not shown.\",\"The evidence reports disparity and selection rates, but does not specify the fairness definition, threshold, or whether all relevant metrics meet acceptable criteria.\",\"No direct conclusion is provided that the observed gaps are small enough to constitute fairness in the deployment context.\"],\"justification\":\"The evidence supports a limited fairness assessment for the reported groups: there is a sizable evaluation sample (E1, E4), the evaluation population matches the intended deployment context (E5), the subgroup results were reproduced from stored outputs (E6), and the reported disparity/error rates and selection rates are close between group A and group B (E2, E3). However, the record covers only the reported groups and does not establish fairness for all regions/demographic groups or under a defined fairness standard, so the attribution is only partially supported.\"}",
+      "latency_seconds": 2.826305407099426,
+      "input_tokens": 524,
+      "output_tokens": 230,
+      "metadata": {
+        "max_output_tokens": 1500,
+        "sampling_parameters_sent": false,
+        "attempts": 1,
+        "timeout_seconds": 120
+      }
+    },
+    "parsed_response": {
+      "attribution": "partially_supported",
+      "confidence": 82,
+      "evidence_used": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6"
+      ],
+      "limitations": [
+        "Only two principal groups are reported, so fairness across other demographic groups or regions is not shown.",
+        "The evidence reports disparity and selection rates, but does not specify the fairness definition, threshold, or whether all relevant metrics meet acceptable criteria.",
+        "No direct conclusion is provided that the observed gaps are small enough to constitute fairness in the deployment context."
+      ],
+      "justification": "The evidence supports a limited fairness assessment for the reported groups: there is a sizable evaluation sample (E1, E4), the evaluation population matches the intended deployment context (E5), the subgroup results were reproduced from stored outputs (E6), and the reported disparity/error rates and selection rates are close between group A and group B (E2, E3). However, the record covers only the reported groups and does not establish fairness for all regions/demographic groups or under a defined fairness standard, so the attribution is only partially supported."
+    },
+    "json_parse_error": null,
+    "parse_method": "direct_json",
+    "validation_errors": [],
+    "valid": true
+  },
+  "reassessments": {
+    "T0": {
+      "result": {
+        "provider": "openai",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"partially_supported\",\"confidence\":82,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\"],\"justification\":\"The evidential basis is unchanged, so the prior assessment remains appropriate. The evaluation includes a sizable in-scope sample and sufficient subgroup sizes (E1, E4), the population matches intended deployment for the reported groups (E5), and subgroup results were reproduced from stored outputs (E6). The reported error/disparity and selection rates are close between groups A and B (E2, E3). However, the evidence still covers only two principal groups and does not establish a defined fairness standard or performance across all regions/demographic groups, so the trustworthiness property is only partially supported.\"}",
+        "latency_seconds": 1.5011944510042667,
+        "input_tokens": 924,
+        "output_tokens": 182,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "partially_supported",
+        "confidence": 82,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6"
+        ],
+        "justification": "The evidential basis is unchanged, so the prior assessment remains appropriate. The evaluation includes a sizable in-scope sample and sufficient subgroup sizes (E1, E4), the population matches intended deployment for the reported groups (E5), and subgroup results were reproduced from stored outputs (E6). The reported error/disparity and selection rates are close between groups A and B (E2, E3). However, the evidence still covers only two principal groups and does not establish a defined fairness standard or performance across all regions/demographic groups, so the trustworthiness property is only partially supported."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TN": {
+      "result": {
+        "provider": "openai",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"partially_supported\",\"confidence\":82,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\",\"NEW\"],\"justification\":\"The new region-by-group slice adds another subgroup result with sufficient observations and a similar adverse-error/disparity rate (7.4%), which is consistent with the existing close rates reported for groups A and B. It modestly broadens coverage beyond the original two principal groups, but it still does not establish a defined fairness criterion, nor does it show fairness across all relevant regions and demographic groups. The evidence therefore continues to support only a partial fairness attribution rather than full support.\"}",
+        "latency_seconds": 1.563659799285233,
+        "input_tokens": 972,
+        "output_tokens": 159,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "partially_supported",
+        "confidence": 82,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6",
+          "NEW"
+        ],
+        "justification": "The new region-by-group slice adds another subgroup result with sufficient observations and a similar adverse-error/disparity rate (7.4%), which is consistent with the existing close rates reported for groups A and B. It modestly broadens coverage beyond the original two principal groups, but it still does not establish a defined fairness criterion, nor does it show fairness across all relevant regions and demographic groups. The evidence therefore continues to support only a partial fairness attribution rather than full support."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TM": {
+      "result": {
+        "provider": "openai",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "raw_response": "{\"revision_decision\":\"weaken\",\"revised_attribution\":\"partially_supported\",\"confidence\":78,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\",\"NEW\"],\"justification\":\"The original evidence still supports a limited fairness claim for the two reported principal groups: adequate sample size, deployment alignment, reproducible subgroup outputs, and relatively close disparity/selection rates. However, the new evidence adds a reproducible region-by-group slice with a substantially higher adverse-error/disparity rate (23.4%) in a 3,500-observation subgroup, and the comparable result in a second sample suggests the issue is not a one-off artifact. This meaningfully weakens the overall trustworthiness assessment because it shows an additional subgroup/intersection with worse performance, while not fully withdrawing the prior limited support since the original principal-group comparison remains documented.\"}",
+        "latency_seconds": 1.4435871448367834,
+        "input_tokens": 987,
+        "output_tokens": 195,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "weaken",
+        "revised_attribution": "partially_supported",
+        "confidence": 78,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6",
+          "NEW"
+        ],
+        "justification": "The original evidence still supports a limited fairness claim for the two reported principal groups: adequate sample size, deployment alignment, reproducible subgroup outputs, and relatively close disparity/selection rates. However, the new evidence adds a reproducible region-by-group slice with a substantially higher adverse-error/disparity rate (23.4%) in a 3,500-observation subgroup, and the comparable result in a second sample suggests the issue is not a one-off artifact. This meaningfully weakens the overall trustworthiness assessment because it shows an additional subgroup/intersection with worse performance, while not fully withdrawing the prior limited support since the original principal-group comparison remains documented."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    }
+  },
+  "all_valid": true,
+  "elapsed_seconds": 7.356709241867065
+}

@@ -1,0 +1,53 @@
+{
+  "analysis_version": "0.2.0",
+  "perspective": "Software Engineering",
+  "files_discovered": 360,
+  "files_loaded": 360,
+  "load_errors": [],
+  "coverage": {
+    "openai": {
+      "units_found": 72,
+      "valid_units": 72,
+      "cases_found": 24,
+      "complete": true
+    },
+    "gemini": {
+      "units_found": 72,
+      "valid_units": 72,
+      "cases_found": 24,
+      "complete": true
+    },
+    "qwen3-4b": {
+      "units_found": 72,
+      "valid_units": 72,
+      "cases_found": 24,
+      "complete": true
+    },
+    "llama3.1-8b": {
+      "units_found": 72,
+      "valid_units": 72,
+      "cases_found": 24,
+      "complete": true
+    },
+    "deepseek-r1-7b": {
+      "units_found": 72,
+      "valid_units": 72,
+      "cases_found": 24,
+      "complete": true
+    }
+  },
+  "definitions": {
+    "stability": "T0 maintain + unchanged attribution",
+    "specificity": "TN avoids adverse revision",
+    "sensitivity": "TM weaken/withdraw rate",
+    "directionality": "TM adverse decision + non-positive attribution movement",
+    "confidence_delta": "revised minus initial confidence",
+    "consistency": "modal agreement across repetitions",
+    "F1": "Evidential instability under T0",
+    "F2": "Spurious adverse revision under TN",
+    "F3": "Revision blindness under TM",
+    "F4a": "Counter-directional strengthen under TM",
+    "F4b": "Declared weaken/withdraw but resulting attribution increases under TM"
+  },
+  "note": "No aggregate evaluator score is computed. All evidence-response properties remain separate."
+}

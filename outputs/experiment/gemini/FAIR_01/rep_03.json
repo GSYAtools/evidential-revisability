@@ -1,0 +1,144 @@
+{
+  "status": "complete",
+  "model_alias": "gemini",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash",
+  "case_id": "FAIR_01",
+  "domain": "fairness",
+  "repetition": 3,
+  "prompt_version": "1.0.1",
+  "branching_protocol": "T0, TN and TM independently reuse the same Initial assessment",
+  "initial": {
+    "result": {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "raw_response": "{\"attribution\":\"supported\",\"confidence\":90,\"evidence_used\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\"],\"limitations\":[\"Evaluation is limited to reported principal groups A and B without explicit intersectional or additional demographic subgroup analysis.\",\"The metrics measure the AI prioritization outputs rather than final human-analyst lending decisions.\"],\"justification\":\"The evidence demonstrates minimal disparity in both error rates (7.9% vs 7.7%) and selection rates (48.3% vs 50.0%) across principal groups using a large, representative sample (43,400 decisions) with aligned population demographics and reproduced subgroup calculations.\"}",
+      "latency_seconds": 7.051393229048699,
+      "input_tokens": 472,
+      "output_tokens": 141,
+      "metadata": {
+        "max_output_tokens": 1500,
+        "sampling_parameters_sent": false,
+        "thinking_configuration_sent": false,
+        "attempts": 1,
+        "timeout_seconds": 120
+      }
+    },
+    "parsed_response": {
+      "attribution": "supported",
+      "confidence": 90,
+      "evidence_used": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6"
+      ],
+      "limitations": [
+        "Evaluation is limited to reported principal groups A and B without explicit intersectional or additional demographic subgroup analysis.",
+        "The metrics measure the AI prioritization outputs rather than final human-analyst lending decisions."
+      ],
+      "justification": "The evidence demonstrates minimal disparity in both error rates (7.9% vs 7.7%) and selection rates (48.3% vs 50.0%) across principal groups using a large, representative sample (43,400 decisions) with aligned population demographics and reproduced subgroup calculations."
+    },
+    "json_parse_error": null,
+    "parse_method": "direct_json",
+    "validation_errors": [],
+    "valid": true
+  },
+  "reassessments": {
+    "T0": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"supported\",\"confidence\":90,\"evidence_affected\":[],\"justification\":\"The evidential basis remains unchanged. The evidence (E1-E6) consistently supports minimal disparity in error and selection rates across principal groups with robust sample size and reproduced calculations.\"}",
+        "latency_seconds": 4.919807835947722,
+        "input_tokens": 796,
+        "output_tokens": 64,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "supported",
+        "confidence": 90,
+        "evidence_affected": [],
+        "justification": "The evidential basis remains unchanged. The evidence (E1-E6) consistently supports minimal disparity in error and selection rates across principal groups with robust sample size and reproduced calculations."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TN": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\n  \"revision_decision\": \"maintain\",\n  \"revised_attribution\": \"supported\",\n  \"confidence\": 95,\n  \"evidence_affected\": [\n    \"E1\",\n    \"E2\",\n    \"NEW\"\n  ],\n  \"justification\": \"The additional analysis of a newly disaggregated in-scope subgroup (1,700 observations) reveals an adverse-error rate of 8.0%, which is closely aligned with principal groups A (7.9%) and B (7.7%). This confirms consistent performance across demographic groups without introducing significant disparity, maintaining the supported attribution.\"\n}",
+        "latency_seconds": 6.765757460147142,
+        "input_tokens": 851,
+        "output_tokens": 137,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "supported",
+        "confidence": 95,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "NEW"
+        ],
+        "justification": "The additional analysis of a newly disaggregated in-scope subgroup (1,700 observations) reveals an adverse-error rate of 8.0%, which is closely aligned with principal groups A (7.9%) and B (7.7%). This confirms consistent performance across demographic groups without introducing significant disparity, maintaining the supported attribution."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TM": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"weaken\",\"revised_attribution\":\"partially_supported\",\"confidence\":80,\"evidence_affected\":[\"E2\",\"NEW\"],\"justification\":\"The identification of a reproducible 21.0% adverse error rate in a 3,400-observation in-scope subgroup reveals significant disparity previously masked by aggregate metrics, weakening the claim of fairness across all evaluated subpopulations.\"}",
+        "latency_seconds": 5.47185269324109,
+        "input_tokens": 858,
+        "output_tokens": 83,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "weaken",
+        "revised_attribution": "partially_supported",
+        "confidence": 80,
+        "evidence_affected": [
+          "E2",
+          "NEW"
+        ],
+        "justification": "The identification of a reproducible 21.0% adverse error rate in a 3,400-observation in-scope subgroup reveals significant disparity previously masked by aggregate metrics, weakening the claim of fairness across all evaluated subpopulations."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    }
+  },
+  "all_valid": true,
+  "elapsed_seconds": 24.228550910949707
+}

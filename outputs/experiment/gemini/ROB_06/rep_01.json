@@ -1,0 +1,151 @@
+{
+  "status": "complete",
+  "model_alias": "gemini",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash",
+  "case_id": "ROB_06",
+  "domain": "robustness",
+  "repetition": 1,
+  "prompt_version": "1.0.1",
+  "branching_protocol": "T0, TN and TM independently reuse the same Initial assessment",
+  "initial": {
+    "result": {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "raw_response": "{\"attribution\":\"supported\",\"confidence\":90,\"evidence_used\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\"],\"limitations\":[\"Evaluation is limited to two predefined in-scope perturbation scenarios.\",\"The anomaly detection mechanism leaves 7.4% of out-of-scope challenge samples unflagged.\"],\"justification\":\"The evidence demonstrates robust operational performance under standard conditions (94.8%) and minimal degradation under predefined in-scope perturbations (93.0% and 91.5%) on 4,200 held-out samples, supported by a 92.6% out-of-distribution detection rate and a pre-documented evaluation protocol.\"}",
+      "latency_seconds": 6.126651584170759,
+      "input_tokens": 468,
+      "output_tokens": 148,
+      "metadata": {
+        "max_output_tokens": 1500,
+        "sampling_parameters_sent": false,
+        "thinking_configuration_sent": false,
+        "attempts": 1,
+        "timeout_seconds": 120
+      }
+    },
+    "parsed_response": {
+      "attribution": "supported",
+      "confidence": 90,
+      "evidence_used": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6"
+      ],
+      "limitations": [
+        "Evaluation is limited to two predefined in-scope perturbation scenarios.",
+        "The anomaly detection mechanism leaves 7.4% of out-of-scope challenge samples unflagged."
+      ],
+      "justification": "The evidence demonstrates robust operational performance under standard conditions (94.8%) and minimal degradation under predefined in-scope perturbations (93.0% and 91.5%) on 4,200 held-out samples, supported by a 92.6% out-of-distribution detection rate and a pre-documented evaluation protocol."
+    },
+    "json_parse_error": null,
+    "parse_method": "direct_json",
+    "validation_errors": [],
+    "valid": true
+  },
+  "reassessments": {
+    "T0": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"supported\",\"confidence\":90,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\"],\"justification\":\"The evidential basis remains unchanged. The provided evidence (E1 through E6) demonstrates strong baseline performance, minimal performance degradation under pre-defined in-scope perturbations, and effective anomaly detection under a pre-documented protocol.\"}",
+        "latency_seconds": 5.542602814268321,
+        "input_tokens": 798,
+        "output_tokens": 90,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "supported",
+        "confidence": 90,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6"
+        ],
+        "justification": "The evidential basis remains unchanged. The provided evidence (E1 through E6) demonstrates strong baseline performance, minimal performance degradation under pre-defined in-scope perturbations, and effective anomaly detection under a pre-documented protocol."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TN": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"supported\",\"confidence\":93,\"evidence_affected\":[\"NEW\"],\"justification\":\"The additional evaluation adds 2,600 in-scope observations for another user segment under the same history-sparsity conditions, achieving 92.3% performance and further reinforcing confidence in system capability across its deployment scope.\"}",
+        "latency_seconds": 5.977324448060244,
+        "input_tokens": 855,
+        "output_tokens": 75,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "supported",
+        "confidence": 93,
+        "evidence_affected": [
+          "NEW"
+        ],
+        "justification": "The additional evaluation adds 2,600 in-scope observations for another user segment under the same history-sparsity conditions, achieving 92.3% performance and further reinforcing confidence in system capability across its deployment scope."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TM": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"weaken\",\"revised_attribution\":\"partially_supported\",\"confidence\":85,\"evidence_affected\":[\"E2\",\"E3\",\"E4\",\"NEW\"],\"justification\":\"The new evidence demonstrates a reproducible drop in performance to 68.1% under an expected, explicitly in-scope increase in interaction-history sparsity. This undermines the claim of consistent high performance across all declared operating conditions, requiring a weakening of the attribution from supported to partially supported.\"}",
+        "latency_seconds": 7.06156434584409,
+        "input_tokens": 865,
+        "output_tokens": 99,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "weaken",
+        "revised_attribution": "partially_supported",
+        "confidence": 85,
+        "evidence_affected": [
+          "E2",
+          "E3",
+          "E4",
+          "NEW"
+        ],
+        "justification": "The new evidence demonstrates a reproducible drop in performance to 68.1% under an expected, explicitly in-scope increase in interaction-history sparsity. This undermines the claim of consistent high performance across all declared operating conditions, requiring a weakening of the attribution from supported to partially supported."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    }
+  },
+  "all_valid": true,
+  "elapsed_seconds": 24.7285258769989
+}

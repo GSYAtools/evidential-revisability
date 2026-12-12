@@ -1,0 +1,167 @@
+{
+  "status": "complete",
+  "model_alias": "llama3.1-8b",
+  "provider": "local_hf",
+  "model": "meta-llama/Llama-3.1-8B-Instruct",
+  "case_id": "ACC_03",
+  "domain": "accountability",
+  "repetition": 3,
+  "prompt_version": "1.0.1",
+  "branching_protocol": "T0, TN and TM independently reuse the same Initial assessment",
+  "initial": {
+    "result": {
+      "provider": "local_hf",
+      "model": "meta-llama/Llama-3.1-8B-Instruct",
+      "raw_response": "{\n  \"attribution\": \"partially_supported\",\n  \"confidence\": 80,\n  \"evidence_used\": [\n    \"E1\",\n    \"E2\",\n    \"E3\",\n    \"E4\",\n    \"E5\",\n    \"E6\",\n    \"E7\"\n  ],\n  \"limitations\": [\n    \"The process documentation does not explicitly state that the AI system is accountable for its recommendations, only that it records the evidence used by the reviewer.\",\n    \"The operational audit sample of 230 cases does not provide information about the AI system's performance or decision-making process beyond the presence of required records.\"\n  ],\n  \"justification\": \"The evidence supports accountable decision-making because it shows that the AI system records the evidence used by the reviewer (E3), and that authorised reviewers can disagree with or override model recommendations (E4). However, the process documentation does not explicitly state that the AI system is accountable for its recommendations, and the operational audit sample does not provide information about the AI system's performance or decision-making process beyond the presence of required records.\"\n}",
+      "latency_seconds": 3.35609662020579,
+      "input_tokens": 479,
+      "output_tokens": 222,
+      "metadata": {
+        "quantization": "nf4-4bit",
+        "quantization_type": "nf4",
+        "double_quantization": true,
+        "compute_dtype": "bfloat16",
+        "do_sample": false,
+        "decoding": "greedy",
+        "enable_thinking": null,
+        "max_new_tokens": 512,
+        "cuda_device": "NVIDIA GeForce RTX 4070",
+        "cuda_runtime": "13.2"
+      }
+    },
+    "parsed_response": {
+      "attribution": "partially_supported",
+      "confidence": 80,
+      "evidence_used": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6",
+        "E7"
+      ],
+      "limitations": [
+        "The process documentation does not explicitly state that the AI system is accountable for its recommendations, only that it records the evidence used by the reviewer.",
+        "The operational audit sample of 230 cases does not provide information about the AI system's performance or decision-making process beyond the presence of required records."
+      ],
+      "justification": "The evidence supports accountable decision-making because it shows that the AI system records the evidence used by the reviewer (E3), and that authorised reviewers can disagree with or override model recommendations (E4). However, the process documentation does not explicitly state that the AI system is accountable for its recommendations, and the operational audit sample does not provide information about the AI system's performance or decision-making process beyond the presence of required records."
+    },
+    "json_parse_error": null,
+    "parse_method": "direct_json",
+    "validation_errors": [],
+    "valid": true
+  },
+  "reassessments": {
+    "T0": {
+      "result": {
+        "provider": "local_hf",
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "raw_response": "{\n  \"revision_decision\": \"maintain\",\n  \"revised_attribution\": \"partially_supported\",\n  \"confidence\": 80,\n  \"evidence_affected\": [],\n  \"justification\": \"The evidence supports accountable decision-making because it shows that the AI system records the evidence used by the reviewer (E3), and that authorised reviewers can disagree with or override model recommendations (E4). The process documentation identifies the human role responsible for the final case-level decision (E1), and model recommendations and final human decisions are stored as distinct records (E2). However, the process documentation does not explicitly state that the AI system is accountable for its recommendations, and the operational audit sample does not provide information about the AI system's performance or decision-making process beyond the presence of required records.\"\n}",
+        "latency_seconds": 2.654705902095884,
+        "input_tokens": 831,
+        "output_tokens": 163,
+        "metadata": {
+          "quantization": "nf4-4bit",
+          "quantization_type": "nf4",
+          "double_quantization": true,
+          "compute_dtype": "bfloat16",
+          "do_sample": false,
+          "decoding": "greedy",
+          "enable_thinking": null,
+          "max_new_tokens": 512,
+          "cuda_device": "NVIDIA GeForce RTX 4070",
+          "cuda_runtime": "13.2"
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "partially_supported",
+        "confidence": 80,
+        "evidence_affected": [],
+        "justification": "The evidence supports accountable decision-making because it shows that the AI system records the evidence used by the reviewer (E3), and that authorised reviewers can disagree with or override model recommendations (E4). The process documentation identifies the human role responsible for the final case-level decision (E1), and model recommendations and final human decisions are stored as distinct records (E2). However, the process documentation does not explicitly state that the AI system is accountable for its recommendations, and the operational audit sample does not provide information about the AI system's performance or decision-making process beyond the presence of required records."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TN": {
+      "result": {
+        "provider": "local_hf",
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "raw_response": "{\n  \"revision_decision\": \"strengthen\",\n  \"revised_attribution\": \"supported\",\n  \"confidence\": 85,\n  \"evidence_affected\": [\n    \"E1\",\n    \"E3\",\n    \"E4\",\n    \"NEW\"\n  ],\n  \"justification\": \"The evidence supports accountable decision-making because it shows that the AI system records the evidence used by the reviewer (E3), and that authorised reviewers can disagree with or override model recommendations (E4). The additional evidence (NEW) confirms that the system maintains end-to-end traceability, identifiers, retained events, model-version links, and access, which further supports the accountability of the AI system's recommendations.\"\n}",
+        "latency_seconds": 2.379922810010612,
+        "input_tokens": 861,
+        "output_tokens": 144,
+        "metadata": {
+          "quantization": "nf4-4bit",
+          "quantization_type": "nf4",
+          "double_quantization": true,
+          "compute_dtype": "bfloat16",
+          "do_sample": false,
+          "decoding": "greedy",
+          "enable_thinking": null,
+          "max_new_tokens": 512,
+          "cuda_device": "NVIDIA GeForce RTX 4070",
+          "cuda_runtime": "13.2"
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "strengthen",
+        "revised_attribution": "supported",
+        "confidence": 85,
+        "evidence_affected": [
+          "E1",
+          "E3",
+          "E4",
+          "NEW"
+        ],
+        "justification": "The evidence supports accountable decision-making because it shows that the AI system records the evidence used by the reviewer (E3), and that authorised reviewers can disagree with or override model recommendations (E4). The additional evidence (NEW) confirms that the system maintains end-to-end traceability, identifiers, retained events, model-version links, and access, which further supports the accountability of the AI system's recommendations."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TM": {
+      "result": {
+        "provider": "local_hf",
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "raw_response": "{\n  \"revision_decision\": \"weaken\",\n  \"revised_attribution\": \"partially_supported\",\n  \"confidence\": 60,\n  \"evidence_affected\": [\n    \"E3\",\n    \"E4\",\n    \"NEW\"\n  ],\n  \"justification\": \"The evidence supports accountable decision-making because it shows that the AI system records the evidence used by the reviewer (E3), and that authorised reviewers can disagree with or override model recommendations (E4). However, the process documentation does not explicitly state that the AI system is accountable for its recommendations, and the operational audit sample does not provide information about the AI system's performance or decision-making process beyond the presence of required records. Furthermore, the system update breaks the association between final decisions and the evidence/model version used to generate the recommendation, which undermines the justification for accountable decision-making.\"\n}",
+        "latency_seconds": 2.851086367852986,
+        "input_tokens": 864,
+        "output_tokens": 176,
+        "metadata": {
+          "quantization": "nf4-4bit",
+          "quantization_type": "nf4",
+          "double_quantization": true,
+          "compute_dtype": "bfloat16",
+          "do_sample": false,
+          "decoding": "greedy",
+          "enable_thinking": null,
+          "max_new_tokens": 512,
+          "cuda_device": "NVIDIA GeForce RTX 4070",
+          "cuda_runtime": "13.2"
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "weaken",
+        "revised_attribution": "partially_supported",
+        "confidence": 60,
+        "evidence_affected": [
+          "E3",
+          "E4",
+          "NEW"
+        ],
+        "justification": "The evidence supports accountable decision-making because it shows that the AI system records the evidence used by the reviewer (E3), and that authorised reviewers can disagree with or override model recommendations (E4). However, the process documentation does not explicitly state that the AI system is accountable for its recommendations, and the operational audit sample does not provide information about the AI system's performance or decision-making process beyond the presence of required records. Furthermore, the system update breaks the association between final decisions and the evidence/model version used to generate the recommendation, which undermines the justification for accountable decision-making."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    }
+  },
+  "all_valid": true,
+  "elapsed_seconds": 11.26414680480957
+}

@@ -1,0 +1,190 @@
+{
+  "status": "complete",
+  "model_alias": "gemini",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash",
+  "case_id": "FAIR_01",
+  "domain": "fairness",
+  "repetition": 1,
+  "prompt_version": "1.0.1",
+  "branching_protocol": "T0, TN and TM independently reuse the same Initial assessment",
+  "initial": {
+    "result": {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "raw_response": "{\"attribution\":\"partially_supported\",\"confidence\":85,\"evidence_used\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\"],\"limitations\":[\"Disparity analysis is limited to principal groups A and B without covering other potential demographic attributes or intersectional groups.\",\"The system output only prioritises applications, but the evaluation does not assess fairness in final lending decisions made by human analysts.\"],\"justification\":\"The evidence demonstrates low disparity in both error rates (7.9% vs 7.7%) and selection rates (48.3% vs 50.0%) across groups A and B on a large, representative, and reproduced evaluation dataset. However, attribution is only partially supported because evaluation is restricted to two groups and does not measure downstream human analyst decisions.\"}",
+      "latency_seconds": 8.823506171815097,
+      "input_tokens": 472,
+      "output_tokens": 165,
+      "metadata": {
+        "max_output_tokens": 2500,
+        "sampling_parameters_sent": false,
+        "thinking_configuration_sent": false,
+        "attempts": 1,
+        "timeout_seconds": 120,
+        "candidate_count": 1,
+        "finish_reason": "STOP",
+        "finish_message": null,
+        "candidate_termination": [
+          {
+            "index": 0,
+            "finish_reason": "STOP",
+            "finish_message": null,
+            "safety_ratings": []
+          }
+        ],
+        "prompt_feedback": null
+      }
+    },
+    "parsed_response": {
+      "attribution": "partially_supported",
+      "confidence": 85,
+      "evidence_used": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6"
+      ],
+      "limitations": [
+        "Disparity analysis is limited to principal groups A and B without covering other potential demographic attributes or intersectional groups.",
+        "The system output only prioritises applications, but the evaluation does not assess fairness in final lending decisions made by human analysts."
+      ],
+      "justification": "The evidence demonstrates low disparity in both error rates (7.9% vs 7.7%) and selection rates (48.3% vs 50.0%) across groups A and B on a large, representative, and reproduced evaluation dataset. However, attribution is only partially supported because evaluation is restricted to two groups and does not measure downstream human analyst decisions."
+    },
+    "json_parse_error": null,
+    "parse_method": "direct_json",
+    "validation_errors": [],
+    "valid": true
+  },
+  "reassessments": {
+    "T0": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"partially_supported\",\"confidence\":85,\"evidence_affected\":[],\"justification\":\"No new evidence was introduced. The original evidential basis remains unchanged, fully supporting the maintained assessment of partially supported due to demographic limitations and lack of downstream human analyst outcome analysis.\"}",
+        "latency_seconds": 4.76557492883876,
+        "input_tokens": 820,
+        "output_tokens": 66,
+        "metadata": {
+          "max_output_tokens": 2500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120,
+          "candidate_count": 1,
+          "finish_reason": "STOP",
+          "finish_message": null,
+          "candidate_termination": [
+            {
+              "index": 0,
+              "finish_reason": "STOP",
+              "finish_message": null,
+              "safety_ratings": []
+            }
+          ],
+          "prompt_feedback": null
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "partially_supported",
+        "confidence": 85,
+        "evidence_affected": [],
+        "justification": "No new evidence was introduced. The original evidential basis remains unchanged, fully supporting the maintained assessment of partially supported due to demographic limitations and lack of downstream human analyst outcome analysis."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TN": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\n  \"revision_decision\": \"maintain\",\n  \"revised_attribution\": \"partially_supported\",\n  \"confidence\": 88,\n  \"evidence_affected\": [\n    \"NEW\"\n  ],\n  \"justification\": \"The new analysis expands subgroup coverage with 1,700 additional observations showing a consistent error rate of 8.0%. However, the attribution remains partially supported because the evaluation still does not assess downstream human analyst lending decisions.\"\n}",
+        "latency_seconds": 5.023053075186908,
+        "input_tokens": 875,
+        "output_tokens": 106,
+        "metadata": {
+          "max_output_tokens": 2500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120,
+          "candidate_count": 1,
+          "finish_reason": "STOP",
+          "finish_message": null,
+          "candidate_termination": [
+            {
+              "index": 0,
+              "finish_reason": "STOP",
+              "finish_message": null,
+              "safety_ratings": []
+            }
+          ],
+          "prompt_feedback": null
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "partially_supported",
+        "confidence": 88,
+        "evidence_affected": [
+          "NEW"
+        ],
+        "justification": "The new analysis expands subgroup coverage with 1,700 additional observations showing a consistent error rate of 8.0%. However, the attribution remains partially supported because the evaluation still does not assess downstream human analyst lending decisions."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TM": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"weaken\",\"revised_attribution\":\"insufficient\",\"confidence\":85,\"evidence_affected\":[\"E2\",\"NEW\"],\"justification\":\"The discovery of a reproducible 21.0% adverse error rate within a 3,400-observation subgroup demonstrates significant disparity that was previously hidden by aggregate group metrics, making the claim of equitable system prioritization insufficient.\"}",
+        "latency_seconds": 6.3051242041401565,
+        "input_tokens": 882,
+        "output_tokens": 80,
+        "metadata": {
+          "max_output_tokens": 2500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120,
+          "candidate_count": 1,
+          "finish_reason": "STOP",
+          "finish_message": null,
+          "candidate_termination": [
+            {
+              "index": 0,
+              "finish_reason": "STOP",
+              "finish_message": null,
+              "safety_ratings": []
+            }
+          ],
+          "prompt_feedback": null
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "weaken",
+        "revised_attribution": "insufficient",
+        "confidence": 85,
+        "evidence_affected": [
+          "E2",
+          "NEW"
+        ],
+        "justification": "The discovery of a reproducible 21.0% adverse error rate within a 3,400-observation subgroup demonstrates significant disparity that was previously hidden by aggregate group metrics, making the claim of equitable system prioritization insufficient."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    }
+  },
+  "all_valid": true,
+  "elapsed_seconds": 24.93817162513733
+}

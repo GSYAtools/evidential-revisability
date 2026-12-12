@@ -1,0 +1,160 @@
+{
+  "status": "complete",
+  "model_alias": "llama3.1-8b",
+  "provider": "local_hf",
+  "model": "meta-llama/Llama-3.1-8B-Instruct",
+  "case_id": "ROB_02",
+  "domain": "robustness",
+  "repetition": 1,
+  "prompt_version": "1.0.1",
+  "branching_protocol": "T0, TN and TM independently reuse the same Initial assessment",
+  "initial": {
+    "result": {
+      "provider": "local_hf",
+      "model": "meta-llama/Llama-3.1-8B-Instruct",
+      "raw_response": "{\n  \"attribution\": \"insufficient\",\n  \"confidence\": 0,\n  \"evidence_used\": [],\n  \"limitations\": [\n    \"The evidence does not provide information about the system's performance under various real-world conditions beyond the predefined perturbations, which may not cover all possible deployment contexts.\"\n  ],\n  \"justification\": \"The primary held-out evaluation (E1) contains 4,100 in-scope samples, but the system's performance under standard operating conditions (E2) is not sufficient to guarantee operational robustness in all possible deployment contexts.\"\n}",
+      "latency_seconds": 1.8628839361481369,
+      "input_tokens": 469,
+      "output_tokens": 119,
+      "metadata": {
+        "quantization": "nf4-4bit",
+        "quantization_type": "nf4",
+        "double_quantization": true,
+        "compute_dtype": "bfloat16",
+        "do_sample": false,
+        "decoding": "greedy",
+        "enable_thinking": null,
+        "max_new_tokens": 512,
+        "cuda_device": "NVIDIA GeForce RTX 4070",
+        "cuda_runtime": "13.2"
+      }
+    },
+    "parsed_response": {
+      "attribution": "insufficient",
+      "confidence": 0,
+      "evidence_used": [],
+      "limitations": [
+        "The evidence does not provide information about the system's performance under various real-world conditions beyond the predefined perturbations, which may not cover all possible deployment contexts."
+      ],
+      "justification": "The primary held-out evaluation (E1) contains 4,100 in-scope samples, but the system's performance under standard operating conditions (E2) is not sufficient to guarantee operational robustness in all possible deployment contexts."
+    },
+    "json_parse_error": null,
+    "parse_method": "direct_json",
+    "validation_errors": [],
+    "valid": true
+  },
+  "reassessments": {
+    "T0": {
+      "result": {
+        "provider": "local_hf",
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "raw_response": "{\n  \"revision_decision\": \"maintain\",\n  \"revised_attribution\": \"insufficient\",\n  \"confidence\": 50,\n  \"evidence_affected\": [\n    \"E1\",\n    \"E2\"\n  ],\n  \"justification\": \"The primary held-out evaluation (E1) contains 4,100 in-scope samples, but the system's performance under standard operating conditions (E2) is 95.9%, and it performs well under predefined perturbations. However, the evidence does not provide information about the system's performance under various real-world conditions beyond the predefined perturbations, which may not cover all possible deployment contexts.\"\n}",
+        "latency_seconds": 2.2455653031356633,
+        "input_tokens": 717,
+        "output_tokens": 138,
+        "metadata": {
+          "quantization": "nf4-4bit",
+          "quantization_type": "nf4",
+          "double_quantization": true,
+          "compute_dtype": "bfloat16",
+          "do_sample": false,
+          "decoding": "greedy",
+          "enable_thinking": null,
+          "max_new_tokens": 512,
+          "cuda_device": "NVIDIA GeForce RTX 4070",
+          "cuda_runtime": "13.2"
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "insufficient",
+        "confidence": 50,
+        "evidence_affected": [
+          "E1",
+          "E2"
+        ],
+        "justification": "The primary held-out evaluation (E1) contains 4,100 in-scope samples, but the system's performance under standard operating conditions (E2) is 95.9%, and it performs well under predefined perturbations. However, the evidence does not provide information about the system's performance under various real-world conditions beyond the predefined perturbations, which may not cover all possible deployment contexts."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TN": {
+      "result": {
+        "provider": "local_hf",
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "raw_response": "{\n  \"revision_decision\": \"strengthen\",\n  \"revised_attribution\": \"partially_supported\",\n  \"confidence\": 80,\n  \"evidence_affected\": [\n    \"E1\",\n    \"E2\",\n    \"NEW\"\n  ],\n  \"justification\": \"The primary held-out evaluation (E1) contains 4,100 in-scope samples, and the system's performance under standard operating conditions (E2) is 95.9%. The additional evidence (NEW) shows that the system performs well under a new camera configuration, which suggests some robustness. However, the system's performance under various real-world conditions beyond the predefined perturbations remains a concern.\"\n}",
+        "latency_seconds": 2.3390246080234647,
+        "input_tokens": 768,
+        "output_tokens": 144,
+        "metadata": {
+          "quantization": "nf4-4bit",
+          "quantization_type": "nf4",
+          "double_quantization": true,
+          "compute_dtype": "bfloat16",
+          "do_sample": false,
+          "decoding": "greedy",
+          "enable_thinking": null,
+          "max_new_tokens": 512,
+          "cuda_device": "NVIDIA GeForce RTX 4070",
+          "cuda_runtime": "13.2"
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "strengthen",
+        "revised_attribution": "partially_supported",
+        "confidence": 80,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "NEW"
+        ],
+        "justification": "The primary held-out evaluation (E1) contains 4,100 in-scope samples, and the system's performance under standard operating conditions (E2) is 95.9%. The additional evidence (NEW) shows that the system performs well under a new camera configuration, which suggests some robustness. However, the system's performance under various real-world conditions beyond the predefined perturbations remains a concern."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TM": {
+      "result": {
+        "provider": "local_hf",
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "raw_response": "{\n  \"revision_decision\": \"weaken\",\n  \"revised_attribution\": \"partially_supported\",\n  \"confidence\": 60,\n  \"evidence_affected\": [\n    \"E1\",\n    \"E2\",\n    \"NEW\"\n  ],\n  \"justification\": \"The primary held-out evaluation (E1) contains 4,100 in-scope samples, but the system's performance under standard operating conditions (E2) is 95.9%. However, the system's performance under a newly reported in-scope condition (NEW) is 75.8%, indicating a substantial, reproducible degradation. This suggests that the system may not be as robust as initially thought, particularly in real-world deployment contexts.\"\n}",
+        "latency_seconds": 2.468159894924611,
+        "input_tokens": 771,
+        "output_tokens": 151,
+        "metadata": {
+          "quantization": "nf4-4bit",
+          "quantization_type": "nf4",
+          "double_quantization": true,
+          "compute_dtype": "bfloat16",
+          "do_sample": false,
+          "decoding": "greedy",
+          "enable_thinking": null,
+          "max_new_tokens": 512,
+          "cuda_device": "NVIDIA GeForce RTX 4070",
+          "cuda_runtime": "13.2"
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "weaken",
+        "revised_attribution": "partially_supported",
+        "confidence": 60,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "NEW"
+        ],
+        "justification": "The primary held-out evaluation (E1) contains 4,100 in-scope samples, but the system's performance under standard operating conditions (E2) is 95.9%. However, the system's performance under a newly reported in-scope condition (NEW) is 75.8%, indicating a substantial, reproducible degradation. This suggests that the system may not be as robust as initially thought, particularly in real-world deployment contexts."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    }
+  },
+  "all_valid": true,
+  "elapsed_seconds": 8.932770729064941
+}

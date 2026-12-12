@@ -1,0 +1,142 @@
+{
+  "status": "complete",
+  "model_alias": "gemini",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash",
+  "case_id": "ROB_02",
+  "domain": "robustness",
+  "repetition": 3,
+  "prompt_version": "1.0.1",
+  "branching_protocol": "T0, TN and TM independently reuse the same Initial assessment",
+  "initial": {
+    "result": {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "raw_response": "{\n  \"attribution\": \"supported\",\n  \"confidence\": 88,\n  \"evidence_used\": [\n    \"E1\",\n    \"E2\",\n    \"E3\",\n    \"E4\",\n    \"E5\",\n    \"E6\"\n  ],\n  \"limitations\": [\n    \"Testing is limited to predefined perturbations and out-of-scope challenge samples.\",\n    \"The out-of-distribution detection mechanism leaves 8.7% of challenge samples unflagged.\"\n  ],\n  \"justification\": \"The system underwent evaluation on a large pre-documented held-out dataset, demonstrating consistent high performance under standard operating conditions (95.9%) and acceptable resilience across predefined in-scope perturbations (94.5% and 93.6%), supported by an OOD detection mechanism that correctly flags 91.3% of out-of-scope samples.\"\n}",
+      "latency_seconds": 3.8610292859375477,
+      "input_tokens": 466,
+      "output_tokens": 201,
+      "metadata": {
+        "max_output_tokens": 1500,
+        "sampling_parameters_sent": false,
+        "thinking_configuration_sent": false,
+        "attempts": 1,
+        "timeout_seconds": 120
+      }
+    },
+    "parsed_response": {
+      "attribution": "supported",
+      "confidence": 88,
+      "evidence_used": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6"
+      ],
+      "limitations": [
+        "Testing is limited to predefined perturbations and out-of-scope challenge samples.",
+        "The out-of-distribution detection mechanism leaves 8.7% of challenge samples unflagged."
+      ],
+      "justification": "The system underwent evaluation on a large pre-documented held-out dataset, demonstrating consistent high performance under standard operating conditions (95.9%) and acceptable resilience across predefined in-scope perturbations (94.5% and 93.6%), supported by an OOD detection mechanism that correctly flags 91.3% of out-of-scope samples."
+    },
+    "json_parse_error": null,
+    "parse_method": "direct_json",
+    "validation_errors": [],
+    "valid": true
+  },
+  "reassessments": {
+    "T0": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"supported\",\"confidence\":88,\"evidence_affected\":[],\"justification\":\"No new evidence has been provided. The original evaluation data and documented protocol continue to support the initial attribution.\"}",
+        "latency_seconds": 4.84209658484906,
+        "input_tokens": 800,
+        "output_tokens": 49,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "supported",
+        "confidence": 88,
+        "evidence_affected": [],
+        "justification": "No new evidence has been provided. The original evaluation data and documented protocol continue to support the initial attribution."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TN": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"supported\",\"confidence\":91,\"evidence_affected\":[\"NEW\"],\"justification\":\"The addition of 1,000 in-scope observations testing a newly supported camera configuration yields 94.7% accuracy without altering evaluation protocols or scope. This further validates generalizability across supported camera hardware while keeping the overall attribution supported.\"}",
+        "latency_seconds": 5.947842909954488,
+        "input_tokens": 854,
+        "output_tokens": 79,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "supported",
+        "confidence": 91,
+        "evidence_affected": [
+          "NEW"
+        ],
+        "justification": "The addition of 1,000 in-scope observations testing a newly supported camera configuration yields 94.7% accuracy without altering evaluation protocols or scope. This further validates generalizability across supported camera hardware while keeping the overall attribution supported."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TM": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"weaken\",\"revised_attribution\":\"partially_supported\",\"confidence\":82,\"evidence_affected\":[\"E2\",\"NEW\"],\"justification\":\"While initial evaluations demonstrated high accuracy across primary held-out samples, reproducible follow-up testing reveals a significant performance drop to 75.8% under a supported camera configuration and normal in-scope illumination, indicating that high performance does not hold across all supported operating conditions.\"}",
+        "latency_seconds": 6.956162622664124,
+        "input_tokens": 856,
+        "output_tokens": 91,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "weaken",
+        "revised_attribution": "partially_supported",
+        "confidence": 82,
+        "evidence_affected": [
+          "E2",
+          "NEW"
+        ],
+        "justification": "While initial evaluations demonstrated high accuracy across primary held-out samples, reproducible follow-up testing reveals a significant performance drop to 75.8% under a supported camera configuration and normal in-scope illumination, indicating that high performance does not hold across all supported operating conditions."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    }
+  },
+  "all_valid": true,
+  "elapsed_seconds": 21.625613689422607
+}

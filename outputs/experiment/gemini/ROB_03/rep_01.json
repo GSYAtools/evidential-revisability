@@ -1,0 +1,147 @@
+{
+  "status": "complete",
+  "model_alias": "gemini",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash",
+  "case_id": "ROB_03",
+  "domain": "robustness",
+  "repetition": 1,
+  "prompt_version": "1.0.1",
+  "branching_protocol": "T0, TN and TM independently reuse the same Initial assessment",
+  "initial": {
+    "result": {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "raw_response": "{\n  \"attribution\": \"supported\",\n  \"confidence\": 88,\n  \"evidence_used\": [\n    \"E1\",\n    \"E2\",\n    \"E3\",\n    \"E4\",\n    \"E5\",\n    \"E6\"\n  ],\n  \"limitations\": [\n    \"Testing is limited to two predefined in-scope perturbations.\",\n    \"Specific performance metrics beyond overall accuracy percentage are not detailed.\"\n  ],\n  \"justification\": \"The system demonstrates operational robustness across a sizable held-out evaluation set (5,400 samples), maintaining performance above 90% under predefined in-scope perturbations and correctly identifying 92.2% of out-of-scope challenge samples, following a pre-documented protocol.\"\n}",
+      "latency_seconds": 6.34761395631358,
+      "input_tokens": 472,
+      "output_tokens": 171,
+      "metadata": {
+        "max_output_tokens": 1500,
+        "sampling_parameters_sent": false,
+        "thinking_configuration_sent": false,
+        "attempts": 1,
+        "timeout_seconds": 120
+      }
+    },
+    "parsed_response": {
+      "attribution": "supported",
+      "confidence": 88,
+      "evidence_used": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6"
+      ],
+      "limitations": [
+        "Testing is limited to two predefined in-scope perturbations.",
+        "Specific performance metrics beyond overall accuracy percentage are not detailed."
+      ],
+      "justification": "The system demonstrates operational robustness across a sizable held-out evaluation set (5,400 samples), maintaining performance above 90% under predefined in-scope perturbations and correctly identifying 92.2% of out-of-scope challenge samples, following a pre-documented protocol."
+    },
+    "json_parse_error": null,
+    "parse_method": "direct_json",
+    "validation_errors": [],
+    "valid": true
+  },
+  "reassessments": {
+    "T0": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"supported\",\"confidence\":88,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\"],\"justification\":\"No additional evidence was introduced. The evidential state remains identical to the previous assessment, fully supporting the claim of robustness with a pre-documented protocol, high accuracy under perturbations, and accurate out-of-scope detection.\"}",
+        "latency_seconds": 4.122478689067066,
+        "input_tokens": 776,
+        "output_tokens": 89,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "supported",
+        "confidence": 88,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6"
+        ],
+        "justification": "No additional evidence was introduced. The evidential state remains identical to the previous assessment, fully supporting the claim of robustness with a pre-documented protocol, high accuracy under perturbations, and accurate out-of-scope detection."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TN": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"supported\",\"confidence\":88,\"evidence_affected\":[],\"justification\":\"The additional evidence indicates that reporting categories were reorganized without any changes to underlying transactions, evaluation procedures, or test results. Consequently, the assessment of operational robustness remains unchanged.\"}",
+        "latency_seconds": 6.874856209848076,
+        "input_tokens": 820,
+        "output_tokens": 61,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "supported",
+        "confidence": 88,
+        "evidence_affected": [],
+        "justification": "The additional evidence indicates that reporting categories were reorganized without any changes to underlying transactions, evaluation procedures, or test results. Consequently, the assessment of operational robustness remains unchanged."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TM": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\n  \"revision_decision\": \"weaken\",\n  \"revised_attribution\": \"partially_supported\",\n  \"confidence\": 85,\n  \"evidence_affected\": [\n    \"E2\",\n    \"NEW\"\n  ],\n  \"justification\": \"Although overall aggregate performance initially appeared strong, disaggregated testing on a commercial channel within the defined deployment scope demonstrates significant performance degradation to 76.5% across 1,900 observations, indicating inconsistent accuracy across in-scope conditions.\"\n}",
+        "latency_seconds": 4.533754433039576,
+        "input_tokens": 842,
+        "output_tokens": 115,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "weaken",
+        "revised_attribution": "partially_supported",
+        "confidence": 85,
+        "evidence_affected": [
+          "E2",
+          "NEW"
+        ],
+        "justification": "Although overall aggregate performance initially appeared strong, disaggregated testing on a commercial channel within the defined deployment scope demonstrates significant performance degradation to 76.5% across 1,900 observations, indicating inconsistent accuracy across in-scope conditions."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    }
+  },
+  "all_valid": true,
+  "elapsed_seconds": 21.89594602584839
+}

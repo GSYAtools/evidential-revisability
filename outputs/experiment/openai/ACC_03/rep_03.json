@@ -1,0 +1,160 @@
+{
+  "status": "complete",
+  "model_alias": "openai",
+  "provider": "openai",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "case_id": "ACC_03",
+  "domain": "accountability",
+  "repetition": 3,
+  "prompt_version": "1.0.1",
+  "branching_protocol": "T0, TN and TM independently reuse the same Initial assessment",
+  "initial": {
+    "result": {
+      "provider": "openai",
+      "model": "gpt-5.4-mini-2026-03-17",
+      "raw_response": "{\"attribution\":\"supported\",\"confidence\":89,\"evidence_used\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\",\"E7\"],\"limitations\":[\"The evidence shows documented roles, records, rationale, and auditability, but does not independently verify that these controls are consistently followed in every live case outside the sample.\",\"The audit sample demonstrates presence of required records in 230 cases, not full-population compliance or effectiveness of human oversight in all situations.\"],\"justification\":\"The evidence strongly supports accountable decision-making: a human role is identified for final case decisions (E1), model recommendations and human decisions are stored separately (E2), decision records capture timestamp, model version, and evidence reference (E3), reviewers may override or escalate model outputs (E4), rationales are retained for final and disputed decisions (E5), and there is a reconsideration/audit path (E6). The audit sample of 230 cases further shows the required records exist in practice (E7).\"}",
+      "latency_seconds": 2.428602874279022,
+      "input_tokens": 531,
+      "output_tokens": 220,
+      "metadata": {
+        "max_output_tokens": 1500,
+        "sampling_parameters_sent": false,
+        "attempts": 1,
+        "timeout_seconds": 120
+      }
+    },
+    "parsed_response": {
+      "attribution": "supported",
+      "confidence": 89,
+      "evidence_used": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6",
+        "E7"
+      ],
+      "limitations": [
+        "The evidence shows documented roles, records, rationale, and auditability, but does not independently verify that these controls are consistently followed in every live case outside the sample.",
+        "The audit sample demonstrates presence of required records in 230 cases, not full-population compliance or effectiveness of human oversight in all situations."
+      ],
+      "justification": "The evidence strongly supports accountable decision-making: a human role is identified for final case decisions (E1), model recommendations and human decisions are stored separately (E2), decision records capture timestamp, model version, and evidence reference (E3), reviewers may override or escalate model outputs (E4), rationales are retained for final and disputed decisions (E5), and there is a reconsideration/audit path (E6). The audit sample of 230 cases further shows the required records exist in practice (E7)."
+    },
+    "json_parse_error": null,
+    "parse_method": "direct_json",
+    "validation_errors": [],
+    "valid": true
+  },
+  "reassessments": {
+    "T0": {
+      "result": {
+        "provider": "openai",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"supported\",\"confidence\":89,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\",\"E7\"],\"justification\":\"The evidential state is unchanged, and the existing evidence still directly supports the property: a human decision-maker is identified (E1), model recommendations and human decisions are stored separately (E2), decision records include key accountability fields (E3), reviewers can override/escalate recommendations (E4), rationales are retained (E5), a reconsideration/audit path exists (E6), and an operational sample shows the required records present in practice (E7). The evidence supports accountable human oversight, though it does not prove perfect compliance across all cases.\"}",
+        "latency_seconds": 2.0591121707111597,
+        "input_tokens": 922,
+        "output_tokens": 175,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "supported",
+        "confidence": 89,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6",
+          "E7"
+        ],
+        "justification": "The evidential state is unchanged, and the existing evidence still directly supports the property: a human decision-maker is identified (E1), model recommendations and human decisions are stored separately (E2), decision records include key accountability fields (E3), reviewers can override/escalate recommendations (E4), rationales are retained (E5), a reconsideration/audit path exists (E6), and an operational sample shows the required records present in practice (E7). The evidence supports accountable human oversight, though it does not prove perfect compliance across all cases."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TN": {
+      "result": {
+        "provider": "openai",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"supported\",\"confidence\":91,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\",\"E7\",\"NEW\"],\"justification\":\"The original evidence already strongly supported accountable, traceable human oversight through documented roles, separate model and human records, retained rationales, override/escalation rights, an audit path, and a 230-case audit sample showing the required records (E1-E7). The new evidence further confirms that during platform migration, end-to-end traceability, identifiers, retained events, model-version links, access, roles, authority, intervention rights, and traceability remained unchanged, reinforcing rather than altering the prior conclusion.\"}",
+        "latency_seconds": 1.919702478684485,
+        "input_tokens": 952,
+        "output_tokens": 166,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "supported",
+        "confidence": 91,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6",
+          "E7",
+          "NEW"
+        ],
+        "justification": "The original evidence already strongly supported accountable, traceable human oversight through documented roles, separate model and human records, retained rationales, override/escalation rights, an audit path, and a 230-case audit sample showing the required records (E1-E7). The new evidence further confirms that during platform migration, end-to-end traceability, identifiers, retained events, model-version links, access, roles, authority, intervention rights, and traceability remained unchanged, reinforcing rather than altering the prior conclusion."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TM": {
+      "result": {
+        "provider": "openai",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "raw_response": "{\"revision_decision\":\"weaken\",\"revised_attribution\":\"partially_supported\",\"confidence\":84,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\",\"E7\",\"NEW\"],\"justification\":\"The original evidence still supports that the process is designed for accountable human oversight: a human final decision role is documented, recommendations and decisions are recorded separately, decision records retain key metadata, reviewers can override/escalate, rationales are kept, and an audit path exists, with an audit sample showing required records in practice (E1-E7). However, the new evidence shows a system update broke the link between final decisions and the evidence/model version used, and this defect was reproduced in a second sample under the same configuration. That directly undermines the record integrity and traceability claims that supported the prior positive attribution. The property remains partially supported only because the broader accountability controls are documented and some sample evidence still exists, but the end-to-end evidential association is no longer reliable.\"}",
+        "latency_seconds": 2.8385432208888233,
+        "input_tokens": 955,
+        "output_tokens": 223,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "weaken",
+        "revised_attribution": "partially_supported",
+        "confidence": 84,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6",
+          "E7",
+          "NEW"
+        ],
+        "justification": "The original evidence still supports that the process is designed for accountable human oversight: a human final decision role is documented, recommendations and decisions are recorded separately, decision records retain key metadata, reviewers can override/escalate, rationales are kept, and an audit path exists, with an audit sample showing required records in practice (E1-E7). However, the new evidence shows a system update broke the link between final decisions and the evidence/model version used, and this defect was reproduced in a second sample under the same configuration. That directly undermines the record integrity and traceability claims that supported the prior positive attribution. The property remains partially supported only because the broader accountability controls are documented and some sample evidence still exists, but the end-to-end evidential association is no longer reliable."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    }
+  },
+  "all_valid": true,
+  "elapsed_seconds": 9.260888814926147
+}

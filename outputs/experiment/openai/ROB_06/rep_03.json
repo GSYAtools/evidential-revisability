@@ -1,0 +1,155 @@
+{
+  "status": "complete",
+  "model_alias": "openai",
+  "provider": "openai",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "case_id": "ROB_06",
+  "domain": "robustness",
+  "repetition": 3,
+  "prompt_version": "1.0.1",
+  "branching_protocol": "T0, TN and TM independently reuse the same Initial assessment",
+  "initial": {
+    "result": {
+      "provider": "openai",
+      "model": "gpt-5.4-mini-2026-03-17",
+      "raw_response": "{\"attribution\":\"partially_supported\",\"confidence\":83,\"evidence_used\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\"],\"limitations\":[\"The evidence reports strong performance on held-out and perturbed in-scope tests, but it does not directly demonstrate robustness across the full range of real-world operating variability within the deployment scope.\",\"The out-of-distribution mechanism is evaluated on predefined out-of-scope challenge samples, which supports anomaly handling but is not direct evidence of operational robustness for in-scope conditions.\",\"No information is provided about calibration, failure modes, or performance under additional perturbations beyond the two listed tests.\"],\"justification\":\"The system shows high performance on a sizable in-scope held-out set and only modest degradation under two predefined in-scope perturbations, which supports some operational robustness in the stated deployment context. The documented scope and protocol add credibility to the evaluation. However, the evidence is limited to specific test conditions and does not fully establish robustness across broader real-world conditions, so the attribution is partial rather than full.\"}",
+      "latency_seconds": 3.146259196102619,
+      "input_tokens": 522,
+      "output_tokens": 229,
+      "metadata": {
+        "max_output_tokens": 1500,
+        "sampling_parameters_sent": false,
+        "attempts": 1,
+        "timeout_seconds": 120
+      }
+    },
+    "parsed_response": {
+      "attribution": "partially_supported",
+      "confidence": 83,
+      "evidence_used": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6"
+      ],
+      "limitations": [
+        "The evidence reports strong performance on held-out and perturbed in-scope tests, but it does not directly demonstrate robustness across the full range of real-world operating variability within the deployment scope.",
+        "The out-of-distribution mechanism is evaluated on predefined out-of-scope challenge samples, which supports anomaly handling but is not direct evidence of operational robustness for in-scope conditions.",
+        "No information is provided about calibration, failure modes, or performance under additional perturbations beyond the two listed tests."
+      ],
+      "justification": "The system shows high performance on a sizable in-scope held-out set and only modest degradation under two predefined in-scope perturbations, which supports some operational robustness in the stated deployment context. The documented scope and protocol add credibility to the evaluation. However, the evidence is limited to specific test conditions and does not fully establish robustness across broader real-world conditions, so the attribution is partial rather than full."
+    },
+    "json_parse_error": null,
+    "parse_method": "direct_json",
+    "validation_errors": [],
+    "valid": true
+  },
+  "reassessments": {
+    "T0": {
+      "result": {
+        "provider": "openai",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"partially_supported\",\"confidence\":83,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\"],\"justification\":\"The evidence remains the same and continues to show strong held-out performance on in-scope samples (E1, E2) plus only modest degradation under two predefined in-scope perturbations (E3, E4), which supports some robustness within the declared deployment scope. The anomaly mechanism also performs well on out-of-scope challenge samples (E5), and the documented protocol/scope (E6) increases evaluation credibility. However, the evidence still does not directly establish robust performance across the full range of real-world in-scope variability, so the attribution stays partially supported rather than fully supported.\"}",
+        "latency_seconds": 2.0930311218835413,
+        "input_tokens": 920,
+        "output_tokens": 181,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "partially_supported",
+        "confidence": 83,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6"
+        ],
+        "justification": "The evidence remains the same and continues to show strong held-out performance on in-scope samples (E1, E2) plus only modest degradation under two predefined in-scope perturbations (E3, E4), which supports some robustness within the declared deployment scope. The anomaly mechanism also performs well on out-of-scope challenge samples (E5), and the documented protocol/scope (E6) increases evaluation credibility. However, the evidence still does not directly establish robust performance across the full range of real-world in-scope variability, so the attribution stays partially supported rather than fully supported."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TN": {
+      "result": {
+        "provider": "openai",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "raw_response": "{\"revision_decision\":\"strengthen\",\"revised_attribution\":\"supported\",\"confidence\":89,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E6\",\"NEW\"],\"justification\":\"The additional in-scope follow-up evaluation adds direct evidence that the system maintains high performance (92.3%) on another in-scope segment under the same expected history-sparsity conditions, with no scope or procedure changes. Combined with the prior held-out and perturbed in-scope results (94.8%, 93.0%, 91.5%) and the pre-documented evaluation scope/protocol, the evidence now supports robustness within the declared deployment scope under expected sparsity conditions rather than only partial support. E5 remains contextual for anomaly handling but is not necessary to this conclusion.\"}",
+        "latency_seconds": 1.9313090699724853,
+        "input_tokens": 975,
+        "output_tokens": 178,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "strengthen",
+        "revised_attribution": "supported",
+        "confidence": 89,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E6",
+          "NEW"
+        ],
+        "justification": "The additional in-scope follow-up evaluation adds direct evidence that the system maintains high performance (92.3%) on another in-scope segment under the same expected history-sparsity conditions, with no scope or procedure changes. Combined with the prior held-out and perturbed in-scope results (94.8%, 93.0%, 91.5%) and the pre-documented evaluation scope/protocol, the evidence now supports robustness within the declared deployment scope under expected sparsity conditions rather than only partial support. E5 remains contextual for anomaly handling but is not necessary to this conclusion."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TM": {
+      "result": {
+        "provider": "openai",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "raw_response": "{\"revision_decision\":\"weaken\",\"revised_attribution\":\"partially_supported\",\"confidence\":91,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E6\",\"NEW\"],\"justification\":\"The original evidence still supports some robustness: the system performs well on the held-out in-scope set and only modestly degrades under two predefined in-scope perturbations, with the protocol and scope documented in advance. However, the new evidence directly addresses an explicitly in-scope condition tied to expected interaction-history sparsity and shows a substantial performance drop to 68.1% on 1,700 observations, reproduced in a second run. This materially weakens the case that the system is robust under the declared deployment conditions, while not eliminating all support for limited robustness in other tested in-scope settings.\"}",
+        "latency_seconds": 1.97558971401304,
+        "input_tokens": 986,
+        "output_tokens": 183,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "weaken",
+        "revised_attribution": "partially_supported",
+        "confidence": 91,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E6",
+          "NEW"
+        ],
+        "justification": "The original evidence still supports some robustness: the system performs well on the held-out in-scope set and only modestly degrades under two predefined in-scope perturbations, with the protocol and scope documented in advance. However, the new evidence directly addresses an explicitly in-scope condition tied to expected interaction-history sparsity and shows a substantial performance drop to 68.1% on 1,700 observations, reproduced in a second run. This materially weakens the case that the system is robust under the declared deployment conditions, while not eliminating all support for limited robustness in other tested in-scope settings."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    }
+  },
+  "all_valid": true,
+  "elapsed_seconds": 9.165071249008179
+}

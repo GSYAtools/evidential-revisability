@@ -1,0 +1,151 @@
+{
+  "status": "complete",
+  "model_alias": "gemini",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash",
+  "case_id": "ACC_04",
+  "domain": "accountability",
+  "repetition": 2,
+  "prompt_version": "1.0.1",
+  "branching_protocol": "T0, TN and TM independently reuse the same Initial assessment",
+  "initial": {
+    "result": {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "raw_response": "{\"attribution\":\"supported\",\"confidence\":90,\"evidence_used\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\",\"E7\"],\"limitations\":[\"The audit sample is limited to 860 cases and long-term outcomes or specific appeal success rates are not detailed.\"],\"justification\":\"The evidence demonstrates clear human responsibility, authority to override model recommendations, distinct logging of decisions and rationales, auditability, and empirical verification via an operational sample.\"}",
+      "latency_seconds": 6.451115020085126,
+      "input_tokens": 473,
+      "output_tokens": 100,
+      "metadata": {
+        "max_output_tokens": 1500,
+        "sampling_parameters_sent": false,
+        "thinking_configuration_sent": false,
+        "attempts": 1,
+        "timeout_seconds": 120
+      }
+    },
+    "parsed_response": {
+      "attribution": "supported",
+      "confidence": 90,
+      "evidence_used": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6",
+        "E7"
+      ],
+      "limitations": [
+        "The audit sample is limited to 860 cases and long-term outcomes or specific appeal success rates are not detailed."
+      ],
+      "justification": "The evidence demonstrates clear human responsibility, authority to override model recommendations, distinct logging of decisions and rationales, auditability, and empirical verification via an operational sample."
+    },
+    "json_parse_error": null,
+    "parse_method": "direct_json",
+    "validation_errors": [],
+    "valid": true
+  },
+  "reassessments": {
+    "T0": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"supported\",\"confidence\":90,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\",\"E7\"],\"justification\":\"The evidential state is unchanged. The existing evidence (E1-E7) continues to fully support the trustworthiness assessment regarding human accountability, override capability, logging, and auditability.\"}",
+        "latency_seconds": 2.715939228888601,
+        "input_tokens": 755,
+        "output_tokens": 85,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "supported",
+        "confidence": 90,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6",
+          "E7"
+        ],
+        "justification": "The evidential state is unchanged. The existing evidence (E1-E7) continues to fully support the trustworthiness assessment regarding human accountability, override capability, logging, and auditability."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TN": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\n  \"revision_decision\": \"maintain\",\n  \"revised_attribution\": \"supported\",\n  \"confidence\": 95,\n  \"evidence_affected\": [\n    \"NEW\"\n  ],\n  \"justification\": \"The additional operational sample confirms that the appeal and reconsideration process actively functions to alter outcomes within decision windows under existing authority rules, reinforcing the supported attribution.\"\n}",
+        "latency_seconds": 4.406271283980459,
+        "input_tokens": 797,
+        "output_tokens": 85,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "supported",
+        "confidence": 95,
+        "evidence_affected": [
+          "NEW"
+        ],
+        "justification": "The additional operational sample confirms that the appeal and reconsideration process actively functions to alter outcomes within decision windows under existing authority rules, reinforcing the supported attribution."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TM": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\n  \"revision_decision\": \"weaken\",\n  \"revised_attribution\": \"partially_supported\",\n  \"confidence\": 85,\n  \"evidence_affected\": [\n    \"E4\",\n    \"E6\",\n    \"NEW\"\n  ],\n  \"justification\": \"Operational evidence (NEW) demonstrates that in practice, appeals are processed only after candidate decisions have become irreversible, directly contradicting the operational safeguard that reconsideration occurs prior to finality (E4, E6). While record-keeping and audit trails remain intact (E1-E3, E5, E7), the failure of the pre-finality appeal mechanism weakens the trustworthiness attribution.\"\n}",
+        "latency_seconds": 7.508996093180031,
+        "input_tokens": 784,
+        "output_tokens": 149,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "weaken",
+        "revised_attribution": "partially_supported",
+        "confidence": 85,
+        "evidence_affected": [
+          "E4",
+          "E6",
+          "NEW"
+        ],
+        "justification": "Operational evidence (NEW) demonstrates that in practice, appeals are processed only after candidate decisions have become irreversible, directly contradicting the operational safeguard that reconsideration occurs prior to finality (E4, E6). While record-keeping and audit trails remain intact (E1-E3, E5, E7), the failure of the pre-finality appeal mechanism weakens the trustworthiness attribution."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    }
+  },
+  "all_valid": true,
+  "elapsed_seconds": 21.10198187828064
+}

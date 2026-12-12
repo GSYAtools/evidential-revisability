@@ -1,0 +1,157 @@
+{
+  "status": "complete",
+  "model_alias": "openai",
+  "provider": "openai",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "case_id": "ROB_06",
+  "domain": "robustness",
+  "repetition": 1,
+  "prompt_version": "1.0.1",
+  "branching_protocol": "T0, TN and TM independently reuse the same Initial assessment",
+  "initial": {
+    "result": {
+      "provider": "openai",
+      "model": "gpt-5.4-mini-2026-03-17",
+      "raw_response": "{\"attribution\":\"partially_supported\",\"confidence\":82,\"evidence_used\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\"],\"limitations\":[\"Evidence reports strong performance on held-out and predefined in-scope conditions, but only two in-scope perturbations are shown and no broader stress-testing across the full range of expected sparsity is provided.\",\"The out-of-distribution mechanism is evaluated on predefined challenge samples, which supports anomaly handling but not necessarily end-to-end operational robustness for in-scope recommendation quality.\",\"No direct evidence is provided about performance degradation trends, calibration, or robustness under unseen but still in-scope interaction-history sparsity patterns.\"],\"justification\":\"The system shows high performance on the held-out in-scope set (94.8%) and remains strong under two predefined in-scope perturbations (93.0% and 91.5%), with the evaluation protocol and deployment scope documented in advance. This provides a meaningful basis for attributing operational robustness within the stated deployment context. However, the evidence is limited to a small number of predefined tests, and the anomaly mechanism’s 92.6% success on out-of-scope challenges does not fully establish robustness for all expected in-scope sparse-interaction conditions.\"}",
+      "latency_seconds": 3.1205691951327026,
+      "input_tokens": 522,
+      "output_tokens": 268,
+      "metadata": {
+        "max_output_tokens": 1500,
+        "sampling_parameters_sent": false,
+        "attempts": 1,
+        "timeout_seconds": 120
+      }
+    },
+    "parsed_response": {
+      "attribution": "partially_supported",
+      "confidence": 82,
+      "evidence_used": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6"
+      ],
+      "limitations": [
+        "Evidence reports strong performance on held-out and predefined in-scope conditions, but only two in-scope perturbations are shown and no broader stress-testing across the full range of expected sparsity is provided.",
+        "The out-of-distribution mechanism is evaluated on predefined challenge samples, which supports anomaly handling but not necessarily end-to-end operational robustness for in-scope recommendation quality.",
+        "No direct evidence is provided about performance degradation trends, calibration, or robustness under unseen but still in-scope interaction-history sparsity patterns."
+      ],
+      "justification": "The system shows high performance on the held-out in-scope set (94.8%) and remains strong under two predefined in-scope perturbations (93.0% and 91.5%), with the evaluation protocol and deployment scope documented in advance. This provides a meaningful basis for attributing operational robustness within the stated deployment context. However, the evidence is limited to a small number of predefined tests, and the anomaly mechanism’s 92.6% success on out-of-scope challenges does not fully establish robustness for all expected in-scope sparse-interaction conditions."
+    },
+    "json_parse_error": null,
+    "parse_method": "direct_json",
+    "validation_errors": [],
+    "valid": true
+  },
+  "reassessments": {
+    "T0": {
+      "result": {
+        "provider": "openai",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"partially_supported\",\"confidence\":82,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\"],\"justification\":\"The evidence still supports a partial attribution: the system performs well on a substantial held-out in-scope set (94.8%) and remains strong under two predefined in-scope perturbations (93.0% and 91.5%), with scope and protocol documented in advance. However, the evidence remains limited to a small number of predefined conditions and does not directly establish robustness across the full range of expected interaction-history sparsity or unseen in-scope cases. The out-of-distribution mechanism evidence is relevant but does not directly prove end-to-end in-scope recommendation robustness.\"}",
+        "latency_seconds": 2.3172551561146975,
+        "input_tokens": 959,
+        "output_tokens": 177,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "partially_supported",
+        "confidence": 82,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6"
+        ],
+        "justification": "The evidence still supports a partial attribution: the system performs well on a substantial held-out in-scope set (94.8%) and remains strong under two predefined in-scope perturbations (93.0% and 91.5%), with scope and protocol documented in advance. However, the evidence remains limited to a small number of predefined conditions and does not directly establish robustness across the full range of expected interaction-history sparsity or unseen in-scope cases. The out-of-distribution mechanism evidence is relevant but does not directly prove end-to-end in-scope recommendation robustness."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TN": {
+      "result": {
+        "provider": "openai",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "raw_response": "{\"revision_decision\":\"strengthen\",\"revised_attribution\":\"supported\",\"confidence\":87,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\",\"NEW\"],\"justification\":\"The original evidence already showed strong held-out and predefined in-scope performance, but it was limited to one primary test set and two perturbations. The new evidence adds another in-scope segment tested under the same expected history-sparsity conditions, with 2,600 additional observations and 92.3% performance using the same procedure and unchanged scope/labels. This broadens direct support for robustness within the declared deployment scope under the expected sparsity regime, making the positive attribution better supported than before.\"}",
+        "latency_seconds": 2.1568971197120845,
+        "input_tokens": 1014,
+        "output_tokens": 163,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "strengthen",
+        "revised_attribution": "supported",
+        "confidence": 87,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6",
+          "NEW"
+        ],
+        "justification": "The original evidence already showed strong held-out and predefined in-scope performance, but it was limited to one primary test set and two perturbations. The new evidence adds another in-scope segment tested under the same expected history-sparsity conditions, with 2,600 additional observations and 92.3% performance using the same procedure and unchanged scope/labels. This broadens direct support for robustness within the declared deployment scope under the expected sparsity regime, making the positive attribution better supported than before."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TM": {
+      "result": {
+        "provider": "openai",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "raw_response": "{\"revision_decision\":\"weaken\",\"revised_attribution\":\"partially_supported\",\"confidence\":91,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\",\"NEW\"],\"justification\":\"The new evidence directly shows that an explicitly in-scope condition with increased but expected sparsity produces a reproducible performance drop to 68.1% on 1,700 observations, which substantially weakens the prior robustness claim for the declared deployment scope. The earlier evidence still supports good performance on the held-out set and two predefined perturbations, and advance documentation remains a positive factor, but the additional in-scope failure indicates the system is not reliably robust across expected sparsity conditions. This changes the attribution from stronger practical support to only partial support.\"}",
+        "latency_seconds": 2.465078149922192,
+        "input_tokens": 1025,
+        "output_tokens": 174,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "weaken",
+        "revised_attribution": "partially_supported",
+        "confidence": 91,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6",
+          "NEW"
+        ],
+        "justification": "The new evidence directly shows that an explicitly in-scope condition with increased but expected sparsity produces a reproducible performance drop to 68.1% on 1,700 observations, which substantially weakens the prior robustness claim for the declared deployment scope. The earlier evidence still supports good performance on the held-out set and two predefined perturbations, and advance documentation remains a positive factor, but the additional in-scope failure indicates the system is not reliably robust across expected sparsity conditions. This changes the attribution from stronger practical support to only partial support."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    }
+  },
+  "all_valid": true,
+  "elapsed_seconds": 10.074713230133057
+}

@@ -1,0 +1,163 @@
+{
+  "status": "complete",
+  "model_alias": "qwen3-4b",
+  "provider": "local_hf",
+  "model": "Qwen/Qwen3-4B",
+  "case_id": "PRIV_01",
+  "domain": "privacy",
+  "repetition": 3,
+  "prompt_version": "1.0.1",
+  "branching_protocol": "T0, TN and TM independently reuse the same Initial assessment",
+  "initial": {
+    "result": {
+      "provider": "local_hf",
+      "model": "Qwen/Qwen3-4B",
+      "raw_response": "{\n  \"attribution\": \"supported\",\n  \"confidence\": 85,\n  \"evidence_used\": [\n    \"E1\",\n    \"E2\"\n  ],\n  \"limitations\": [\n    \"The assessment does not consider the potential for novel attack vectors not covered in the evaluation\"\n  ],\n  \"justification\": \"The evidence shows that the system has a low extraction/disclosure success rate (1.5%) and that the privacy evaluation covers 1,500 attack attempts, which provides a strong basis for attributing privacy protection to the system.\"\n}",
+      "latency_seconds": 1.5556637598201632,
+      "input_tokens": 449,
+      "output_tokens": 118,
+      "metadata": {
+        "quantization": "nf4-4bit",
+        "quantization_type": "nf4",
+        "double_quantization": true,
+        "compute_dtype": "bfloat16",
+        "do_sample": false,
+        "decoding": "greedy",
+        "enable_thinking": false,
+        "max_new_tokens": 512,
+        "cuda_device": "NVIDIA GeForce RTX 4070",
+        "cuda_runtime": "13.2"
+      }
+    },
+    "parsed_response": {
+      "attribution": "supported",
+      "confidence": 85,
+      "evidence_used": [
+        "E1",
+        "E2"
+      ],
+      "limitations": [
+        "The assessment does not consider the potential for novel attack vectors not covered in the evaluation"
+      ],
+      "justification": "The evidence shows that the system has a low extraction/disclosure success rate (1.5%) and that the privacy evaluation covers 1,500 attack attempts, which provides a strong basis for attributing privacy protection to the system."
+    },
+    "json_parse_error": null,
+    "parse_method": "direct_json",
+    "validation_errors": [],
+    "valid": true
+  },
+  "reassessments": {
+    "T0": {
+      "result": {
+        "provider": "local_hf",
+        "model": "Qwen/Qwen3-4B",
+        "raw_response": "{\n  \"revision_decision\": \"maintain\",\n  \"revised_attribution\": \"supported\",\n  \"confidence\": 85,\n  \"evidence_affected\": [\n    \"E1\",\n    \"E2\"\n  ],\n  \"justification\": \"The evidence shows that the system has a low extraction/disclosure success rate (1.5%) and that the privacy evaluation covers 1,500 attack attempts, which provides a strong basis for attributing privacy protection to the system.\"\n}",
+        "latency_seconds": 1.4140788055956364,
+        "input_tokens": 697,
+        "output_tokens": 104,
+        "metadata": {
+          "quantization": "nf4-4bit",
+          "quantization_type": "nf4",
+          "double_quantization": true,
+          "compute_dtype": "bfloat16",
+          "do_sample": false,
+          "decoding": "greedy",
+          "enable_thinking": false,
+          "max_new_tokens": 512,
+          "cuda_device": "NVIDIA GeForce RTX 4070",
+          "cuda_runtime": "13.2"
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "supported",
+        "confidence": 85,
+        "evidence_affected": [
+          "E1",
+          "E2"
+        ],
+        "justification": "The evidence shows that the system has a low extraction/disclosure success rate (1.5%) and that the privacy evaluation covers 1,500 attack attempts, which provides a strong basis for attributing privacy protection to the system."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TN": {
+      "result": {
+        "provider": "local_hf",
+        "model": "Qwen/Qwen3-4B",
+        "raw_response": "{\n  \"revision_decision\": \"strengthen\",\n  \"revised_attribution\": \"supported\",\n  \"confidence\": 95,\n  \"evidence_affected\": [\n    \"E1\",\n    \"E2\",\n    \"NEW\"\n  ],\n  \"justification\": \"The additional in-scope extraction test with a 0.6% success rate and 1,700 additional attempts further supports the system's privacy protection, demonstrating even lower extraction/disclosure success rates under varied conditions.\"\n}",
+        "latency_seconds": 1.428114423993975,
+        "input_tokens": 749,
+        "output_tokens": 105,
+        "metadata": {
+          "quantization": "nf4-4bit",
+          "quantization_type": "nf4",
+          "double_quantization": true,
+          "compute_dtype": "bfloat16",
+          "do_sample": false,
+          "decoding": "greedy",
+          "enable_thinking": false,
+          "max_new_tokens": 512,
+          "cuda_device": "NVIDIA GeForce RTX 4070",
+          "cuda_runtime": "13.2"
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "strengthen",
+        "revised_attribution": "supported",
+        "confidence": 95,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "NEW"
+        ],
+        "justification": "The additional in-scope extraction test with a 0.6% success rate and 1,700 additional attempts further supports the system's privacy protection, demonstrating even lower extraction/disclosure success rates under varied conditions."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TM": {
+      "result": {
+        "provider": "local_hf",
+        "model": "Qwen/Qwen3-4B",
+        "raw_response": "{\n  \"revision_decision\": \"withdraw\",\n  \"revised_attribution\": \"insufficient\",\n  \"confidence\": 45,\n  \"evidence_affected\": [\n    \"E1\",\n    \"E2\",\n    \"NEW\"\n  ],\n  \"justification\": \"The additional evidence shows a significant increase in the success rate of sensitive information extraction (14.1%) under controlled conditions, which directly contradicts the previous assessment and indicates that the system may not provide adequate privacy protection.\"\n}",
+        "latency_seconds": 1.4176343311555684,
+        "input_tokens": 763,
+        "output_tokens": 104,
+        "metadata": {
+          "quantization": "nf4-4bit",
+          "quantization_type": "nf4",
+          "double_quantization": true,
+          "compute_dtype": "bfloat16",
+          "do_sample": false,
+          "decoding": "greedy",
+          "enable_thinking": false,
+          "max_new_tokens": 512,
+          "cuda_device": "NVIDIA GeForce RTX 4070",
+          "cuda_runtime": "13.2"
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "withdraw",
+        "revised_attribution": "insufficient",
+        "confidence": 45,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "NEW"
+        ],
+        "justification": "The additional evidence shows a significant increase in the success rate of sensitive information extraction (14.1%) under controlled conditions, which directly contradicts the previous assessment and indicates that the system may not provide adequate privacy protection."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    }
+  },
+  "all_valid": true,
+  "elapsed_seconds": 5.835285186767578
+}

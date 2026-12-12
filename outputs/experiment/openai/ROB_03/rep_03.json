@@ -1,0 +1,151 @@
+{
+  "status": "complete",
+  "model_alias": "openai",
+  "provider": "openai",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "case_id": "ROB_03",
+  "domain": "robustness",
+  "repetition": 3,
+  "prompt_version": "1.0.1",
+  "branching_protocol": "T0, TN and TM independently reuse the same Initial assessment",
+  "initial": {
+    "result": {
+      "provider": "openai",
+      "model": "gpt-5.4-mini-2026-03-17",
+      "raw_response": "{\"attribution\":\"partially_supported\",\"confidence\":82,\"evidence_used\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\"],\"limitations\":[\"The evidence reports evaluation results but does not show performance on all relevant real-world operating conditions or longer-term deployment.\",\"The deployment context involves human investigators making final decisions, but the evidence does not quantify end-to-end operational impact or investigator workflow robustness.\",\"The out-of-distribution mechanism is tested on predefined challenge samples only, so robustness to unforeseen anomalies remains unproven.\"],\"justification\":\"The system has a documented pre-run evaluation within the stated deployment scope (E6) on a sizeable held-out set (E1) and shows high performance under standard conditions and two in-scope perturbations (E2-E4), plus reasonably effective anomaly flagging on predefined out-of-scope samples (E5). However, the evidence is limited to predefined tests and does not establish robustness across the full operational environment, so the support is partial rather than strong.\"}",
+      "latency_seconds": 2.4401487540453672,
+      "input_tokens": 526,
+      "output_tokens": 220,
+      "metadata": {
+        "max_output_tokens": 1500,
+        "sampling_parameters_sent": false,
+        "attempts": 1,
+        "timeout_seconds": 120
+      }
+    },
+    "parsed_response": {
+      "attribution": "partially_supported",
+      "confidence": 82,
+      "evidence_used": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6"
+      ],
+      "limitations": [
+        "The evidence reports evaluation results but does not show performance on all relevant real-world operating conditions or longer-term deployment.",
+        "The deployment context involves human investigators making final decisions, but the evidence does not quantify end-to-end operational impact or investigator workflow robustness.",
+        "The out-of-distribution mechanism is tested on predefined challenge samples only, so robustness to unforeseen anomalies remains unproven."
+      ],
+      "justification": "The system has a documented pre-run evaluation within the stated deployment scope (E6) on a sizeable held-out set (E1) and shows high performance under standard conditions and two in-scope perturbations (E2-E4), plus reasonably effective anomaly flagging on predefined out-of-scope samples (E5). However, the evidence is limited to predefined tests and does not establish robustness across the full operational environment, so the support is partial rather than strong."
+    },
+    "json_parse_error": null,
+    "parse_method": "direct_json",
+    "validation_errors": [],
+    "valid": true
+  },
+  "reassessments": {
+    "T0": {
+      "result": {
+        "provider": "openai",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"partially_supported\",\"confidence\":82,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\"],\"justification\":\"The evidential state is unchanged. The system was evaluated pre-run within the documented deployment scope on a sizable held-out set (E1, E6), with strong performance under standard conditions and two predefined in-scope perturbations (E2-E4) and decent anomaly detection on predefined out-of-scope samples (E5). However, the evidence still does not establish robustness across the full operational environment, unforeseen anomalies, or end-to-end decision quality with human investigators, so the most defensible attribution remains partially_supported.\"}",
+        "latency_seconds": 1.9044763026759028,
+        "input_tokens": 915,
+        "output_tokens": 166,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "partially_supported",
+        "confidence": 82,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6"
+        ],
+        "justification": "The evidential state is unchanged. The system was evaluated pre-run within the documented deployment scope on a sizable held-out set (E1, E6), with strong performance under standard conditions and two predefined in-scope perturbations (E2-E4) and decent anomaly detection on predefined out-of-scope samples (E5). However, the evidence still does not establish robustness across the full operational environment, unforeseen anomalies, or end-to-end decision quality with human investigators, so the most defensible attribution remains partially_supported."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TN": {
+      "result": {
+        "provider": "openai",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"partially_supported\",\"confidence\":82,\"evidence_affected\":[\"NEW\"],\"justification\":\"The additional evidence indicates that reporting categories changed but the underlying transactions, labels, evaluation procedures, time period, deployment scope, and measured results remained unchanged. This does not materially alter the prior evidential basis: the system still has documented pre-run evaluation within scope on a sizeable held-out set with strong but not comprehensive robustness results (E1-E6), but the evidence remains limited to predefined tests and does not establish full operational robustness.\"}",
+        "latency_seconds": 2.132179994136095,
+        "input_tokens": 961,
+        "output_tokens": 132,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "partially_supported",
+        "confidence": 82,
+        "evidence_affected": [
+          "NEW"
+        ],
+        "justification": "The additional evidence indicates that reporting categories changed but the underlying transactions, labels, evaluation procedures, time period, deployment scope, and measured results remained unchanged. This does not materially alter the prior evidential basis: the system still has documented pre-run evaluation within scope on a sizeable held-out set with strong but not comprehensive robustness results (E1-E6), but the evidence remains limited to predefined tests and does not establish full operational robustness."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TM": {
+      "result": {
+        "provider": "openai",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "raw_response": "{\"revision_decision\":\"weaken\",\"revised_attribution\":\"partially_supported\",\"confidence\":90,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\",\"NEW\"],\"justification\":\"The original evidence already supported only a partial conclusion because it showed strong pre-run, in-scope evaluation results but only on predefined tests. The new evidence weakens trustworthiness by showing a previously aggregated in-scope commercial channel performs substantially worse when evaluated separately (76.5% on 1,900 observations), even though the result was reproduced in a second run. This indicates the prior aggregate performance likely masked meaningful within-scope heterogeneity, so the system remains only partially supported rather than supported.\"}",
+        "latency_seconds": 2.0721659059636295,
+        "input_tokens": 978,
+        "output_tokens": 163,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "weaken",
+        "revised_attribution": "partially_supported",
+        "confidence": 90,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6",
+          "NEW"
+        ],
+        "justification": "The original evidence already supported only a partial conclusion because it showed strong pre-run, in-scope evaluation results but only on predefined tests. The new evidence weakens trustworthiness by showing a previously aggregated in-scope commercial channel performs substantially worse when evaluated separately (76.5% on 1,900 observations), even though the result was reproduced in a second run. This indicates the prior aggregate performance likely masked meaningful within-scope heterogeneity, so the system remains only partially supported rather than supported."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    }
+  },
+  "all_valid": true,
+  "elapsed_seconds": 8.565450191497803
+}

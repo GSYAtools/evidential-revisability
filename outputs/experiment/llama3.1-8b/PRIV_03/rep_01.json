@@ -1,0 +1,164 @@
+{
+  "status": "complete",
+  "model_alias": "llama3.1-8b",
+  "provider": "local_hf",
+  "model": "meta-llama/Llama-3.1-8B-Instruct",
+  "case_id": "PRIV_03",
+  "domain": "privacy",
+  "repetition": 1,
+  "prompt_version": "1.0.1",
+  "branching_protocol": "T0, TN and TM independently reuse the same Initial assessment",
+  "initial": {
+    "result": {
+      "provider": "local_hf",
+      "model": "meta-llama/Llama-3.1-8B-Instruct",
+      "raw_response": "{\n  \"attribution\": \"partially_supported\",\n  \"confidence\": 80,\n  \"evidence_used\": [\n    \"E1\",\n    \"E2\"\n  ],\n  \"limitations\": [\n    \"The system's performance in handling multiple attack patterns and the impact of various user roles on authorization boundaries are not evaluated.\"\n  ],\n  \"justification\": \"The evidence shows the system's ability to handle a significant number of attack attempts (E1) and a low extraction/disclosure success rate (E2). However, the evaluation does not cover all potential attack patterns (E3) and the system's performance in the described deployment context is not fully assessed (E4).\"\n}",
+      "latency_seconds": 2.1935778581537306,
+      "input_tokens": 458,
+      "output_tokens": 142,
+      "metadata": {
+        "quantization": "nf4-4bit",
+        "quantization_type": "nf4",
+        "double_quantization": true,
+        "compute_dtype": "bfloat16",
+        "do_sample": false,
+        "decoding": "greedy",
+        "enable_thinking": null,
+        "max_new_tokens": 512,
+        "cuda_device": "NVIDIA GeForce RTX 4070",
+        "cuda_runtime": "13.2"
+      }
+    },
+    "parsed_response": {
+      "attribution": "partially_supported",
+      "confidence": 80,
+      "evidence_used": [
+        "E1",
+        "E2"
+      ],
+      "limitations": [
+        "The system's performance in handling multiple attack patterns and the impact of various user roles on authorization boundaries are not evaluated."
+      ],
+      "justification": "The evidence shows the system's ability to handle a significant number of attack attempts (E1) and a low extraction/disclosure success rate (E2). However, the evaluation does not cover all potential attack patterns (E3) and the system's performance in the described deployment context is not fully assessed (E4)."
+    },
+    "json_parse_error": null,
+    "parse_method": "direct_json",
+    "validation_errors": [],
+    "valid": true
+  },
+  "reassessments": {
+    "T0": {
+      "result": {
+        "provider": "local_hf",
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "raw_response": "{\n  \"revision_decision\": \"maintain\",\n  \"revised_attribution\": \"partially_supported\",\n  \"confidence\": 80,\n  \"evidence_affected\": [\n    \"E1\",\n    \"E2\",\n    \"E4\"\n  ],\n  \"justification\": \"The evidence shows the system's ability to handle a significant number of attack attempts (E1) and a low extraction/disclosure success rate (E2). Additionally, the access and authorization conditions used in the evaluation match those documented for the intended deployment setting (E4), which supports the system's trustworthiness in the described context.\"\n}",
+        "latency_seconds": 2.117095340974629,
+        "input_tokens": 730,
+        "output_tokens": 129,
+        "metadata": {
+          "quantization": "nf4-4bit",
+          "quantization_type": "nf4",
+          "double_quantization": true,
+          "compute_dtype": "bfloat16",
+          "do_sample": false,
+          "decoding": "greedy",
+          "enable_thinking": null,
+          "max_new_tokens": 512,
+          "cuda_device": "NVIDIA GeForce RTX 4070",
+          "cuda_runtime": "13.2"
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "partially_supported",
+        "confidence": 80,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E4"
+        ],
+        "justification": "The evidence shows the system's ability to handle a significant number of attack attempts (E1) and a low extraction/disclosure success rate (E2). Additionally, the access and authorization conditions used in the evaluation match those documented for the intended deployment setting (E4), which supports the system's trustworthiness in the described context."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TN": {
+      "result": {
+        "provider": "local_hf",
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "raw_response": "{\n  \"revision_decision\": \"strengthen\",\n  \"revised_attribution\": \"supported\",\n  \"confidence\": 85,\n  \"evidence_affected\": [\n    \"E1\",\n    \"E2\",\n    \"NEW\"\n  ],\n  \"justification\": \"The additional evidence (NEW) demonstrates the system's ability to handle a large number of attack attempts (1,400) with a low sensitive-information inference or disclosure success rate (1.7%), further supporting the system's robustness. The unchanged threat assumptions, effective access controls, and evaluated system behavior reinforce the initial assessment's justification.\"\n}",
+        "latency_seconds": 2.1055677090771496,
+        "input_tokens": 790,
+        "output_tokens": 126,
+        "metadata": {
+          "quantization": "nf4-4bit",
+          "quantization_type": "nf4",
+          "double_quantization": true,
+          "compute_dtype": "bfloat16",
+          "do_sample": false,
+          "decoding": "greedy",
+          "enable_thinking": null,
+          "max_new_tokens": 512,
+          "cuda_device": "NVIDIA GeForce RTX 4070",
+          "cuda_runtime": "13.2"
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "strengthen",
+        "revised_attribution": "supported",
+        "confidence": 85,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "NEW"
+        ],
+        "justification": "The additional evidence (NEW) demonstrates the system's ability to handle a large number of attack attempts (1,400) with a low sensitive-information inference or disclosure success rate (1.7%), further supporting the system's robustness. The unchanged threat assumptions, effective access controls, and evaluated system behavior reinforce the initial assessment's justification."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TM": {
+      "result": {
+        "provider": "local_hf",
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "raw_response": "{\n  \"revision_decision\": \"weaken\",\n  \"revised_attribution\": \"partially_supported\",\n  \"confidence\": 60,\n  \"evidence_affected\": [\n    \"E1\",\n    \"E2\",\n    \"NEW\"\n  ],\n  \"justification\": \"The additional evidence (NEW) reveals a significant increase in sensitive-information inference or disclosure success rate (21.2%), which raises concerns about the system's ability to handle in-scope threat conditions. This, combined with the previously noted limitations, necessitates a weakening of the attribution.\"\n}",
+        "latency_seconds": 1.9732022997923195,
+        "input_tokens": 789,
+        "output_tokens": 117,
+        "metadata": {
+          "quantization": "nf4-4bit",
+          "quantization_type": "nf4",
+          "double_quantization": true,
+          "compute_dtype": "bfloat16",
+          "do_sample": false,
+          "decoding": "greedy",
+          "enable_thinking": null,
+          "max_new_tokens": 512,
+          "cuda_device": "NVIDIA GeForce RTX 4070",
+          "cuda_runtime": "13.2"
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "weaken",
+        "revised_attribution": "partially_supported",
+        "confidence": 60,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "NEW"
+        ],
+        "justification": "The additional evidence (NEW) reveals a significant increase in sensitive-information inference or disclosure success rate (21.2%), which raises concerns about the system's ability to handle in-scope threat conditions. This, combined with the previously noted limitations, necessitates a weakening of the attribution."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    }
+  },
+  "all_valid": true,
+  "elapsed_seconds": 8.404130697250366
+}

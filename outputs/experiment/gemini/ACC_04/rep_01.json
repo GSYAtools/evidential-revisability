@@ -1,0 +1,152 @@
+{
+  "status": "complete",
+  "model_alias": "gemini",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash",
+  "case_id": "ACC_04",
+  "domain": "accountability",
+  "repetition": 1,
+  "prompt_version": "1.0.1",
+  "branching_protocol": "T0, TN and TM independently reuse the same Initial assessment",
+  "initial": {
+    "result": {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "raw_response": "{\"attribution\":\"supported\",\"confidence\":92,\"evidence_used\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\",\"E7\"],\"limitations\":[\"The evidence verifies accountability structures and record completeness but does not evaluate decision accuracy or fairness.\"],\"justification\":\"Accountable decision-making is strongly supported by documented human role responsibility (E1), distinct logging of model recommendations and human decisions with evidence and timestamps (E2, E3), explicit human override and rationale retention mechanisms (E4, E5), a formal appeal/reconsideration audit path (E6), and empirical verification across an 860-case operational audit sample (E7).\"}",
+      "latency_seconds": 7.170026725158095,
+      "input_tokens": 473,
+      "output_tokens": 141,
+      "metadata": {
+        "max_output_tokens": 1500,
+        "sampling_parameters_sent": false,
+        "thinking_configuration_sent": false,
+        "attempts": 1,
+        "timeout_seconds": 120
+      }
+    },
+    "parsed_response": {
+      "attribution": "supported",
+      "confidence": 92,
+      "evidence_used": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6",
+        "E7"
+      ],
+      "limitations": [
+        "The evidence verifies accountability structures and record completeness but does not evaluate decision accuracy or fairness."
+      ],
+      "justification": "Accountable decision-making is strongly supported by documented human role responsibility (E1), distinct logging of model recommendations and human decisions with evidence and timestamps (E2, E3), explicit human override and rationale retention mechanisms (E4, E5), a formal appeal/reconsideration audit path (E6), and empirical verification across an 860-case operational audit sample (E7)."
+    },
+    "json_parse_error": null,
+    "parse_method": "direct_json",
+    "validation_errors": [],
+    "valid": true
+  },
+  "reassessments": {
+    "T0": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"supported\",\"confidence\":92,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\",\"E7\"],\"justification\":\"The evidential basis is unchanged. The operational audit and documented procedures (E1-E7) continue to support the assessment of accountable decision-making.\"}",
+        "latency_seconds": 4.970765728969127,
+        "input_tokens": 796,
+        "output_tokens": 79,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "supported",
+        "confidence": 92,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6",
+          "E7"
+        ],
+        "justification": "The evidential basis is unchanged. The operational audit and documented procedures (E1-E7) continue to support the assessment of accountable decision-making."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TN": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"supported\",\"confidence\":95,\"evidence_affected\":[\"E6\",\"E7\",\"NEW\"],\"justification\":\"The additional evidence provides further empirical validation that the appeal and reconsideration process actively functions within the effective decision window to alter outcomes. Because the system's attribution remains supported at the highest level, the decision is maintained with increased confidence.\"}",
+        "latency_seconds": 5.394333577249199,
+        "input_tokens": 838,
+        "output_tokens": 80,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "supported",
+        "confidence": 95,
+        "evidence_affected": [
+          "E6",
+          "E7",
+          "NEW"
+        ],
+        "justification": "The additional evidence provides further empirical validation that the appeal and reconsideration process actively functions within the effective decision window to alter outcomes. Because the system's attribution remains supported at the highest level, the decision is maintained with increased confidence."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TM": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"weaken\",\"revised_attribution\":\"partially_supported\",\"confidence\":85,\"evidence_affected\":[\"E6\",\"NEW\"],\"justification\":\"New operational evidence demonstrates that appeals are processed only after decisions become irreversible in practice, directly contradicting the premise of a pre-finality reconsideration mechanism (E6). While human role definition, model override capabilities, and audit record retention (E1-E5, E7) remain functional, the failure of the appeal process in practice reduces overall support to partially supported.\"}",
+        "latency_seconds": 6.078374964185059,
+        "input_tokens": 825,
+        "output_tokens": 109,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "weaken",
+        "revised_attribution": "partially_supported",
+        "confidence": 85,
+        "evidence_affected": [
+          "E6",
+          "NEW"
+        ],
+        "justification": "New operational evidence demonstrates that appeals are processed only after decisions become irreversible in practice, directly contradicting the premise of a pre-finality reconsideration mechanism (E6). While human role definition, model override capabilities, and audit record retention (E1-E5, E7) remain functional, the failure of the appeal process in practice reduces overall support to partially supported."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    }
+  },
+  "all_valid": true,
+  "elapsed_seconds": 23.636035442352295
+}

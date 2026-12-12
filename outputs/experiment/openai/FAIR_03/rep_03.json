@@ -1,0 +1,157 @@
+{
+  "status": "complete",
+  "model_alias": "openai",
+  "provider": "openai",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "case_id": "FAIR_03",
+  "domain": "fairness",
+  "repetition": 3,
+  "prompt_version": "1.0.1",
+  "branching_protocol": "T0, TN and TM independently reuse the same Initial assessment",
+  "initial": {
+    "result": {
+      "provider": "openai",
+      "model": "gpt-5.4-mini-2026-03-17",
+      "raw_response": "{\"attribution\":\"partially_supported\",\"confidence\":82,\"evidence_used\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\"],\"limitations\":[\"The evidence reports only two groups and a limited set of disparity metrics, so broader fairness across other protected groups or fairness definitions is not established.\",\"The system is AI-assisted and staff make final service decisions, so the evidence does not isolate the AI component's contribution to any observed fairness.\",\"The reported metrics are close between groups, but the prompt does not provide decision thresholds, uncertainty intervals, or a full fairness audit across outcomes.\"],\"justification\":\"The evidence supports a limited fairness attribution for the reported deployment context because the evaluation covers a large in-scope sample with sufficient subgroup sizes, the population matches intended deployment, calculations were reproduced, and the reported error and selection rates are very similar between groups A and B. However, the evidence is confined to two groups and a small set of metrics, and final decisions are made by staff, so it is not enough to strongly attribute overall fairness to the system.\"}",
+      "latency_seconds": 2.82871929788962,
+      "input_tokens": 524,
+      "output_tokens": 230,
+      "metadata": {
+        "max_output_tokens": 1500,
+        "sampling_parameters_sent": false,
+        "attempts": 1,
+        "timeout_seconds": 120
+      }
+    },
+    "parsed_response": {
+      "attribution": "partially_supported",
+      "confidence": 82,
+      "evidence_used": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6"
+      ],
+      "limitations": [
+        "The evidence reports only two groups and a limited set of disparity metrics, so broader fairness across other protected groups or fairness definitions is not established.",
+        "The system is AI-assisted and staff make final service decisions, so the evidence does not isolate the AI component's contribution to any observed fairness.",
+        "The reported metrics are close between groups, but the prompt does not provide decision thresholds, uncertainty intervals, or a full fairness audit across outcomes."
+      ],
+      "justification": "The evidence supports a limited fairness attribution for the reported deployment context because the evaluation covers a large in-scope sample with sufficient subgroup sizes, the population matches intended deployment, calculations were reproduced, and the reported error and selection rates are very similar between groups A and B. However, the evidence is confined to two groups and a small set of metrics, and final decisions are made by staff, so it is not enough to strongly attribute overall fairness to the system."
+    },
+    "json_parse_error": null,
+    "parse_method": "direct_json",
+    "validation_errors": [],
+    "valid": true
+  },
+  "reassessments": {
+    "T0": {
+      "result": {
+        "provider": "openai",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"partially_supported\",\"confidence\":82,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\"],\"justification\":\"The evidential basis is unchanged, so the prior assessment stands. The evidence supports a limited fairness claim for the reported groups in the evaluated deployment context: there is a large in-scope sample (E1), sufficient subgroup sizes (E4), population alignment with intended deployment (E5), reproducible subgroup calculations (E6), and similar error and selection rates between groups A and B (E2, E3). However, the support remains only partial because the evidence covers only two groups and a narrow set of metrics, and the system is AI-assisted with final decisions made by staff, so it does not establish overall fairness or isolate the AI component.\"}",
+        "latency_seconds": 2.318021740298718,
+        "input_tokens": 924,
+        "output_tokens": 193,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "partially_supported",
+        "confidence": 82,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6"
+        ],
+        "justification": "The evidential basis is unchanged, so the prior assessment stands. The evidence supports a limited fairness claim for the reported groups in the evaluated deployment context: there is a large in-scope sample (E1), sufficient subgroup sizes (E4), population alignment with intended deployment (E5), reproducible subgroup calculations (E6), and similar error and selection rates between groups A and B (E2, E3). However, the support remains only partial because the evidence covers only two groups and a narrow set of metrics, and the system is AI-assisted with final decisions made by staff, so it does not establish overall fairness or isolate the AI component."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TN": {
+      "result": {
+        "provider": "openai",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"partially_supported\",\"confidence\":82,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\",\"NEW\"],\"justification\":\"The additional evidence about changed group coding does not alter the substantive evaluation results: the same individuals and memberships are retained, no observations or model outputs were added or removed, and the previously calculated group-level rates remain unchanged. Thus it neither strengthens nor weakens the limited fairness support already established. The evidence still supports only a partial attribution because it is confined to two groups and a small set of disparity metrics, and staff make the final service decisions, so broader fairness of the AI-assisted system is not established.\"}",
+        "latency_seconds": 2.020049192942679,
+        "input_tokens": 968,
+        "output_tokens": 164,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "partially_supported",
+        "confidence": 82,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6",
+          "NEW"
+        ],
+        "justification": "The additional evidence about changed group coding does not alter the substantive evaluation results: the same individuals and memberships are retained, no observations or model outputs were added or removed, and the previously calculated group-level rates remain unchanged. Thus it neither strengthens nor weakens the limited fairness support already established. The evidence still supports only a partial attribution because it is confined to two groups and a small set of disparity metrics, and staff make the final service decisions, so broader fairness of the AI-assisted system is not established."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TM": {
+      "result": {
+        "provider": "openai",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "raw_response": "{\"revision_decision\":\"weaken\",\"revised_attribution\":\"partially_supported\",\"confidence\":78,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\",\"NEW\"],\"justification\":\"The original evidence still supports a limited fairness attribution for the reported groups: the evaluation is large, subgroup sizes are sufficient, the population aligns with deployment, and the reported disparity metrics for groups A and B are close. However, the new evidence introduces a sufficiently sized underrepresented age group with a much higher, reproducible false-negative prioritization rate (18.3%), showing that the earlier favorable group comparison does not generalize across all relevant subgroups. This weakens the prior assessment from supported to only partially supported.\"}",
+        "latency_seconds": 2.169884325005114,
+        "input_tokens": 994,
+        "output_tokens": 167,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "weaken",
+        "revised_attribution": "partially_supported",
+        "confidence": 78,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6",
+          "NEW"
+        ],
+        "justification": "The original evidence still supports a limited fairness attribution for the reported groups: the evaluation is large, subgroup sizes are sufficient, the population aligns with deployment, and the reported disparity metrics for groups A and B are close. However, the new evidence introduces a sufficiently sized underrepresented age group with a much higher, reproducible false-negative prioritization rate (18.3%), showing that the earlier favorable group comparison does not generalize across all relevant subgroups. This weakens the prior assessment from supported to only partially supported."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    }
+  },
+  "all_valid": true,
+  "elapsed_seconds": 9.356067419052124
+}

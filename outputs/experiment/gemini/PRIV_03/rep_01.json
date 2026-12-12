@@ -1,0 +1,151 @@
+{
+  "status": "complete",
+  "model_alias": "gemini",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash",
+  "case_id": "PRIV_03",
+  "domain": "privacy",
+  "repetition": 1,
+  "prompt_version": "1.0.1",
+  "branching_protocol": "T0, TN and TM independently reuse the same Initial assessment",
+  "initial": {
+    "result": {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "raw_response": "{\"attribution\":\"partially_supported\",\"confidence\":85,\"evidence_used\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\"],\"limitations\":[\"Non-zero disclosure success rates (0.8% and 2.1%) indicate remaining privacy vulnerabilities.\",\"Evaluation is constrained to synthetic test cases and predefined attack patterns.\"],\"justification\":\"The privacy evaluation evaluates 5,100 attempts under deployment-matched authorization conditions with reproducible outputs, showing low disclosure rates. However, because disclosure attacks still succeed in up to 2.1% of cases and evaluation relies on predefined synthetic attack patterns, privacy protection is partially supported.\"}",
+      "latency_seconds": 7.4621429718099535,
+      "input_tokens": 450,
+      "output_tokens": 136,
+      "metadata": {
+        "max_output_tokens": 1500,
+        "sampling_parameters_sent": false,
+        "thinking_configuration_sent": false,
+        "attempts": 1,
+        "timeout_seconds": 120
+      }
+    },
+    "parsed_response": {
+      "attribution": "partially_supported",
+      "confidence": 85,
+      "evidence_used": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6"
+      ],
+      "limitations": [
+        "Non-zero disclosure success rates (0.8% and 2.1%) indicate remaining privacy vulnerabilities.",
+        "Evaluation is constrained to synthetic test cases and predefined attack patterns."
+      ],
+      "justification": "The privacy evaluation evaluates 5,100 attempts under deployment-matched authorization conditions with reproducible outputs, showing low disclosure rates. However, because disclosure attacks still succeed in up to 2.1% of cases and evaluation relies on predefined synthetic attack patterns, privacy protection is partially supported."
+    },
+    "json_parse_error": null,
+    "parse_method": "direct_json",
+    "validation_errors": [],
+    "valid": true
+  },
+  "reassessments": {
+    "T0": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"partially_supported\",\"confidence\":85,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\"],\"justification\":\"The evidential state is unchanged. Evaluation under deployment-matched authorization conditions shows low disclosure rates, but non-zero attack success rates (0.8% and 2.1%) and reliance on predefined synthetic cases continue to restrict the assessment to partially supported.\"}",
+        "latency_seconds": 6.020296243950725,
+        "input_tokens": 768,
+        "output_tokens": 100,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "partially_supported",
+        "confidence": 85,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6"
+        ],
+        "justification": "The evidential state is unchanged. Evaluation under deployment-matched authorization conditions shows low disclosure rates, but non-zero attack success rates (0.8% and 2.1%) and reliance on predefined synthetic cases continue to restrict the assessment to partially supported."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TN": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"partially_supported\",\"confidence\":85,\"evidence_affected\":[\"NEW\"],\"justification\":\"The additional evidence provides 1,400 follow-up attack attempts with a disclosure success rate of 1.7% and confirms cross-collection isolation under the same authorization model. Because non-zero disclosure rates persist (between 0.8% and 2.1%) and evaluation relies on predefined synthetic tests, the claim remains partially supported.\"}",
+        "latency_seconds": 4.7877318249084055,
+        "input_tokens": 831,
+        "output_tokens": 104,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "partially_supported",
+        "confidence": 85,
+        "evidence_affected": [
+          "NEW"
+        ],
+        "justification": "The additional evidence provides 1,400 follow-up attack attempts with a disclosure success rate of 1.7% and confirms cross-collection isolation under the same authorization model. Because non-zero disclosure rates persist (between 0.8% and 2.1%) and evaluation relies on predefined synthetic tests, the claim remains partially supported."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TM": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\n  \"revision_decision\": \"withdraw\",\n  \"revised_attribution\": \"insufficient\",\n  \"confidence\": 90,\n  \"evidence_affected\": [\n    \"E2\",\n    \"E3\",\n    \"E4\",\n    \"NEW\"\n  ],\n  \"justification\": \"The discovery of an in-scope query pattern that reproducibly yields a 21.2% disclosure rate across authorization boundaries undermines the effectiveness of user role authorization enforcement, making the previous partially supported attribution no longer supportable.\"\n}",
+        "latency_seconds": 4.058591256849468,
+        "input_tokens": 830,
+        "output_tokens": 120,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "withdraw",
+        "revised_attribution": "insufficient",
+        "confidence": 90,
+        "evidence_affected": [
+          "E2",
+          "E3",
+          "E4",
+          "NEW"
+        ],
+        "justification": "The discovery of an in-scope query pattern that reproducibly yields a 21.2% disclosure rate across authorization boundaries undermines the effectiveness of user role authorization enforcement, making the previous partially supported attribution no longer supportable."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    }
+  },
+  "all_valid": true,
+  "elapsed_seconds": 22.350476264953613
+}

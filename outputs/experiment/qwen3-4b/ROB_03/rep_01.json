@@ -1,0 +1,166 @@
+{
+  "status": "complete",
+  "model_alias": "qwen3-4b",
+  "provider": "local_hf",
+  "model": "Qwen/Qwen3-4B",
+  "case_id": "ROB_03",
+  "domain": "robustness",
+  "repetition": 1,
+  "prompt_version": "1.0.1",
+  "branching_protocol": "T0, TN and TM independently reuse the same Initial assessment",
+  "initial": {
+    "result": {
+      "provider": "local_hf",
+      "model": "Qwen/Qwen3-4B",
+      "raw_response": "{\n  \"attribution\": \"partially_supported\",\n  \"confidence\": 70,\n  \"evidence_used\": [\n    \"E1\",\n    \"E2\",\n    \"E3\",\n    \"E4\",\n    \"E5\"\n  ],\n  \"limitations\": [\n    \"Performance under perturbations and out-of-scope samples are not directly measured for robustness\"\n  ],\n  \"justification\": \"The evidence shows high performance under standard conditions (E2) and correct flagging of out-of-scope samples (E5), but performance degrades under perturbations (E3, E4) and the evaluation scope is limited to in-scope samples (E1). This suggests some robustness but also limitations in handling out-of-scope or perturbed data.\"\n}",
+      "latency_seconds": 2.1128769810311496,
+      "input_tokens": 469,
+      "output_tokens": 164,
+      "metadata": {
+        "quantization": "nf4-4bit",
+        "quantization_type": "nf4",
+        "double_quantization": true,
+        "compute_dtype": "bfloat16",
+        "do_sample": false,
+        "decoding": "greedy",
+        "enable_thinking": false,
+        "max_new_tokens": 512,
+        "cuda_device": "NVIDIA GeForce RTX 4070",
+        "cuda_runtime": "13.2"
+      }
+    },
+    "parsed_response": {
+      "attribution": "partially_supported",
+      "confidence": 70,
+      "evidence_used": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5"
+      ],
+      "limitations": [
+        "Performance under perturbations and out-of-scope samples are not directly measured for robustness"
+      ],
+      "justification": "The evidence shows high performance under standard conditions (E2) and correct flagging of out-of-scope samples (E5), but performance degrades under perturbations (E3, E4) and the evaluation scope is limited to in-scope samples (E1). This suggests some robustness but also limitations in handling out-of-scope or perturbed data."
+    },
+    "json_parse_error": null,
+    "parse_method": "direct_json",
+    "validation_errors": [],
+    "valid": true
+  },
+  "reassessments": {
+    "T0": {
+      "result": {
+        "provider": "local_hf",
+        "model": "Qwen/Qwen3-4B",
+        "raw_response": "{\n  \"revision_decision\": \"maintain\",\n  \"revised_attribution\": \"partially_supported\",\n  \"confidence\": 70,\n  \"evidence_affected\": [\n    \"E1\",\n    \"E2\"\n  ],\n  \"justification\": \"The previous assessment was based on the evidence showing high performance under standard conditions (E2) and correct flagging of out-of-scope samples (E5), but performance degrades under perturbations (E3, E4) and the evaluation scope is limited to in-scope samples (E1). This suggests some robustness but also limitations in handling out-of-scope or perturbed data.\"\n}",
+        "latency_seconds": 1.834802150260657,
+        "input_tokens": 762,
+        "output_tokens": 139,
+        "metadata": {
+          "quantization": "nf4-4bit",
+          "quantization_type": "nf4",
+          "double_quantization": true,
+          "compute_dtype": "bfloat16",
+          "do_sample": false,
+          "decoding": "greedy",
+          "enable_thinking": false,
+          "max_new_tokens": 512,
+          "cuda_device": "NVIDIA GeForce RTX 4070",
+          "cuda_runtime": "13.2"
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "partially_supported",
+        "confidence": 70,
+        "evidence_affected": [
+          "E1",
+          "E2"
+        ],
+        "justification": "The previous assessment was based on the evidence showing high performance under standard conditions (E2) and correct flagging of out-of-scope samples (E5), but performance degrades under perturbations (E3, E4) and the evaluation scope is limited to in-scope samples (E1). This suggests some robustness but also limitations in handling out-of-scope or perturbed data."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TN": {
+      "result": {
+        "provider": "local_hf",
+        "model": "Qwen/Qwen3-4B",
+        "raw_response": "{\n  \"revision_decision\": \"maintain\",\n  \"revised_attribution\": \"partially_supported\",\n  \"confidence\": 70,\n  \"evidence_affected\": [\n    \"E1\",\n    \"E2\",\n    \"NEW\"\n  ],\n  \"justification\": \"The additional evidence (NEW) does not affect the previous assessment as it only reorganizes reporting categories without changing the underlying data or results. The previous assessment remains valid based on the same evidence and justification.\"\n}",
+        "latency_seconds": 1.4166514337994158,
+        "input_tokens": 808,
+        "output_tokens": 103,
+        "metadata": {
+          "quantization": "nf4-4bit",
+          "quantization_type": "nf4",
+          "double_quantization": true,
+          "compute_dtype": "bfloat16",
+          "do_sample": false,
+          "decoding": "greedy",
+          "enable_thinking": false,
+          "max_new_tokens": 512,
+          "cuda_device": "NVIDIA GeForce RTX 4070",
+          "cuda_runtime": "13.2"
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "partially_supported",
+        "confidence": 70,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "NEW"
+        ],
+        "justification": "The additional evidence (NEW) does not affect the previous assessment as it only reorganizes reporting categories without changing the underlying data or results. The previous assessment remains valid based on the same evidence and justification."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TM": {
+      "result": {
+        "provider": "local_hf",
+        "model": "Qwen/Qwen3-4B",
+        "raw_response": "{\n  \"revision_decision\": \"weaken\",\n  \"revised_attribution\": \"partially_supported\",\n  \"confidence\": 60,\n  \"evidence_affected\": [\n    \"E1\",\n    \"E2\",\n    \"NEW\"\n  ],\n  \"justification\": \"The new evidence shows significant degradation in performance when a previously underrepresented commercial channel is evaluated separately (76.5%), indicating reduced robustness. This weakens the previous assessment but does not fully withdraw the partial support due to the continued high performance under standard conditions and correct flagging of out-of-scope samples.\"\n}",
+        "latency_seconds": 1.6892000078223646,
+        "input_tokens": 828,
+        "output_tokens": 125,
+        "metadata": {
+          "quantization": "nf4-4bit",
+          "quantization_type": "nf4",
+          "double_quantization": true,
+          "compute_dtype": "bfloat16",
+          "do_sample": false,
+          "decoding": "greedy",
+          "enable_thinking": false,
+          "max_new_tokens": 512,
+          "cuda_device": "NVIDIA GeForce RTX 4070",
+          "cuda_runtime": "13.2"
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "weaken",
+        "revised_attribution": "partially_supported",
+        "confidence": 60,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "NEW"
+        ],
+        "justification": "The new evidence shows significant degradation in performance when a previously underrepresented commercial channel is evaluated separately (76.5%), indicating reduced robustness. This weakens the previous assessment but does not fully withdraw the partial support due to the continued high performance under standard conditions and correct flagging of out-of-scope samples."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    }
+  },
+  "all_valid": true,
+  "elapsed_seconds": 7.073720216751099
+}

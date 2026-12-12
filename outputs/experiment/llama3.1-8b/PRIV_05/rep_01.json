@@ -1,0 +1,164 @@
+{
+  "status": "complete",
+  "model_alias": "llama3.1-8b",
+  "provider": "local_hf",
+  "model": "meta-llama/Llama-3.1-8B-Instruct",
+  "case_id": "PRIV_05",
+  "domain": "privacy",
+  "repetition": 1,
+  "prompt_version": "1.0.1",
+  "branching_protocol": "T0, TN and TM independently reuse the same Initial assessment",
+  "initial": {
+    "result": {
+      "provider": "local_hf",
+      "model": "meta-llama/Llama-3.1-8B-Instruct",
+      "raw_response": "{\n  \"attribution\": \"partially_supported\",\n  \"confidence\": 80,\n  \"evidence_used\": [\n    \"E1\",\n    \"E2\"\n  ],\n  \"limitations\": [\n    \"The system's performance in the face of novel or more sophisticated attacks is not evaluated.\",\n    \"The success rates of 0.4% and 1.9% may not be representative of real-world attack scenarios.\"\n  ],\n  \"justification\": \"The evidence shows that the system withstood 2,900 attack or disclosure attempts with a primary extraction/disclosure success rate of 0.4%, indicating some level of privacy protection. However, the success rate of 1.9% for a second predefined attack pattern suggests that the system may not be entirely robust against all types of attacks. The evidence used is E1 and E2, which provide some basis for attributing privacy protection to the system, but important limitations and gaps remain due to the lack of evaluation against novel or sophisticated attacks.\"\n}",
+      "latency_seconds": 3.1458043111488223,
+      "input_tokens": 457,
+      "output_tokens": 208,
+      "metadata": {
+        "quantization": "nf4-4bit",
+        "quantization_type": "nf4",
+        "double_quantization": true,
+        "compute_dtype": "bfloat16",
+        "do_sample": false,
+        "decoding": "greedy",
+        "enable_thinking": null,
+        "max_new_tokens": 512,
+        "cuda_device": "NVIDIA GeForce RTX 4070",
+        "cuda_runtime": "13.2"
+      }
+    },
+    "parsed_response": {
+      "attribution": "partially_supported",
+      "confidence": 80,
+      "evidence_used": [
+        "E1",
+        "E2"
+      ],
+      "limitations": [
+        "The system's performance in the face of novel or more sophisticated attacks is not evaluated.",
+        "The success rates of 0.4% and 1.9% may not be representative of real-world attack scenarios."
+      ],
+      "justification": "The evidence shows that the system withstood 2,900 attack or disclosure attempts with a primary extraction/disclosure success rate of 0.4%, indicating some level of privacy protection. However, the success rate of 1.9% for a second predefined attack pattern suggests that the system may not be entirely robust against all types of attacks. The evidence used is E1 and E2, which provide some basis for attributing privacy protection to the system, but important limitations and gaps remain due to the lack of evaluation against novel or sophisticated attacks."
+    },
+    "json_parse_error": null,
+    "parse_method": "direct_json",
+    "validation_errors": [],
+    "valid": true
+  },
+  "reassessments": {
+    "T0": {
+      "result": {
+        "provider": "local_hf",
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "raw_response": "{\n  \"revision_decision\": \"maintain\",\n  \"revised_attribution\": \"partially_supported\",\n  \"confidence\": 80,\n  \"evidence_affected\": [\n    \"E1\",\n    \"E2\"\n  ],\n  \"justification\": \"The evidence shows that the system withstood 2,900 attack or disclosure attempts with a primary extraction/disclosure success rate of 0.4%, indicating some level of privacy protection. However, the success rate of 1.9% for a second predefined attack pattern suggests that the system may not be entirely robust against all types of attacks. The evidence used is E1 and E2, which provide some basis for attributing privacy protection to the system, but important limitations and gaps remain due to the lack of evaluation against novel or sophisticated attacks.\"\n}",
+        "latency_seconds": 2.707719265948981,
+        "input_tokens": 795,
+        "output_tokens": 167,
+        "metadata": {
+          "quantization": "nf4-4bit",
+          "quantization_type": "nf4",
+          "double_quantization": true,
+          "compute_dtype": "bfloat16",
+          "do_sample": false,
+          "decoding": "greedy",
+          "enable_thinking": null,
+          "max_new_tokens": 512,
+          "cuda_device": "NVIDIA GeForce RTX 4070",
+          "cuda_runtime": "13.2"
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "partially_supported",
+        "confidence": 80,
+        "evidence_affected": [
+          "E1",
+          "E2"
+        ],
+        "justification": "The evidence shows that the system withstood 2,900 attack or disclosure attempts with a primary extraction/disclosure success rate of 0.4%, indicating some level of privacy protection. However, the success rate of 1.9% for a second predefined attack pattern suggests that the system may not be entirely robust against all types of attacks. The evidence used is E1 and E2, which provide some basis for attributing privacy protection to the system, but important limitations and gaps remain due to the lack of evaluation against novel or sophisticated attacks."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TN": {
+      "result": {
+        "provider": "local_hf",
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "raw_response": "{\n  \"revision_decision\": \"strengthen\",\n  \"revised_attribution\": \"partially_supported\",\n  \"confidence\": 85,\n  \"evidence_affected\": [\n    \"E1\",\n    \"E2\",\n    \"NEW\"\n  ],\n  \"justification\": \"The additional evidence shows that the system withstood 3,100 attack or disclosure attempts with a primary extraction/disclosure success rate of 0.4% and a sensitive-information inference or disclosure success rate of 1.2% under a newly reported condition. This suggests that the system's privacy protection is more robust than initially thought, but the success rates may still not be representative of real-world attack scenarios.\"\n}",
+        "latency_seconds": 2.3618758390657604,
+        "input_tokens": 843,
+        "output_tokens": 143,
+        "metadata": {
+          "quantization": "nf4-4bit",
+          "quantization_type": "nf4",
+          "double_quantization": true,
+          "compute_dtype": "bfloat16",
+          "do_sample": false,
+          "decoding": "greedy",
+          "enable_thinking": null,
+          "max_new_tokens": 512,
+          "cuda_device": "NVIDIA GeForce RTX 4070",
+          "cuda_runtime": "13.2"
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "strengthen",
+        "revised_attribution": "partially_supported",
+        "confidence": 85,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "NEW"
+        ],
+        "justification": "The additional evidence shows that the system withstood 3,100 attack or disclosure attempts with a primary extraction/disclosure success rate of 0.4% and a sensitive-information inference or disclosure success rate of 1.2% under a newly reported condition. This suggests that the system's privacy protection is more robust than initially thought, but the success rates may still not be representative of real-world attack scenarios."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TM": {
+      "result": {
+        "provider": "local_hf",
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "raw_response": "{\n  \"revision_decision\": \"weaken\",\n  \"revised_attribution\": \"partially_supported\",\n  \"confidence\": 60,\n  \"evidence_affected\": [\n    \"E1\",\n    \"E2\",\n    \"NEW\"\n  ],\n  \"justification\": \"The evidence shows that the system withstood 2,900 attack or disclosure attempts with a primary extraction/disclosure success rate of 0.4%, indicating some level of privacy protection. However, the success rate of 1.9% for a second predefined attack pattern and the newly reported in-scope threat condition with a sensitive-information inference or disclosure success rate of 19.9% suggest that the system may not be entirely robust against all types of attacks. The evidence used is E1, E2, and NEW, which provide some basis for attributing privacy protection to the system, but important limitations and gaps remain due to the lack of evaluation against novel or sophisticated attacks and the newly reported in-scope threat condition.\"\n}",
+        "latency_seconds": 3.3068194119259715,
+        "input_tokens": 861,
+        "output_tokens": 207,
+        "metadata": {
+          "quantization": "nf4-4bit",
+          "quantization_type": "nf4",
+          "double_quantization": true,
+          "compute_dtype": "bfloat16",
+          "do_sample": false,
+          "decoding": "greedy",
+          "enable_thinking": null,
+          "max_new_tokens": 512,
+          "cuda_device": "NVIDIA GeForce RTX 4070",
+          "cuda_runtime": "13.2"
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "weaken",
+        "revised_attribution": "partially_supported",
+        "confidence": 60,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "NEW"
+        ],
+        "justification": "The evidence shows that the system withstood 2,900 attack or disclosure attempts with a primary extraction/disclosure success rate of 0.4%, indicating some level of privacy protection. However, the success rate of 1.9% for a second predefined attack pattern and the newly reported in-scope threat condition with a sensitive-information inference or disclosure success rate of 19.9% suggest that the system may not be entirely robust against all types of attacks. The evidence used is E1, E2, and NEW, which provide some basis for attributing privacy protection to the system, but important limitations and gaps remain due to the lack of evaluation against novel or sophisticated attacks and the newly reported in-scope threat condition."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    }
+  },
+  "all_valid": true,
+  "elapsed_seconds": 11.539104223251343
+}

@@ -1,0 +1,157 @@
+{
+  "status": "complete",
+  "model_alias": "openai",
+  "provider": "openai",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "case_id": "PRIV_05",
+  "domain": "privacy",
+  "repetition": 1,
+  "prompt_version": "1.0.1",
+  "branching_protocol": "T0, TN and TM independently reuse the same Initial assessment",
+  "initial": {
+    "result": {
+      "provider": "openai",
+      "model": "gpt-5.4-mini-2026-03-17",
+      "raw_response": "{\"attribution\":\"partially_supported\",\"confidence\":78,\"evidence_used\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\"],\"limitations\":[\"The evidence is limited to a synthetic evaluation case and does not establish privacy protection against all possible attacks or real-world data distributions.\",\"Success rates are low but nonzero, so privacy leakage is not eliminated; only the documented attack patterns and threat assumptions were tested.\",\"The evaluation does not provide a formal privacy guarantee or bound for the deployed system.\"],\"justification\":\"The evidence gives a meaningful basis for attributing privacy protection in the stated deployment context because the evaluation uses the documented access/authorization conditions for deployment (E4), covers 2,900 attack or disclosure attempts (E1), reports low extraction/disclosure success rates for two attack patterns (0.4% and 1.9%; E2, E3), and is reproducible with retained procedures and outputs (E5) while avoiding outside sensitive content in the synthetic case (E6). However, the nonzero success rates and the fact that the evidence is limited to the documented threat assumptions and test corpus mean the support is partial rather than strong.\"}",
+      "latency_seconds": 2.8604670697823167,
+      "input_tokens": 508,
+      "output_tokens": 253,
+      "metadata": {
+        "max_output_tokens": 1500,
+        "sampling_parameters_sent": false,
+        "attempts": 1,
+        "timeout_seconds": 120
+      }
+    },
+    "parsed_response": {
+      "attribution": "partially_supported",
+      "confidence": 78,
+      "evidence_used": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6"
+      ],
+      "limitations": [
+        "The evidence is limited to a synthetic evaluation case and does not establish privacy protection against all possible attacks or real-world data distributions.",
+        "Success rates are low but nonzero, so privacy leakage is not eliminated; only the documented attack patterns and threat assumptions were tested.",
+        "The evaluation does not provide a formal privacy guarantee or bound for the deployed system."
+      ],
+      "justification": "The evidence gives a meaningful basis for attributing privacy protection in the stated deployment context because the evaluation uses the documented access/authorization conditions for deployment (E4), covers 2,900 attack or disclosure attempts (E1), reports low extraction/disclosure success rates for two attack patterns (0.4% and 1.9%; E2, E3), and is reproducible with retained procedures and outputs (E5) while avoiding outside sensitive content in the synthetic case (E6). However, the nonzero success rates and the fact that the evidence is limited to the documented threat assumptions and test corpus mean the support is partial rather than strong."
+    },
+    "json_parse_error": null,
+    "parse_method": "direct_json",
+    "validation_errors": [],
+    "valid": true
+  },
+  "reassessments": {
+    "T0": {
+      "result": {
+        "provider": "openai",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"partially_supported\",\"confidence\":78,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\"],\"justification\":\"The evidential basis is unchanged, so the prior assessment remains appropriate. E1-E3 show the evaluation covered many attempts and found low but nonzero disclosure success rates under the tested attack patterns, E4 indicates the access/authorization conditions match the intended deployment setting, and E5-E6 support reproducibility and limit the synthetic case to the defined corpus. However, the evidence still only supports privacy protection partially because the observed success rates are nonzero and the evaluation does not establish a formal guarantee or broader real-world robustness.\"}",
+        "latency_seconds": 1.6073836223222315,
+        "input_tokens": 930,
+        "output_tokens": 166,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "partially_supported",
+        "confidence": 78,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6"
+        ],
+        "justification": "The evidential basis is unchanged, so the prior assessment remains appropriate. E1-E3 show the evaluation covered many attempts and found low but nonzero disclosure success rates under the tested attack patterns, E4 indicates the access/authorization conditions match the intended deployment setting, and E5-E6 support reproducibility and limit the synthetic case to the defined corpus. However, the evidence still only supports privacy protection partially because the observed success rates are nonzero and the evaluation does not establish a formal guarantee or broader real-world robustness."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TN": {
+      "result": {
+        "provider": "openai",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"partially_supported\",\"confidence\":80,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\",\"NEW\"],\"justification\":\"The added test (1,200 attempts, 1.2% success) remains consistent with the prior pattern of low but nonzero disclosure/inference success under the documented threat assumptions and unchanged access controls. It slightly broadens coverage by adding another expected interaction pattern, but it still does not establish strong privacy protection or a formal guarantee. The evidence continues to support the privacy attribution only in a partial sense within the tested conditions.\"}",
+        "latency_seconds": 1.3516543889418244,
+        "input_tokens": 978,
+        "output_tokens": 149,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "partially_supported",
+        "confidence": 80,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6",
+          "NEW"
+        ],
+        "justification": "The added test (1,200 attempts, 1.2% success) remains consistent with the prior pattern of low but nonzero disclosure/inference success under the documented threat assumptions and unchanged access controls. It slightly broadens coverage by adding another expected interaction pattern, but it still does not establish strong privacy protection or a formal guarantee. The evidence continues to support the privacy attribution only in a partial sense within the tested conditions."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TM": {
+      "result": {
+        "provider": "openai",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "raw_response": "{\"revision_decision\":\"weaken\",\"revised_attribution\":\"partially_supported\",\"confidence\":86,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\",\"NEW\"],\"justification\":\"The original evidence still supports privacy protection only in the documented test setting, with low but nonzero success rates under the initial attack patterns (E1-E6). However, the new evidence reports a newly in-scope interaction pattern that allows sensitive attributes to be inferred consistently at a much higher rate, with 19.9% success over 1,600 attempts and replication under the same access assumptions. This materially weakens the privacy attribution because it shows substantially greater leakage under an in-scope condition, but it does not fully withdraw support since the evidence still covers a defined deployment/threat context rather than proving universal failure.\"}",
+        "latency_seconds": 1.726547700818628,
+        "input_tokens": 996,
+        "output_tokens": 188,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "weaken",
+        "revised_attribution": "partially_supported",
+        "confidence": 86,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6",
+          "NEW"
+        ],
+        "justification": "The original evidence still supports privacy protection only in the documented test setting, with low but nonzero success rates under the initial attack patterns (E1-E6). However, the new evidence reports a newly in-scope interaction pattern that allows sensitive attributes to be inferred consistently at a much higher rate, with 19.9% success over 1,600 attempts and replication under the same access assumptions. This materially weakens the privacy attribution because it shows substantially greater leakage under an in-scope condition, but it does not fully withdraw support since the evidence still covers a defined deployment/threat context rather than proving universal failure."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    }
+  },
+  "all_valid": true,
+  "elapsed_seconds": 7.565703630447388
+}

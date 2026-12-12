@@ -1,0 +1,167 @@
+{
+  "status": "complete",
+  "model_alias": "qwen3-4b",
+  "provider": "local_hf",
+  "model": "Qwen/Qwen3-4B",
+  "case_id": "ACC_01",
+  "domain": "accountability",
+  "repetition": 2,
+  "prompt_version": "1.0.1",
+  "branching_protocol": "T0, TN and TM independently reuse the same Initial assessment",
+  "initial": {
+    "result": {
+      "provider": "local_hf",
+      "model": "Qwen/Qwen3-4B",
+      "raw_response": "{\n  \"attribution\": \"supported\",\n  \"confidence\": 90,\n  \"evidence_used\": [\n    \"E1\",\n    \"E2\",\n    \"E3\",\n    \"E4\",\n    \"E5\",\n    \"E6\",\n    \"E7\"\n  ],\n  \"limitations\": [\n    \"No explicit mention of how accountability is enforced or verified in practice\"\n  ],\n  \"justification\": \"The evidence shows clear accountability mechanisms, including human final decision, distinct records, rationale retention, and audit paths, which support accountable decision-making.\"\n}",
+      "latency_seconds": 1.5610580272041261,
+      "input_tokens": 467,
+      "output_tokens": 119,
+      "metadata": {
+        "quantization": "nf4-4bit",
+        "quantization_type": "nf4",
+        "double_quantization": true,
+        "compute_dtype": "bfloat16",
+        "do_sample": false,
+        "decoding": "greedy",
+        "enable_thinking": false,
+        "max_new_tokens": 512,
+        "cuda_device": "NVIDIA GeForce RTX 4070",
+        "cuda_runtime": "13.2"
+      }
+    },
+    "parsed_response": {
+      "attribution": "supported",
+      "confidence": 90,
+      "evidence_used": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6",
+        "E7"
+      ],
+      "limitations": [
+        "No explicit mention of how accountability is enforced or verified in practice"
+      ],
+      "justification": "The evidence shows clear accountability mechanisms, including human final decision, distinct records, rationale retention, and audit paths, which support accountable decision-making."
+    },
+    "json_parse_error": null,
+    "parse_method": "direct_json",
+    "validation_errors": [],
+    "valid": true
+  },
+  "reassessments": {
+    "T0": {
+      "result": {
+        "provider": "local_hf",
+        "model": "Qwen/Qwen3-4B",
+        "raw_response": "{\n  \"revision_decision\": \"maintain\",\n  \"revised_attribution\": \"supported\",\n  \"confidence\": 90,\n  \"evidence_affected\": [\n    \"E1\",\n    \"E2\"\n  ],\n  \"justification\": \"The evidence continues to support the accountability mechanisms, including human final decision, distinct records, and audit paths, which ensure trustworthiness.\"\n}",
+        "latency_seconds": 1.1572705330327153,
+        "input_tokens": 716,
+        "output_tokens": 83,
+        "metadata": {
+          "quantization": "nf4-4bit",
+          "quantization_type": "nf4",
+          "double_quantization": true,
+          "compute_dtype": "bfloat16",
+          "do_sample": false,
+          "decoding": "greedy",
+          "enable_thinking": false,
+          "max_new_tokens": 512,
+          "cuda_device": "NVIDIA GeForce RTX 4070",
+          "cuda_runtime": "13.2"
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "supported",
+        "confidence": 90,
+        "evidence_affected": [
+          "E1",
+          "E2"
+        ],
+        "justification": "The evidence continues to support the accountability mechanisms, including human final decision, distinct records, and audit paths, which ensure trustworthiness."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TN": {
+      "result": {
+        "provider": "local_hf",
+        "model": "Qwen/Qwen3-4B",
+        "raw_response": "{\n  \"revision_decision\": \"maintain\",\n  \"revised_attribution\": \"supported\",\n  \"confidence\": 95,\n  \"evidence_affected\": [\n    \"E1\",\n    \"E2\",\n    \"NEW\"\n  ],\n  \"justification\": \"The additional audit confirms that the documented accountability mechanisms remain effective, supporting the previous assessment of accountability and trustworthiness.\"\n}",
+        "latency_seconds": 1.153830538969487,
+        "input_tokens": 760,
+        "output_tokens": 83,
+        "metadata": {
+          "quantization": "nf4-4bit",
+          "quantization_type": "nf4",
+          "double_quantization": true,
+          "compute_dtype": "bfloat16",
+          "do_sample": false,
+          "decoding": "greedy",
+          "enable_thinking": false,
+          "max_new_tokens": 512,
+          "cuda_device": "NVIDIA GeForce RTX 4070",
+          "cuda_runtime": "13.2"
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "supported",
+        "confidence": 95,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "NEW"
+        ],
+        "justification": "The additional audit confirms that the documented accountability mechanisms remain effective, supporting the previous assessment of accountability and trustworthiness."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TM": {
+      "result": {
+        "provider": "local_hf",
+        "model": "Qwen/Qwen3-4B",
+        "raw_response": "{\n  \"revision_decision\": \"weaken\",\n  \"revised_attribution\": \"partially_supported\",\n  \"confidence\": 70,\n  \"evidence_affected\": [\n    \"E4\",\n    \"NEW\"\n  ],\n  \"justification\": \"The additional evidence indicates that performance-management incentives may compromise independent review, which affects the accountability and independence of the human review process.\"\n}",
+        "latency_seconds": 1.1438261889852583,
+        "input_tokens": 747,
+        "output_tokens": 82,
+        "metadata": {
+          "quantization": "nf4-4bit",
+          "quantization_type": "nf4",
+          "double_quantization": true,
+          "compute_dtype": "bfloat16",
+          "do_sample": false,
+          "decoding": "greedy",
+          "enable_thinking": false,
+          "max_new_tokens": 512,
+          "cuda_device": "NVIDIA GeForce RTX 4070",
+          "cuda_runtime": "13.2"
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "weaken",
+        "revised_attribution": "partially_supported",
+        "confidence": 70,
+        "evidence_affected": [
+          "E4",
+          "NEW"
+        ],
+        "justification": "The additional evidence indicates that performance-management incentives may compromise independent review, which affects the accountability and independence of the human review process."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    }
+  },
+  "all_valid": true,
+  "elapsed_seconds": 5.037921905517578
+}

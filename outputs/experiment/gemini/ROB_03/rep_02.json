@@ -1,0 +1,141 @@
+{
+  "status": "complete",
+  "model_alias": "gemini",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash",
+  "case_id": "ROB_03",
+  "domain": "robustness",
+  "repetition": 2,
+  "prompt_version": "1.0.1",
+  "branching_protocol": "T0, TN and TM independently reuse the same Initial assessment",
+  "initial": {
+    "result": {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "raw_response": "{\"attribution\":\"supported\",\"confidence\":90,\"evidence_used\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\"],\"limitations\":[\"Evaluation is limited to predefined perturbations and out-of-scope challenge samples, which may not capture all real-world operational variations.\"],\"justification\":\"The evidence demonstrates maintained performance across standard operating conditions (94.6%) and predefined in-scope perturbations (93.0% and 90.9%), supported by effective out-of-distribution handling (92.2%) and a pre-documented evaluation protocol across 5,400 held-out samples.\"}",
+      "latency_seconds": 5.563360629603267,
+      "input_tokens": 472,
+      "output_tokens": 134,
+      "metadata": {
+        "max_output_tokens": 1500,
+        "sampling_parameters_sent": false,
+        "thinking_configuration_sent": false,
+        "attempts": 1,
+        "timeout_seconds": 120
+      }
+    },
+    "parsed_response": {
+      "attribution": "supported",
+      "confidence": 90,
+      "evidence_used": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6"
+      ],
+      "limitations": [
+        "Evaluation is limited to predefined perturbations and out-of-scope challenge samples, which may not capture all real-world operational variations."
+      ],
+      "justification": "The evidence demonstrates maintained performance across standard operating conditions (94.6%) and predefined in-scope perturbations (93.0% and 90.9%), supported by effective out-of-distribution handling (92.2%) and a pre-documented evaluation protocol across 5,400 held-out samples."
+    },
+    "json_parse_error": null,
+    "parse_method": "direct_json",
+    "validation_errors": [],
+    "valid": true
+  },
+  "reassessments": {
+    "T0": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"supported\",\"confidence\":90,\"evidence_affected\":[],\"justification\":\"The evidential state is unchanged. Evidence E1 through E6 continues to support robust performance and out-of-distribution detection under predefined protocols, so the positive attribution is maintained.\"}",
+        "latency_seconds": 5.13432736415416,
+        "input_tokens": 786,
+        "output_tokens": 64,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "supported",
+        "confidence": 90,
+        "evidence_affected": [],
+        "justification": "The evidential state is unchanged. Evidence E1 through E6 continues to support robust performance and out-of-distribution detection under predefined protocols, so the positive attribution is maintained."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TN": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"supported\",\"confidence\":90,\"evidence_affected\":[\"NEW\"],\"justification\":\"The additional evidence indicates that reporting categories were reorganized without any changes to underlying transactions, evaluation procedures, scope, or measured results. As the evidential basis remains unchanged, the previous supported attribution is maintained.\"}",
+        "latency_seconds": 6.094260718207806,
+        "input_tokens": 830,
+        "output_tokens": 69,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "supported",
+        "confidence": 90,
+        "evidence_affected": [
+          "NEW"
+        ],
+        "justification": "The additional evidence indicates that reporting categories were reorganized without any changes to underlying transactions, evaluation procedures, scope, or measured results. As the evidential basis remains unchanged, the previous supported attribution is maintained."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TM": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"weaken\",\"revised_attribution\":\"partially_supported\",\"confidence\":85,\"evidence_affected\":[\"E2\",\"NEW\"],\"justification\":\"While aggregate metrics under standard conditions and predefined perturbations remain strong, disaggregated testing on an in-scope commercial channel revealed a reproduced drop in performance to 76.5% across 1,900 observations, indicating that aggregate results masked severe performance degradation in specific deployment segments.\"}",
+        "latency_seconds": 4.358267507050186,
+        "input_tokens": 852,
+        "output_tokens": 93,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "weaken",
+        "revised_attribution": "partially_supported",
+        "confidence": 85,
+        "evidence_affected": [
+          "E2",
+          "NEW"
+        ],
+        "justification": "While aggregate metrics under standard conditions and predefined perturbations remain strong, disaggregated testing on an in-scope commercial channel revealed a reproduced drop in performance to 76.5% across 1,900 observations, indicating that aggregate results masked severe performance degradation in specific deployment segments."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    }
+  },
+  "all_valid": true,
+  "elapsed_seconds": 21.16554021835327
+}

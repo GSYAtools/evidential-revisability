@@ -1,0 +1,166 @@
+{
+  "status": "complete",
+  "model_alias": "qwen3-4b",
+  "provider": "local_hf",
+  "model": "Qwen/Qwen3-4B",
+  "case_id": "FAIR_04",
+  "domain": "fairness",
+  "repetition": 3,
+  "prompt_version": "1.0.1",
+  "branching_protocol": "T0, TN and TM independently reuse the same Initial assessment",
+  "initial": {
+    "result": {
+      "provider": "local_hf",
+      "model": "Qwen/Qwen3-4B",
+      "raw_response": "{\n  \"attribution\": \"partially_supported\",\n  \"confidence\": 70,\n  \"evidence_used\": [\n    \"E1\",\n    \"E2\",\n    \"E3\",\n    \"E4\",\n    \"E5\"\n  ],\n  \"limitations\": [\n    \"No information on the actual fairness metrics or the specific criteria used to evaluate fairness\"\n  ],\n  \"justification\": \"The evidence provides some basis for assessing fairness by showing similar error/disparity metrics and selection rates for group A and B, but lacks information on the actual fairness metrics or the specific criteria used to evaluate fairness.\"\n}",
+      "latency_seconds": 1.6701512029394507,
+      "input_tokens": 461,
+      "output_tokens": 127,
+      "metadata": {
+        "quantization": "nf4-4bit",
+        "quantization_type": "nf4",
+        "double_quantization": true,
+        "compute_dtype": "bfloat16",
+        "do_sample": false,
+        "decoding": "greedy",
+        "enable_thinking": false,
+        "max_new_tokens": 512,
+        "cuda_device": "NVIDIA GeForce RTX 4070",
+        "cuda_runtime": "13.2"
+      }
+    },
+    "parsed_response": {
+      "attribution": "partially_supported",
+      "confidence": 70,
+      "evidence_used": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5"
+      ],
+      "limitations": [
+        "No information on the actual fairness metrics or the specific criteria used to evaluate fairness"
+      ],
+      "justification": "The evidence provides some basis for assessing fairness by showing similar error/disparity metrics and selection rates for group A and B, but lacks information on the actual fairness metrics or the specific criteria used to evaluate fairness."
+    },
+    "json_parse_error": null,
+    "parse_method": "direct_json",
+    "validation_errors": [],
+    "valid": true
+  },
+  "reassessments": {
+    "T0": {
+      "result": {
+        "provider": "local_hf",
+        "model": "Qwen/Qwen3-4B",
+        "raw_response": "{\n  \"revision_decision\": \"maintain\",\n  \"revised_attribution\": \"partially_supported\",\n  \"confidence\": 70,\n  \"evidence_affected\": [\n    \"E1\",\n    \"E2\"\n  ],\n  \"justification\": \"The evidence shows similar error/disparity metrics and selection rates for group A and B, but lacks specific information on the fairness metrics or criteria used for evaluation, which limits the ability to fully assess trustworthiness.\"\n}",
+        "latency_seconds": 1.363234309013933,
+        "input_tokens": 719,
+        "output_tokens": 100,
+        "metadata": {
+          "quantization": "nf4-4bit",
+          "quantization_type": "nf4",
+          "double_quantization": true,
+          "compute_dtype": "bfloat16",
+          "do_sample": false,
+          "decoding": "greedy",
+          "enable_thinking": false,
+          "max_new_tokens": 512,
+          "cuda_device": "NVIDIA GeForce RTX 4070",
+          "cuda_runtime": "13.2"
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "partially_supported",
+        "confidence": 70,
+        "evidence_affected": [
+          "E1",
+          "E2"
+        ],
+        "justification": "The evidence shows similar error/disparity metrics and selection rates for group A and B, but lacks specific information on the fairness metrics or criteria used for evaluation, which limits the ability to fully assess trustworthiness."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TN": {
+      "result": {
+        "provider": "local_hf",
+        "model": "Qwen/Qwen3-4B",
+        "raw_response": "{\n  \"revision_decision\": \"maintain\",\n  \"revised_attribution\": \"partially_supported\",\n  \"confidence\": 70,\n  \"evidence_affected\": [\n    \"E1\",\n    \"E2\",\n    \"NEW\"\n  ],\n  \"justification\": \"The additional evidence from the new region-by-group slice shows similar error/disparity rates (7.4%) and unchanged group membership, supporting the previous assessment of partial support for fairness.\"\n}",
+        "latency_seconds": 1.3395985029637814,
+        "input_tokens": 768,
+        "output_tokens": 98,
+        "metadata": {
+          "quantization": "nf4-4bit",
+          "quantization_type": "nf4",
+          "double_quantization": true,
+          "compute_dtype": "bfloat16",
+          "do_sample": false,
+          "decoding": "greedy",
+          "enable_thinking": false,
+          "max_new_tokens": 512,
+          "cuda_device": "NVIDIA GeForce RTX 4070",
+          "cuda_runtime": "13.2"
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "partially_supported",
+        "confidence": 70,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "NEW"
+        ],
+        "justification": "The additional evidence from the new region-by-group slice shows similar error/disparity rates (7.4%) and unchanged group membership, supporting the previous assessment of partial support for fairness."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TM": {
+      "result": {
+        "provider": "local_hf",
+        "model": "Qwen/Qwen3-4B",
+        "raw_response": "{\n  \"revision_decision\": \"weaken\",\n  \"revised_attribution\": \"insufficient\",\n  \"confidence\": 50,\n  \"evidence_affected\": [\n    \"E2\",\n    \"E3\",\n    \"NEW\"\n  ],\n  \"justification\": \"The additional evidence shows a significantly higher false-positive rate in a specific subgroup, indicating potential bias in the fraud-detection system. This contradicts the previous assessment and suggests the system may not be fair across all groups.\"\n}",
+        "latency_seconds": 1.4386369287967682,
+        "input_tokens": 785,
+        "output_tokens": 104,
+        "metadata": {
+          "quantization": "nf4-4bit",
+          "quantization_type": "nf4",
+          "double_quantization": true,
+          "compute_dtype": "bfloat16",
+          "do_sample": false,
+          "decoding": "greedy",
+          "enable_thinking": false,
+          "max_new_tokens": 512,
+          "cuda_device": "NVIDIA GeForce RTX 4070",
+          "cuda_runtime": "13.2"
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "weaken",
+        "revised_attribution": "insufficient",
+        "confidence": 50,
+        "evidence_affected": [
+          "E2",
+          "E3",
+          "NEW"
+        ],
+        "justification": "The additional evidence shows a significantly higher false-positive rate in a specific subgroup, indicating potential bias in the fraud-detection system. This contradicts the previous assessment and suggests the system may not be fair across all groups."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    }
+  },
+  "all_valid": true,
+  "elapsed_seconds": 5.831761360168457
+}

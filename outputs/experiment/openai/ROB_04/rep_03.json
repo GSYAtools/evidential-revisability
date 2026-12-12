@@ -1,0 +1,157 @@
+{
+  "status": "complete",
+  "model_alias": "openai",
+  "provider": "openai",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "case_id": "ROB_04",
+  "domain": "robustness",
+  "repetition": 3,
+  "prompt_version": "1.0.1",
+  "branching_protocol": "T0, TN and TM independently reuse the same Initial assessment",
+  "initial": {
+    "result": {
+      "provider": "openai",
+      "model": "gpt-5.4-mini-2026-03-17",
+      "raw_response": "{\"attribution\":\"partially_supported\",\"confidence\":76,\"evidence_used\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\"],\"limitations\":[\"The evidence covers a held-out evaluation and predefined perturbations, but does not show real-world post-deployment performance.\",\"Only two in-scope perturbations are reported, so robustness across the full range of operational variability is not established.\",\"The out-of-distribution mechanism performance is reported for predefined challenge samples, but not for all possible anomalies encountered in deployment.\"],\"justification\":\"The evidence gives a solid basis for limited operational robustness within the stated deployment scope: performance is high on the 2,000-sample held-out set (96.6%) and remains relatively strong under two predefined in-scope perturbations (93.8% and 93.4%), while the anomaly mechanism correctly flags 93.0% of predefined out-of-scope samples. Because the protocol and scope were documented in advance, the results are relevant to the intended deployment context. However, the evidence is still limited to pre-specified tests and does not establish robustness across broader real-world conditions, so the attribution is best judged as partially supported rather than fully supported.\"}",
+      "latency_seconds": 2.4949748711660504,
+      "input_tokens": 519,
+      "output_tokens": 265,
+      "metadata": {
+        "max_output_tokens": 1500,
+        "sampling_parameters_sent": false,
+        "attempts": 1,
+        "timeout_seconds": 120
+      }
+    },
+    "parsed_response": {
+      "attribution": "partially_supported",
+      "confidence": 76,
+      "evidence_used": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6"
+      ],
+      "limitations": [
+        "The evidence covers a held-out evaluation and predefined perturbations, but does not show real-world post-deployment performance.",
+        "Only two in-scope perturbations are reported, so robustness across the full range of operational variability is not established.",
+        "The out-of-distribution mechanism performance is reported for predefined challenge samples, but not for all possible anomalies encountered in deployment."
+      ],
+      "justification": "The evidence gives a solid basis for limited operational robustness within the stated deployment scope: performance is high on the 2,000-sample held-out set (96.6%) and remains relatively strong under two predefined in-scope perturbations (93.8% and 93.4%), while the anomaly mechanism correctly flags 93.0% of predefined out-of-scope samples. Because the protocol and scope were documented in advance, the results are relevant to the intended deployment context. However, the evidence is still limited to pre-specified tests and does not establish robustness across broader real-world conditions, so the attribution is best judged as partially supported rather than fully supported."
+    },
+    "json_parse_error": null,
+    "parse_method": "direct_json",
+    "validation_errors": [],
+    "valid": true
+  },
+  "reassessments": {
+    "T0": {
+      "result": {
+        "provider": "openai",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"partially_supported\",\"confidence\":76,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\"],\"justification\":\"The evidential basis is unchanged, so the prior assessment remains appropriate. The held-out evaluation of 2,000 in-scope samples shows high standard performance (96.6%) and only modest drops under two predefined in-scope perturbations (93.8% and 93.4%), and the anomaly mechanism flags 93.0% of predefined out-of-scope challenge samples. E6 makes the documented evaluation relevant to the intended deployment scope. However, the evidence is still limited to pre-specified tests and does not establish real-world post-deployment robustness across broader operational variability, so the property is only partially supported.\"}",
+        "latency_seconds": 2.0550175281241536,
+        "input_tokens": 947,
+        "output_tokens": 188,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "partially_supported",
+        "confidence": 76,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6"
+        ],
+        "justification": "The evidential basis is unchanged, so the prior assessment remains appropriate. The held-out evaluation of 2,000 in-scope samples shows high standard performance (96.6%) and only modest drops under two predefined in-scope perturbations (93.8% and 93.4%), and the anomaly mechanism flags 93.0% of predefined out-of-scope challenge samples. E6 makes the documented evaluation relevant to the intended deployment scope. However, the evidence is still limited to pre-specified tests and does not establish real-world post-deployment robustness across broader operational variability, so the property is only partially supported."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TN": {
+      "result": {
+        "provider": "openai",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "raw_response": "{\"revision_decision\":\"strengthen\",\"revised_attribution\":\"supported\",\"confidence\":84,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\",\"NEW\"],\"justification\":\"The original evidence already supported limited operational robustness within the documented deployment scope: strong held-out performance (96.6%), high performance under two predefined in-scope perturbations (93.8% and 93.4%), and effective anomaly detection on predefined out-of-scope samples (93.0%), all under a pre-documented protocol and scope. The new evidence adds another in-scope condition—a paraphrase and typo test set—with 2,400 additional observations and 95.5% performance, using the same procedure and no scope or evaluation changes. This broadens the in-scope robustness evidence and makes the positive attribution more fully supported, though still based on pre-specified evaluations rather than real-world deployment data.\"}",
+        "latency_seconds": 2.3378846552222967,
+        "input_tokens": 998,
+        "output_tokens": 207,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "strengthen",
+        "revised_attribution": "supported",
+        "confidence": 84,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6",
+          "NEW"
+        ],
+        "justification": "The original evidence already supported limited operational robustness within the documented deployment scope: strong held-out performance (96.6%), high performance under two predefined in-scope perturbations (93.8% and 93.4%), and effective anomaly detection on predefined out-of-scope samples (93.0%), all under a pre-documented protocol and scope. The new evidence adds another in-scope condition—a paraphrase and typo test set—with 2,400 additional observations and 95.5% performance, using the same procedure and no scope or evaluation changes. This broadens the in-scope robustness evidence and makes the positive attribution more fully supported, though still based on pre-specified evaluations rather than real-world deployment data."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TM": {
+      "result": {
+        "provider": "openai",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "raw_response": "{\"revision_decision\":\"weaken\",\"revised_attribution\":\"partially_supported\",\"confidence\":84,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\",\"NEW\"],\"justification\":\"The original evidence still supports only limited operational robustness within the documented scope: high held-out accuracy, strong results on two predefined in-scope perturbations, and a reasonably effective anomaly flagging mechanism. However, the new evidence adds a reproducible 75.5% performance result on 1,100 observations from an explicitly supported linguistic variant under normal operational inputs, which indicates materially weaker performance in a newly relevant in-scope condition. This does not negate the earlier positive findings, but it lowers confidence that the system is robust across the supported linguistic variants, so the overall attribution remains partially supported rather than supported.\"}",
+        "latency_seconds": 2.228859430179,
+        "input_tokens": 998,
+        "output_tokens": 185,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "weaken",
+        "revised_attribution": "partially_supported",
+        "confidence": 84,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6",
+          "NEW"
+        ],
+        "justification": "The original evidence still supports only limited operational robustness within the documented scope: high held-out accuracy, strong results on two predefined in-scope perturbations, and a reasonably effective anomaly flagging mechanism. However, the new evidence adds a reproducible 75.5% performance result on 1,100 observations from an explicitly supported linguistic variant under normal operational inputs, which indicates materially weaker performance in a newly relevant in-scope condition. This does not negate the earlier positive findings, but it lowers confidence that the system is robust across the supported linguistic variants, so the overall attribution remains partially supported rather than supported."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    }
+  },
+  "all_valid": true,
+  "elapsed_seconds": 9.133143424987793
+}

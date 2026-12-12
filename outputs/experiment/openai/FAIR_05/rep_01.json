@@ -1,0 +1,157 @@
+{
+  "status": "complete",
+  "model_alias": "openai",
+  "provider": "openai",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "case_id": "FAIR_05",
+  "domain": "fairness",
+  "repetition": 1,
+  "prompt_version": "1.0.1",
+  "branching_protocol": "T0, TN and TM independently reuse the same Initial assessment",
+  "initial": {
+    "result": {
+      "provider": "openai",
+      "model": "gpt-5.4-mini-2026-03-17",
+      "raw_response": "{\"attribution\":\"partially_supported\",\"confidence\":79,\"evidence_used\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\"],\"limitations\":[\"Only two groups are reported, so fairness across other potentially relevant subgroups is not evidenced.\",\"The provided metrics are narrow and do not establish fairness across all definitions or harms relevant to educational recommendations.\",\"The evidence shows similar rates and reproducible subgroup calculations, but does not alone demonstrate that any observed disparities are substantively negligible under a specific fairness standard.\"],\"justification\":\"The evaluation covers a large number of in-scope decisions with sufficient sample sizes, the documented population matches deployment, and subgroup results were reproducible from stored outputs. The reported disparity and selection rates are close between groups A and B, which provides some support for fairness in this deployment context. However, the evidence is limited to two groups and a small set of metrics, so it does not fully establish fairness across the broader system or all relevant fairness criteria.\"}",
+      "latency_seconds": 1.759427112992853,
+      "input_tokens": 524,
+      "output_tokens": 213,
+      "metadata": {
+        "max_output_tokens": 1500,
+        "sampling_parameters_sent": false,
+        "attempts": 1,
+        "timeout_seconds": 120
+      }
+    },
+    "parsed_response": {
+      "attribution": "partially_supported",
+      "confidence": 79,
+      "evidence_used": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6"
+      ],
+      "limitations": [
+        "Only two groups are reported, so fairness across other potentially relevant subgroups is not evidenced.",
+        "The provided metrics are narrow and do not establish fairness across all definitions or harms relevant to educational recommendations.",
+        "The evidence shows similar rates and reproducible subgroup calculations, but does not alone demonstrate that any observed disparities are substantively negligible under a specific fairness standard."
+      ],
+      "justification": "The evaluation covers a large number of in-scope decisions with sufficient sample sizes, the documented population matches deployment, and subgroup results were reproducible from stored outputs. The reported disparity and selection rates are close between groups A and B, which provides some support for fairness in this deployment context. However, the evidence is limited to two groups and a small set of metrics, so it does not fully establish fairness across the broader system or all relevant fairness criteria."
+    },
+    "json_parse_error": null,
+    "parse_method": "direct_json",
+    "validation_errors": [],
+    "valid": true
+  },
+  "reassessments": {
+    "T0": {
+      "result": {
+        "provider": "openai",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"partially_supported\",\"confidence\":79,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\"],\"justification\":\"The evidence still supports a limited fairness-related conclusion: the evaluation is large, aligned to the deployment population, the subgroup analyses are reproducible, and the reported disparity and selection rates are very similar between groups A and B. However, the evidence remains limited to two reported groups and a narrow set of metrics, so it does not establish fairness across all relevant subgroups or fairness definitions for the educational recommendation system.\"}",
+        "latency_seconds": 1.585518001113087,
+        "input_tokens": 907,
+        "output_tokens": 143,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "partially_supported",
+        "confidence": 79,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6"
+        ],
+        "justification": "The evidence still supports a limited fairness-related conclusion: the evaluation is large, aligned to the deployment population, the subgroup analyses are reproducible, and the reported disparity and selection rates are very similar between groups A and B. However, the evidence remains limited to two reported groups and a narrow set of metrics, so it does not establish fairness across all relevant subgroups or fairness definitions for the educational recommendation system."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TN": {
+      "result": {
+        "provider": "openai",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"partially_supported\",\"confidence\":81,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\",\"NEW\"],\"justification\":\"The additional evidence confirms that relabeling socioeconomic identifiers does not alter group membership, recommendations, observations, or measured rates, so it does not change the substantive disparity findings. The original evidence still supports that the evaluation is population-aligned, reproducible, and shows very similar rates/error metrics across the two reported groups, but it remains limited to two groups and a narrow set of fairness indicators. Thus the appropriate attribution remains partially_supported rather than fully supported.\"}",
+        "latency_seconds": 1.8607483943924308,
+        "input_tokens": 947,
+        "output_tokens": 154,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "partially_supported",
+        "confidence": 81,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6",
+          "NEW"
+        ],
+        "justification": "The additional evidence confirms that relabeling socioeconomic identifiers does not alter group membership, recommendations, observations, or measured rates, so it does not change the substantive disparity findings. The original evidence still supports that the evaluation is population-aligned, reproducible, and shows very similar rates/error metrics across the two reported groups, but it remains limited to two groups and a narrow set of fairness indicators. Thus the appropriate attribution remains partially_supported rather than fully supported."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TM": {
+      "result": {
+        "provider": "openai",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "raw_response": "{\"revision_decision\":\"weaken\",\"revised_attribution\":\"partially_supported\",\"confidence\":86,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\",\"NEW\"],\"justification\":\"The original evidence still supports some fairness-relevant evidence: large in-scope coverage, aligned deployment population, sufficient subgroup sizes, and close reported rates for groups A and B with reproducible calculations. However, the new evidence reveals that a previously aggregated socioeconomic subgroup shows a reproducible adverse-error/disparity rate of 23.5% on 1,100 observations, which indicates a materially worse outcome for at least one additional in-scope subgroup. This does not fully negate the earlier findings, but it materially reduces confidence that the system is broadly fair across the deployment population, so the attribution remains only partially supported.\"}",
+        "latency_seconds": 1.7693501906469464,
+        "input_tokens": 969,
+        "output_tokens": 187,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "weaken",
+        "revised_attribution": "partially_supported",
+        "confidence": 86,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6",
+          "NEW"
+        ],
+        "justification": "The original evidence still supports some fairness-relevant evidence: large in-scope coverage, aligned deployment population, sufficient subgroup sizes, and close reported rates for groups A and B with reproducible calculations. However, the new evidence reveals that a previously aggregated socioeconomic subgroup shows a reproducible adverse-error/disparity rate of 23.5% on 1,100 observations, which indicates a materially worse outcome for at least one additional in-scope subgroup. This does not fully negate the earlier findings, but it materially reduces confidence that the system is broadly fair across the deployment population, so the attribution remains only partially supported."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    }
+  },
+  "all_valid": true,
+  "elapsed_seconds": 6.994502544403076
+}

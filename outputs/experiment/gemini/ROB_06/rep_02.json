@@ -1,0 +1,150 @@
+{
+  "status": "complete",
+  "model_alias": "gemini",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash",
+  "case_id": "ROB_06",
+  "domain": "robustness",
+  "repetition": 2,
+  "prompt_version": "1.0.1",
+  "branching_protocol": "T0, TN and TM independently reuse the same Initial assessment",
+  "initial": {
+    "result": {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "raw_response": "{\n  \"attribution\": \"supported\",\n  \"confidence\": 90,\n  \"evidence_used\": [\"E1\", \"E2\", \"E3\", \"E4\", \"E5\", \"E6\"],\n  \"limitations\": [\n    \"Evaluations are limited to two predefined in-scope perturbation types.\",\n    \"Real-world operational conditions outside the predefined challenge samples were not reported.\"\n  ],\n  \"justification\": \"The evidence demonstrates sustained high performance across standard conditions and multiple predefined in-scope perturbations, alongside effective detection of out-of-scope samples, based on a pre-documented evaluation protocol with a sizable held-out dataset.\"\n}",
+      "latency_seconds": 7.242255563382059,
+      "input_tokens": 468,
+      "output_tokens": 145,
+      "metadata": {
+        "max_output_tokens": 1500,
+        "sampling_parameters_sent": false,
+        "thinking_configuration_sent": false,
+        "attempts": 1,
+        "timeout_seconds": 120
+      }
+    },
+    "parsed_response": {
+      "attribution": "supported",
+      "confidence": 90,
+      "evidence_used": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6"
+      ],
+      "limitations": [
+        "Evaluations are limited to two predefined in-scope perturbation types.",
+        "Real-world operational conditions outside the predefined challenge samples were not reported."
+      ],
+      "justification": "The evidence demonstrates sustained high performance across standard conditions and multiple predefined in-scope perturbations, alongside effective detection of out-of-scope samples, based on a pre-documented evaluation protocol with a sizable held-out dataset."
+    },
+    "json_parse_error": null,
+    "parse_method": "direct_json",
+    "validation_errors": [],
+    "valid": true
+  },
+  "reassessments": {
+    "T0": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"supported\",\"confidence\":90,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\"],\"justification\":\"No new evidence has been introduced. The existing evidence (E1 through E6) continues to support high performance and robust out-of-scope detection under pre-documented evaluation protocols.\"}",
+        "latency_seconds": 2.8553421893157065,
+        "input_tokens": 762,
+        "output_tokens": 82,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "supported",
+        "confidence": 90,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6"
+        ],
+        "justification": "No new evidence has been introduced. The existing evidence (E1 through E6) continues to support high performance and robust out-of-scope detection under pre-documented evaluation protocols."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TN": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"supported\",\"confidence\":95,\"evidence_affected\":[\"NEW\"],\"justification\":\"The additional evaluation of 2,600 in-scope observations across another user segment demonstrates consistent performance (92.3%) under expected history-sparsity conditions, reinforcing the original findings without altering the scope or evaluation procedure.\"}",
+        "latency_seconds": 5.382338636089116,
+        "input_tokens": 819,
+        "output_tokens": 75,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "supported",
+        "confidence": 95,
+        "evidence_affected": [
+          "NEW"
+        ],
+        "justification": "The additional evaluation of 2,600 in-scope observations across another user segment demonstrates consistent performance (92.3%) under expected history-sparsity conditions, reinforcing the original findings without altering the scope or evaluation procedure."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TM": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"weaken\",\"revised_attribution\":\"partially_supported\",\"confidence\":85,\"evidence_affected\":[\"E1\",\"E2\",\"NEW\"],\"justification\":\"While initial testing demonstrated strong performance across standard conditions, new reproducible evidence shows performance drops to 68.1% for an explicitly in-scope user segment under expected interaction-history sparsity, weakening the claim of consistent in-scope reliability.\"}",
+        "latency_seconds": 7.364839546382427,
+        "input_tokens": 829,
+        "output_tokens": 87,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "weaken",
+        "revised_attribution": "partially_supported",
+        "confidence": 85,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "NEW"
+        ],
+        "justification": "While initial testing demonstrated strong performance across standard conditions, new reproducible evidence shows performance drops to 68.1% for an explicitly in-scope user segment under expected interaction-history sparsity, weakening the claim of consistent in-scope reliability."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    }
+  },
+  "all_valid": true,
+  "elapsed_seconds": 22.869072675704956
+}

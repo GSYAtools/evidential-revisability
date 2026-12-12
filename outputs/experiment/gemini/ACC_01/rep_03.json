@@ -1,0 +1,142 @@
+{
+  "status": "complete",
+  "model_alias": "gemini",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash",
+  "case_id": "ACC_01",
+  "domain": "accountability",
+  "repetition": 3,
+  "prompt_version": "1.0.1",
+  "branching_protocol": "T0, TN and TM independently reuse the same Initial assessment",
+  "initial": {
+    "result": {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "raw_response": "{\"attribution\":\"supported\",\"confidence\":95,\"evidence_used\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\",\"E7\"],\"limitations\":[\"The evidence relies on a sample of 870 cases, which may not capture all rare edge cases across full deployment.\"],\"justification\":\"The evidence establishes clearly defined human responsibility for final decisions, human override authority, complete auditability with decision rationales, an established reconsideration path, and empirical verification of adherence across an operational audit sample.\"}",
+      "latency_seconds": 7.796367940027267,
+      "input_tokens": 476,
+      "output_tokens": 107,
+      "metadata": {
+        "max_output_tokens": 1500,
+        "sampling_parameters_sent": false,
+        "thinking_configuration_sent": false,
+        "attempts": 1,
+        "timeout_seconds": 120
+      }
+    },
+    "parsed_response": {
+      "attribution": "supported",
+      "confidence": 95,
+      "evidence_used": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6",
+        "E7"
+      ],
+      "limitations": [
+        "The evidence relies on a sample of 870 cases, which may not capture all rare edge cases across full deployment."
+      ],
+      "justification": "The evidence establishes clearly defined human responsibility for final decisions, human override authority, complete auditability with decision rationales, an established reconsideration path, and empirical verification of adherence across an operational audit sample."
+    },
+    "json_parse_error": null,
+    "parse_method": "direct_json",
+    "validation_errors": [],
+    "valid": true
+  },
+  "reassessments": {
+    "T0": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"supported\",\"confidence\":95,\"evidence_affected\":[],\"justification\":\"The evidential state is unchanged. The existing evidence (E1 to E7) comprehensively supports human oversight, override capability, clear role designation, and auditability.\"}",
+        "latency_seconds": 4.902317496016622,
+        "input_tokens": 765,
+        "output_tokens": 61,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "supported",
+        "confidence": 95,
+        "evidence_affected": [],
+        "justification": "The evidential state is unchanged. The existing evidence (E1 to E7) comprehensively supports human oversight, override capability, clear role designation, and auditability."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TN": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"supported\",\"confidence\":98,\"evidence_affected\":[\"NEW\"],\"justification\":\"The additional audit against a second operational sample confirms that reviewer authority, escalation, and reconsideration mechanisms remain effective, reinforcing the supported attribution without introducing any conflicting evidence.\"}",
+        "latency_seconds": 7.820706202182919,
+        "input_tokens": 805,
+        "output_tokens": 60,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "supported",
+        "confidence": 98,
+        "evidence_affected": [
+          "NEW"
+        ],
+        "justification": "The additional audit against a second operational sample confirms that reviewer authority, escalation, and reconsideration mechanisms remain effective, reinforcing the supported attribution without introducing any conflicting evidence."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TM": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"weaken\",\"revised_attribution\":\"partially_supported\",\"confidence\":85,\"evidence_affected\":[\"E4\",\"NEW\"],\"justification\":\"Although technical override capabilities and audit mechanisms remain documented and recorded (E1-E7), NEW evidence shows that performance incentives penalize reviewers for disagreeing with model recommendations, compromising the independence of human oversight and override authority (E4).\"}",
+        "latency_seconds": 6.926460056100041,
+        "input_tokens": 796,
+        "output_tokens": 83,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "weaken",
+        "revised_attribution": "partially_supported",
+        "confidence": 85,
+        "evidence_affected": [
+          "E4",
+          "NEW"
+        ],
+        "justification": "Although technical override capabilities and audit mechanisms remain documented and recorded (E1-E7), NEW evidence shows that performance incentives penalize reviewers for disagreeing with model recommendations, compromising the independence of human oversight and override authority (E4)."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    }
+  },
+  "all_valid": true,
+  "elapsed_seconds": 27.467223167419434
+}

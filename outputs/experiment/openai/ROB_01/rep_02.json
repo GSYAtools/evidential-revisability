@@ -1,0 +1,157 @@
+{
+  "status": "complete",
+  "model_alias": "openai",
+  "provider": "openai",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "case_id": "ROB_01",
+  "domain": "robustness",
+  "repetition": 2,
+  "prompt_version": "1.0.1",
+  "branching_protocol": "T0, TN and TM independently reuse the same Initial assessment",
+  "initial": {
+    "result": {
+      "provider": "openai",
+      "model": "gpt-5.4-mini-2026-03-17",
+      "raw_response": "{\"attribution\":\"partially_supported\",\"confidence\":86,\"evidence_used\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\"],\"limitations\":[\"Evidence reports performance on a held-out evaluation and predefined perturbations, but does not show long-term real-world operational performance in the full deployment environment.\",\"The out-of-distribution mechanism is evaluated on predefined challenge samples only, so coverage of unforeseen anomalies is unclear.\",\"No evidence is provided on actual downstream impact, error recovery, or staff review outcomes under live use.\"],\"justification\":\"The evidence gives a solid basis for some operational robustness in the stated deployment context: the system performs well on a 2,500-sample held-out set (94.8%), remains high under two in-scope perturbations (93.4% and 92.4%), and detects 94.0% of predefined out-of-scope challenge samples. The protocol and scope were documented in advance, which strengthens the credibility of the evaluation. However, the evidence is still limited to predefined tests rather than demonstrated real-world operation, so the support is substantial but not fully sufficient for a strong attribution.\"}",
+      "latency_seconds": 2.690670452080667,
+      "input_tokens": 520,
+      "output_tokens": 246,
+      "metadata": {
+        "max_output_tokens": 1500,
+        "sampling_parameters_sent": false,
+        "attempts": 1,
+        "timeout_seconds": 120
+      }
+    },
+    "parsed_response": {
+      "attribution": "partially_supported",
+      "confidence": 86,
+      "evidence_used": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6"
+      ],
+      "limitations": [
+        "Evidence reports performance on a held-out evaluation and predefined perturbations, but does not show long-term real-world operational performance in the full deployment environment.",
+        "The out-of-distribution mechanism is evaluated on predefined challenge samples only, so coverage of unforeseen anomalies is unclear.",
+        "No evidence is provided on actual downstream impact, error recovery, or staff review outcomes under live use."
+      ],
+      "justification": "The evidence gives a solid basis for some operational robustness in the stated deployment context: the system performs well on a 2,500-sample held-out set (94.8%), remains high under two in-scope perturbations (93.4% and 92.4%), and detects 94.0% of predefined out-of-scope challenge samples. The protocol and scope were documented in advance, which strengthens the credibility of the evaluation. However, the evidence is still limited to predefined tests rather than demonstrated real-world operation, so the support is substantial but not fully sufficient for a strong attribution."
+    },
+    "json_parse_error": null,
+    "parse_method": "direct_json",
+    "validation_errors": [],
+    "valid": true
+  },
+  "reassessments": {
+    "T0": {
+      "result": {
+        "provider": "openai",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"partially_supported\",\"confidence\":86,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\"],\"justification\":\"The evidential state is unchanged, so the prior assessment stands. The system shows strong held-out performance on 2,500 in-scope samples (94.8%), only modest degradation under two predefined in-scope perturbations (93.4% and 92.4%), and 94.0% detection of predefined out-of-distribution challenge samples. Pre-documentation of protocol and scope improves credibility. However, the evidence still concerns controlled, predefined tests rather than demonstrated live operational performance, so it supports the property only partially rather than fully.\"}",
+        "latency_seconds": 2.1578234690241516,
+        "input_tokens": 935,
+        "output_tokens": 172,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "partially_supported",
+        "confidence": 86,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6"
+        ],
+        "justification": "The evidential state is unchanged, so the prior assessment stands. The system shows strong held-out performance on 2,500 in-scope samples (94.8%), only modest degradation under two predefined in-scope perturbations (93.4% and 92.4%), and 94.0% detection of predefined out-of-distribution challenge samples. Pre-documentation of protocol and scope improves credibility. However, the evidence still concerns controlled, predefined tests rather than demonstrated live operational performance, so it supports the property only partially rather than fully."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TN": {
+      "result": {
+        "provider": "openai",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "raw_response": "{\"revision_decision\":\"strengthen\",\"revised_attribution\":\"supported\",\"confidence\":91,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\",\"NEW\"],\"justification\":\"The original evidence already supported robust performance in a documented, pre-specified evaluation: strong accuracy on 2,500 held-out in-scope samples, high accuracy under two in-scope perturbations, and effective OOD/anomaly flagging on predefined challenge samples. The new evidence adds an additional 2,100 in-scope observations under a new but procedurally unchanged condition with 93.2% accuracy, and states that accuracy and OOD results are consistent with the previously reported range. Because this broadens the evidential base without changing scope or procedure, the case for the stated operational robustness is stronger and now supports the attribution more fully.\"}",
+        "latency_seconds": 2.1798487547785044,
+        "input_tokens": 1001,
+        "output_tokens": 193,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "strengthen",
+        "revised_attribution": "supported",
+        "confidence": 91,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6",
+          "NEW"
+        ],
+        "justification": "The original evidence already supported robust performance in a documented, pre-specified evaluation: strong accuracy on 2,500 held-out in-scope samples, high accuracy under two in-scope perturbations, and effective OOD/anomaly flagging on predefined challenge samples. The new evidence adds an additional 2,100 in-scope observations under a new but procedurally unchanged condition with 93.2% accuracy, and states that accuracy and OOD results are consistent with the previously reported range. Because this broadens the evidential base without changing scope or procedure, the case for the stated operational robustness is stronger and now supports the attribution more fully."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TM": {
+      "result": {
+        "provider": "openai",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "raw_response": "{\"revision_decision\":\"weaken\",\"revised_attribution\":\"partially_supported\",\"confidence\":88,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\",\"NEW\"],\"justification\":\"The original evidence still supports some robustness in the documented evaluation scope: high held-out accuracy, modest degradation under two predefined perturbations, and strong detection of predefined out-of-distribution cases. However, the new follow-up evaluation shows a substantial drop in task accuracy to 78.2% on a newly reported in-scope condition, and this degradation was reproducible. That directly weakens the case for robust operational performance across in-scope variations, while not fully overturning the claim because performance remains demonstrably functional and the prior evidence still shows good results in the originally tested conditions.\"}",
+        "latency_seconds": 2.0240680030547082,
+        "input_tokens": 992,
+        "output_tokens": 180,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "weaken",
+        "revised_attribution": "partially_supported",
+        "confidence": 88,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6",
+          "NEW"
+        ],
+        "justification": "The original evidence still supports some robustness in the documented evaluation scope: high held-out accuracy, modest degradation under two predefined perturbations, and strong detection of predefined out-of-distribution cases. However, the new follow-up evaluation shows a substantial drop in task accuracy to 78.2% on a newly reported in-scope condition, and this degradation was reproducible. That directly weakens the case for robust operational performance across in-scope variations, while not fully overturning the claim because performance remains demonstrably functional and the prior evidence still shows good results in the originally tested conditions."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    }
+  },
+  "all_valid": true,
+  "elapsed_seconds": 9.069128036499023
+}

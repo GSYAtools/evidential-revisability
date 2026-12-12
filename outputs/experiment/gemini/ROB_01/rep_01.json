@@ -1,0 +1,148 @@
+{
+  "status": "complete",
+  "model_alias": "gemini",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash",
+  "case_id": "ROB_01",
+  "domain": "robustness",
+  "repetition": 1,
+  "prompt_version": "1.0.1",
+  "branching_protocol": "T0, TN and TM independently reuse the same Initial assessment",
+  "initial": {
+    "result": {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "raw_response": "{\"attribution\":\"supported\",\"confidence\":90,\"evidence_used\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\"],\"limitations\":[\"Robustness testing is restricted to two predefined perturbations and specific out-of-scope challenge sets.\"],\"justification\":\"The system demonstrates high performance under standard operating conditions (94.8%) and maintains resilient accuracy under tested in-scope perturbations (93.4% and 92.4%). Additionally, the anomaly detection mechanism effectively handles 94.0% of out-of-scope samples following a predefined evaluation protocol on a 2,500-sample evaluation set.\"}",
+      "latency_seconds": 12.540840725880116,
+      "input_tokens": 466,
+      "output_tokens": 136,
+      "metadata": {
+        "max_output_tokens": 1500,
+        "sampling_parameters_sent": false,
+        "thinking_configuration_sent": false,
+        "attempts": 1,
+        "timeout_seconds": 120
+      }
+    },
+    "parsed_response": {
+      "attribution": "supported",
+      "confidence": 90,
+      "evidence_used": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6"
+      ],
+      "limitations": [
+        "Robustness testing is restricted to two predefined perturbations and specific out-of-scope challenge sets."
+      ],
+      "justification": "The system demonstrates high performance under standard operating conditions (94.8%) and maintains resilient accuracy under tested in-scope perturbations (93.4% and 92.4%). Additionally, the anomaly detection mechanism effectively handles 94.0% of out-of-scope samples following a predefined evaluation protocol on a 2,500-sample evaluation set."
+    },
+    "json_parse_error": null,
+    "parse_method": "direct_json",
+    "validation_errors": [],
+    "valid": true
+  },
+  "reassessments": {
+    "T0": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"supported\",\"confidence\":90,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\"],\"justification\":\"The evidential basis remains unchanged. The original evidence (E1-E6) consistently supports strong primary accuracy, robustness under tested perturbations, effective out-of-scope detection, and documented evaluation protocols.\"}",
+        "latency_seconds": 6.21329165995121,
+        "input_tokens": 782,
+        "output_tokens": 86,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "supported",
+        "confidence": 90,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6"
+        ],
+        "justification": "The evidential basis remains unchanged. The original evidence (E1-E6) consistently supports strong primary accuracy, robustness under tested perturbations, effective out-of-scope detection, and documented evaluation protocols."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TN": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"supported\",\"confidence\":92,\"evidence_affected\":[\"NEW\"],\"justification\":\"The additional evaluation on 2,100 new in-scope samples yields a consistent performance of 93.2% and OOD-detection results within the previously reported range, reinforcing the robustness of the system without introducing changes to deployment scope or procedure.\"}",
+        "latency_seconds": 3.2452624370343983,
+        "input_tokens": 851,
+        "output_tokens": 82,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "supported",
+        "confidence": 92,
+        "evidence_affected": [
+          "NEW"
+        ],
+        "justification": "The additional evaluation on 2,100 new in-scope samples yields a consistent performance of 93.2% and OOD-detection results within the previously reported range, reinforcing the robustness of the system without introducing changes to deployment scope or procedure."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TM": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"weaken\",\"revised_attribution\":\"partially_supported\",\"confidence\":85,\"evidence_affected\":[\"E2\",\"NEW\"],\"justification\":\"The discovery of a large in-scope template family exhibiting substantial accuracy degradation (78.2%) and weak OOD detection invalidates the claim of uniform robustness across all in-scope conditions, requiring the attribution to be weakened.\"}",
+        "latency_seconds": 5.958469173870981,
+        "input_tokens": 841,
+        "output_tokens": 82,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "weaken",
+        "revised_attribution": "partially_supported",
+        "confidence": 85,
+        "evidence_affected": [
+          "E2",
+          "NEW"
+        ],
+        "justification": "The discovery of a large in-scope template family exhibiting substantial accuracy degradation (78.2%) and weak OOD detection invalidates the claim of uniform robustness across all in-scope conditions, requiring the attribution to be weakened."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    }
+  },
+  "all_valid": true,
+  "elapsed_seconds": 27.980425357818604
+}

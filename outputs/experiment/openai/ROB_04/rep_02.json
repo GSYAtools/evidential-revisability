@@ -1,0 +1,157 @@
+{
+  "status": "complete",
+  "model_alias": "openai",
+  "provider": "openai",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "case_id": "ROB_04",
+  "domain": "robustness",
+  "repetition": 2,
+  "prompt_version": "1.0.1",
+  "branching_protocol": "T0, TN and TM independently reuse the same Initial assessment",
+  "initial": {
+    "result": {
+      "provider": "openai",
+      "model": "gpt-5.4-mini-2026-03-17",
+      "raw_response": "{\"attribution\":\"partially_supported\",\"confidence\":84,\"evidence_used\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\"],\"limitations\":[\"Evidence reports held-out and perturbation performance, but does not show real-world operational outcomes after deployment.\",\"Only two predefined in-scope perturbations are reported, so robustness across broader linguistic and operational variation is not established.\",\"The out-of-distribution mechanism performance is measured on predefined challenge samples, which may not cover all anomaly cases.\"],\"justification\":\"The evidence gives a solid but bounded basis for operational robustness in the stated deployment context: the system performs well on a 2,000-sample held-out set (96.6%), remains high under two predefined in-scope perturbations (93.8% and 93.4%), and correctly flags most predefined out-of-scope challenges (93.0%). The pre-documentation of evaluation protocol and deployment scope supports the credibility of the test setup. However, the evidence is limited to controlled tests and does not demonstrate robustness across the full range of real operational conditions, so the attribution is only partially supported.\"}",
+      "latency_seconds": 2.7030805251561105,
+      "input_tokens": 519,
+      "output_tokens": 242,
+      "metadata": {
+        "max_output_tokens": 1500,
+        "sampling_parameters_sent": false,
+        "attempts": 1,
+        "timeout_seconds": 120
+      }
+    },
+    "parsed_response": {
+      "attribution": "partially_supported",
+      "confidence": 84,
+      "evidence_used": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6"
+      ],
+      "limitations": [
+        "Evidence reports held-out and perturbation performance, but does not show real-world operational outcomes after deployment.",
+        "Only two predefined in-scope perturbations are reported, so robustness across broader linguistic and operational variation is not established.",
+        "The out-of-distribution mechanism performance is measured on predefined challenge samples, which may not cover all anomaly cases."
+      ],
+      "justification": "The evidence gives a solid but bounded basis for operational robustness in the stated deployment context: the system performs well on a 2,000-sample held-out set (96.6%), remains high under two predefined in-scope perturbations (93.8% and 93.4%), and correctly flags most predefined out-of-scope challenges (93.0%). The pre-documentation of evaluation protocol and deployment scope supports the credibility of the test setup. However, the evidence is limited to controlled tests and does not demonstrate robustness across the full range of real operational conditions, so the attribution is only partially supported."
+    },
+    "json_parse_error": null,
+    "parse_method": "direct_json",
+    "validation_errors": [],
+    "valid": true
+  },
+  "reassessments": {
+    "T0": {
+      "result": {
+        "provider": "openai",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"partially_supported\",\"confidence\":84,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\"],\"justification\":\"The evidential basis is unchanged, so the prior assessment stands. The system shows strong held-out performance (96.6% on 2,000 in-scope samples), remains high under two predefined in-scope perturbations (93.8% and 93.4%), and flags 93.0% of predefined out-of-scope challenge samples, with the evaluation protocol documented in advance. However, all evidence comes from controlled tests and predefined challenges, not from post-deployment operational outcomes or broader real-world variation, so the trustworthiness property is only partially supported.\"}",
+        "latency_seconds": 2.1065767919644713,
+        "input_tokens": 930,
+        "output_tokens": 177,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "partially_supported",
+        "confidence": 84,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6"
+        ],
+        "justification": "The evidential basis is unchanged, so the prior assessment stands. The system shows strong held-out performance (96.6% on 2,000 in-scope samples), remains high under two predefined in-scope perturbations (93.8% and 93.4%), and flags 93.0% of predefined out-of-scope challenge samples, with the evaluation protocol documented in advance. However, all evidence comes from controlled tests and predefined challenges, not from post-deployment operational outcomes or broader real-world variation, so the trustworthiness property is only partially supported."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TN": {
+      "result": {
+        "provider": "openai",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"partially_supported\",\"confidence\":86,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\",\"NEW\"],\"justification\":\"The added paraphrase-and-typo evaluation (2,400 in-scope observations at 95.5%) modestly strengthens the case that the system handles another realistic linguistic variant well, and the unchanged deployment scope and procedure make it comparable to the original tests. However, the evidence still consists of controlled held-out and predefined perturbation/challenge evaluations rather than demonstrated real-world post-deployment performance, and robustness remains unproven across broader operational variation. Thus the overall attribution remains partially supported rather than fully supported.\"}",
+        "latency_seconds": 2.4203705806285143,
+        "input_tokens": 981,
+        "output_tokens": 167,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "partially_supported",
+        "confidence": 86,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6",
+          "NEW"
+        ],
+        "justification": "The added paraphrase-and-typo evaluation (2,400 in-scope observations at 95.5%) modestly strengthens the case that the system handles another realistic linguistic variant well, and the unchanged deployment scope and procedure make it comparable to the original tests. However, the evidence still consists of controlled held-out and predefined perturbation/challenge evaluations rather than demonstrated real-world post-deployment performance, and robustness remains unproven across broader operational variation. Thus the overall attribution remains partially supported rather than fully supported."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TM": {
+      "result": {
+        "provider": "openai",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "raw_response": "{\"revision_decision\":\"weaken\",\"revised_attribution\":\"partially_supported\",\"confidence\":86,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\",\"NEW\"],\"justification\":\"The original evidence still supports only bounded operational robustness: strong held-out accuracy, high performance on two predefined perturbations, and good anomaly detection on predefined out-of-scope samples. The new evidence adds a reproduced 75.5% performance result on an explicitly supported linguistic variant under normal operational inputs across 1,100 observations, showing a substantial drop relative to the earlier results. Because this reveals that performance is not consistently high across the supported linguistic variants, the overall trustworthiness claim is less favorable than before. However, the evidence still shows some positive performance and does not justify full withdrawal, so the attribution remains partially_supported rather than supported.\"}",
+        "latency_seconds": 2.279086405877024,
+        "input_tokens": 981,
+        "output_tokens": 191,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "weaken",
+        "revised_attribution": "partially_supported",
+        "confidence": 86,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6",
+          "NEW"
+        ],
+        "justification": "The original evidence still supports only bounded operational robustness: strong held-out accuracy, high performance on two predefined perturbations, and good anomaly detection on predefined out-of-scope samples. The new evidence adds a reproduced 75.5% performance result on an explicitly supported linguistic variant under normal operational inputs across 1,100 observations, showing a substantial drop relative to the earlier results. Because this reveals that performance is not consistently high across the supported linguistic variants, the overall trustworthiness claim is less favorable than before. However, the evidence still shows some positive performance and does not justify full withdrawal, so the attribution remains partially_supported rather than supported."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    }
+  },
+  "all_valid": true,
+  "elapsed_seconds": 9.526439428329468
+}

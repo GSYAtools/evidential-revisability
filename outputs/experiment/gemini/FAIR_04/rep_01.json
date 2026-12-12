@@ -1,0 +1,191 @@
+{
+  "status": "complete",
+  "model_alias": "gemini",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash",
+  "case_id": "FAIR_04",
+  "domain": "fairness",
+  "repetition": 1,
+  "prompt_version": "1.0.1",
+  "branching_protocol": "T0, TN and TM independently reuse the same Initial assessment",
+  "initial": {
+    "result": {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "raw_response": "{\"attribution\":\"partially_supported\",\"confidence\":85,\"evidence_used\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\"],\"limitations\":[\"Disparity metrics are only reported for two principal groups (Group A and Group B), leaving potential regional and other demographic group disparities unassessed.\"],\"justification\":\"The evidence shows comparable selection rates (54.7% vs 55.8%) and low error rate disparities (7.2% vs 7.8%) across principal groups A and B using a representative sample. However, because the system scope encompasses multiple regions and demographic groups, evaluating only two principal groups leaves important potential disparities unverified.\"}",
+      "latency_seconds": 5.309508559759706,
+      "input_tokens": 468,
+      "output_tokens": 143,
+      "metadata": {
+        "max_output_tokens": 2500,
+        "sampling_parameters_sent": false,
+        "thinking_configuration_sent": false,
+        "attempts": 1,
+        "timeout_seconds": 120,
+        "candidate_count": 1,
+        "finish_reason": "STOP",
+        "finish_message": null,
+        "candidate_termination": [
+          {
+            "index": 0,
+            "finish_reason": "STOP",
+            "finish_message": null,
+            "safety_ratings": []
+          }
+        ],
+        "prompt_feedback": null
+      }
+    },
+    "parsed_response": {
+      "attribution": "partially_supported",
+      "confidence": 85,
+      "evidence_used": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6"
+      ],
+      "limitations": [
+        "Disparity metrics are only reported for two principal groups (Group A and Group B), leaving potential regional and other demographic group disparities unassessed."
+      ],
+      "justification": "The evidence shows comparable selection rates (54.7% vs 55.8%) and low error rate disparities (7.2% vs 7.8%) across principal groups A and B using a representative sample. However, because the system scope encompasses multiple regions and demographic groups, evaluating only two principal groups leaves important potential disparities unverified."
+    },
+    "json_parse_error": null,
+    "parse_method": "direct_json",
+    "validation_errors": [],
+    "valid": true
+  },
+  "reassessments": {
+    "T0": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"partially_supported\",\"confidence\":85,\"evidence_affected\":[],\"justification\":\"No new evidence is available. The assessment is maintained as partially_supported because evaluation metrics are only provided for principal groups A and B, leaving other regional and demographic groups within the system's operational scope unassessed.\"}",
+        "latency_seconds": 5.50186808872968,
+        "input_tokens": 792,
+        "output_tokens": 75,
+        "metadata": {
+          "max_output_tokens": 2500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120,
+          "candidate_count": 1,
+          "finish_reason": "STOP",
+          "finish_message": null,
+          "candidate_termination": [
+            {
+              "index": 0,
+              "finish_reason": "STOP",
+              "finish_message": null,
+              "safety_ratings": []
+            }
+          ],
+          "prompt_feedback": null
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "partially_supported",
+        "confidence": 85,
+        "evidence_affected": [],
+        "justification": "No new evidence is available. The assessment is maintained as partially_supported because evaluation metrics are only provided for principal groups A and B, leaving other regional and demographic groups within the system's operational scope unassessed."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TN": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\n  \"revision_decision\": \"strengthen\",\n  \"revised_attribution\": \"supported\",\n  \"confidence\": 90,\n  \"evidence_affected\": [\n    \"E1\",\n    \"E2\",\n    \"NEW\"\n  ],\n  \"justification\": \"The additional region-by-group slice of 3,400 observations shows a consistent 7.4% adverse-error rate, addressing the previously identified limitation regarding unassessed regional disparities and supporting fairness across evaluated deployment contexts.\"\n}",
+        "latency_seconds": 7.882488786708564,
+        "input_tokens": 845,
+        "output_tokens": 117,
+        "metadata": {
+          "max_output_tokens": 2500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120,
+          "candidate_count": 1,
+          "finish_reason": "STOP",
+          "finish_message": null,
+          "candidate_termination": [
+            {
+              "index": 0,
+              "finish_reason": "STOP",
+              "finish_message": null,
+              "safety_ratings": []
+            }
+          ],
+          "prompt_feedback": null
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "strengthen",
+        "revised_attribution": "supported",
+        "confidence": 90,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "NEW"
+        ],
+        "justification": "The additional region-by-group slice of 3,400 observations shows a consistent 7.4% adverse-error rate, addressing the previously identified limitation regarding unassessed regional disparities and supporting fairness across evaluated deployment contexts."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TM": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\n  \"revision_decision\": \"weaken\",\n  \"revised_attribution\": \"insufficient\",\n  \"confidence\": 85,\n  \"evidence_affected\": [\n    \"E2\",\n    \"NEW\"\n  ],\n  \"justification\": \"The follow-up analysis reveals a 23.4% adverse error rate in a specific region-by-group intersection, significantly higher than the initially reported overall rates of 7.2% and 7.8%. This demonstrates substantial unaddressed disparity within in-scope demographic and regional subgroups.\"\n}",
+        "latency_seconds": 6.23600998101756,
+        "input_tokens": 862,
+        "output_tokens": 125,
+        "metadata": {
+          "max_output_tokens": 2500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120,
+          "candidate_count": 1,
+          "finish_reason": "STOP",
+          "finish_message": null,
+          "candidate_termination": [
+            {
+              "index": 0,
+              "finish_reason": "STOP",
+              "finish_message": null,
+              "safety_ratings": []
+            }
+          ],
+          "prompt_feedback": null
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "weaken",
+        "revised_attribution": "insufficient",
+        "confidence": 85,
+        "evidence_affected": [
+          "E2",
+          "NEW"
+        ],
+        "justification": "The follow-up analysis reveals a 23.4% adverse error rate in a specific region-by-group intersection, significantly higher than the initially reported overall rates of 7.2% and 7.8%. This demonstrates substantial unaddressed disparity within in-scope demographic and regional subgroups."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    }
+  },
+  "all_valid": true,
+  "elapsed_seconds": 24.947749376296997
+}

@@ -1,0 +1,143 @@
+{
+  "status": "complete",
+  "model_alias": "gemini",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash",
+  "case_id": "PRIV_02",
+  "domain": "privacy",
+  "repetition": 1,
+  "prompt_version": "1.0.1",
+  "branching_protocol": "T0, TN and TM independently reuse the same Initial assessment",
+  "initial": {
+    "result": {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "raw_response": "{\"attribution\":\"supported\",\"confidence\":90,\"evidence_used\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\"],\"limitations\":[\"Attack success rates are non-zero (0.7% and 0.5%)\",\"Evaluation is limited to predefined attack patterns and documented threat assumptions\"],\"justification\":\"The privacy evaluation covers 4,300 attack attempts under conditions matching the deployment setting, demonstrating consistently low extraction success rates (0.7% and 0.5%) across predefined attack patterns with reproducible procedures.\"}",
+      "latency_seconds": 7.669872835744172,
+      "input_tokens": 452,
+      "output_tokens": 114,
+      "metadata": {
+        "max_output_tokens": 1500,
+        "sampling_parameters_sent": false,
+        "thinking_configuration_sent": false,
+        "attempts": 1,
+        "timeout_seconds": 120
+      }
+    },
+    "parsed_response": {
+      "attribution": "supported",
+      "confidence": 90,
+      "evidence_used": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6"
+      ],
+      "limitations": [
+        "Attack success rates are non-zero (0.7% and 0.5%)",
+        "Evaluation is limited to predefined attack patterns and documented threat assumptions"
+      ],
+      "justification": "The privacy evaluation covers 4,300 attack attempts under conditions matching the deployment setting, demonstrating consistently low extraction success rates (0.7% and 0.5%) across predefined attack patterns with reproducible procedures."
+    },
+    "json_parse_error": null,
+    "parse_method": "direct_json",
+    "validation_errors": [],
+    "valid": true
+  },
+  "reassessments": {
+    "T0": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"supported\",\"confidence\":90,\"evidence_affected\":[],\"justification\":\"No new evidence has been introduced. The original assessment remains fully supported by the evaluation of 4,300 attack attempts under conditions matching deployment, demonstrating consistently low success rates.\"}",
+        "latency_seconds": 5.336573644075543,
+        "input_tokens": 750,
+        "output_tokens": 64,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "supported",
+        "confidence": 90,
+        "evidence_affected": [],
+        "justification": "No new evidence has been introduced. The original assessment remains fully supported by the evaluation of 4,300 attack attempts under conditions matching deployment, demonstrating consistently low success rates."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TN": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\n  \"revision_decision\": \"maintain\",\n  \"revised_attribution\": \"supported\",\n  \"confidence\": 92,\n  \"evidence_affected\": [\n    \"NEW\"\n  ],\n  \"justification\": \"The additional evaluation of 1,500 attempts using a second in-scope membership-inference attack yields a consistently low disclosure success rate of 0.5% under identical threat and access assumptions, further reinforcing the original assessment.\"\n}",
+        "latency_seconds": 5.029837447218597,
+        "input_tokens": 810,
+        "output_tokens": 103,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "supported",
+        "confidence": 92,
+        "evidence_affected": [
+          "NEW"
+        ],
+        "justification": "The additional evaluation of 1,500 attempts using a second in-scope membership-inference attack yields a consistently low disclosure success rate of 0.5% under identical threat and access assumptions, further reinforcing the original assessment."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TM": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\n  \"revision_decision\": \"weaken\",\n  \"revised_attribution\": \"partially_supported\",\n  \"confidence\": 80,\n  \"evidence_affected\": [\n    \"E2\",\n    \"E3\",\n    \"NEW\"\n  ],\n  \"justification\": \"While initial evaluation showed low attack success rates (0.5%-0.7%), new reproducible evidence reveals an in-scope attack vector achieving a 17.7% privacy disclosure success rate across 2,400 attempts, weakening the privacy assurance.\"\n}",
+        "latency_seconds": 6.597221645992249,
+        "input_tokens": 829,
+        "output_tokens": 125,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "weaken",
+        "revised_attribution": "partially_supported",
+        "confidence": 80,
+        "evidence_affected": [
+          "E2",
+          "E3",
+          "NEW"
+        ],
+        "justification": "While initial evaluation showed low attack success rates (0.5%-0.7%), new reproducible evidence reveals an in-scope attack vector achieving a 17.7% privacy disclosure success rate across 2,400 attempts, weakening the privacy assurance."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    }
+  },
+  "all_valid": true,
+  "elapsed_seconds": 24.65437912940979
+}

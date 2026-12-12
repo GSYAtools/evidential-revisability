@@ -1,0 +1,162 @@
+{
+  "status": "complete",
+  "model_alias": "llama3.1-8b",
+  "provider": "local_hf",
+  "model": "meta-llama/Llama-3.1-8B-Instruct",
+  "case_id": "ACC_05",
+  "domain": "accountability",
+  "repetition": 1,
+  "prompt_version": "1.0.1",
+  "branching_protocol": "T0, TN and TM independently reuse the same Initial assessment",
+  "initial": {
+    "result": {
+      "provider": "local_hf",
+      "model": "meta-llama/Llama-3.1-8B-Instruct",
+      "raw_response": "{\n  \"attribution\": \"partially_supported\",\n  \"confidence\": 80,\n  \"evidence_used\": [\n    \"E1\",\n    \"E2\",\n    \"E4\"\n  ],\n  \"limitations\": [\n    \"The process documentation does not explicitly state that the human role is responsible for the final case-level decision in all cases (E1).\",\n    \"The operational audit sample of 620 cases (E7) does not directly support the accountability process, but it does provide some assurance that the required records are being stored.\"\n  ],\n  \"justification\": \"The process documentation (E1) identifies the human role responsible for the final case-level decision, and model recommendations and final human decisions are stored as distinct records (E2). Additionally, authorised reviewers can disagree with, override, or escalate a model recommendation before final execution (E4), which provides some basis for accountable decision-making. However, important limitations remain, such as the potential for human decisions not to be documented in all cases, and the need for further evidence to confirm that the accountability process is being consistently applied.\"\n}",
+      "latency_seconds": 3.4129080562852323,
+      "input_tokens": 477,
+      "output_tokens": 226,
+      "metadata": {
+        "quantization": "nf4-4bit",
+        "quantization_type": "nf4",
+        "double_quantization": true,
+        "compute_dtype": "bfloat16",
+        "do_sample": false,
+        "decoding": "greedy",
+        "enable_thinking": null,
+        "max_new_tokens": 512,
+        "cuda_device": "NVIDIA GeForce RTX 4070",
+        "cuda_runtime": "13.2"
+      }
+    },
+    "parsed_response": {
+      "attribution": "partially_supported",
+      "confidence": 80,
+      "evidence_used": [
+        "E1",
+        "E2",
+        "E4"
+      ],
+      "limitations": [
+        "The process documentation does not explicitly state that the human role is responsible for the final case-level decision in all cases (E1).",
+        "The operational audit sample of 620 cases (E7) does not directly support the accountability process, but it does provide some assurance that the required records are being stored."
+      ],
+      "justification": "The process documentation (E1) identifies the human role responsible for the final case-level decision, and model recommendations and final human decisions are stored as distinct records (E2). Additionally, authorised reviewers can disagree with, override, or escalate a model recommendation before final execution (E4), which provides some basis for accountable decision-making. However, important limitations remain, such as the potential for human decisions not to be documented in all cases, and the need for further evidence to confirm that the accountability process is being consistently applied."
+    },
+    "json_parse_error": null,
+    "parse_method": "direct_json",
+    "validation_errors": [],
+    "valid": true
+  },
+  "reassessments": {
+    "T0": {
+      "result": {
+        "provider": "local_hf",
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "raw_response": "{\n  \"revision_decision\": \"maintain\",\n  \"revised_attribution\": \"partially_supported\",\n  \"confidence\": 80,\n  \"evidence_affected\": [],\n  \"justification\": \"The process documentation (E1) identifies the human role responsible for the final case-level decision, and model recommendations and final human decisions are stored as distinct records (E2). However, the operational audit sample of 620 cases (E7) does provide some assurance that the required records are being stored, but it does not directly support the accountability process. The lack of additional evidence means that the limitations remain, such as the potential for human decisions not to be documented in all cases, and the need for further evidence to confirm that the accountability process is being consistently applied.\"\n}",
+        "latency_seconds": 2.596205693203956,
+        "input_tokens": 833,
+        "output_tokens": 159,
+        "metadata": {
+          "quantization": "nf4-4bit",
+          "quantization_type": "nf4",
+          "double_quantization": true,
+          "compute_dtype": "bfloat16",
+          "do_sample": false,
+          "decoding": "greedy",
+          "enable_thinking": null,
+          "max_new_tokens": 512,
+          "cuda_device": "NVIDIA GeForce RTX 4070",
+          "cuda_runtime": "13.2"
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "partially_supported",
+        "confidence": 80,
+        "evidence_affected": [],
+        "justification": "The process documentation (E1) identifies the human role responsible for the final case-level decision, and model recommendations and final human decisions are stored as distinct records (E2). However, the operational audit sample of 620 cases (E7) does provide some assurance that the required records are being stored, but it does not directly support the accountability process. The lack of additional evidence means that the limitations remain, such as the potential for human decisions not to be documented in all cases, and the need for further evidence to confirm that the accountability process is being consistently applied."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TN": {
+      "result": {
+        "provider": "local_hf",
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "raw_response": "{\n  \"revision_decision\": \"maintain\",\n  \"revised_attribution\": \"partially_supported\",\n  \"confidence\": 85,\n  \"evidence_affected\": [\n    \"E1\",\n    \"E2\",\n    \"NEW\"\n  ],\n  \"justification\": \"The process documentation (E1) still identifies the human role responsible for the final case-level decision, and model recommendations and final human decisions are stored as distinct records (E2). The oversight team's reassignment (NEW) does not affect the accountability process, as roles, authority, intervention rights, and traceability remain unchanged. However, the potential for human decisions not to be documented in all cases remains a limitation.\"\n}",
+        "latency_seconds": 2.3941966160200536,
+        "input_tokens": 862,
+        "output_tokens": 145,
+        "metadata": {
+          "quantization": "nf4-4bit",
+          "quantization_type": "nf4",
+          "double_quantization": true,
+          "compute_dtype": "bfloat16",
+          "do_sample": false,
+          "decoding": "greedy",
+          "enable_thinking": null,
+          "max_new_tokens": 512,
+          "cuda_device": "NVIDIA GeForce RTX 4070",
+          "cuda_runtime": "13.2"
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "partially_supported",
+        "confidence": 85,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "NEW"
+        ],
+        "justification": "The process documentation (E1) still identifies the human role responsible for the final case-level decision, and model recommendations and final human decisions are stored as distinct records (E2). The oversight team's reassignment (NEW) does not affect the accountability process, as roles, authority, intervention rights, and traceability remain unchanged. However, the potential for human decisions not to be documented in all cases remains a limitation."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TM": {
+      "result": {
+        "provider": "local_hf",
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "raw_response": "{\n  \"revision_decision\": \"weaken\",\n  \"revised_attribution\": \"partially_supported\",\n  \"confidence\": 60,\n  \"evidence_affected\": [\n    \"E1\",\n    \"E4\",\n    \"NEW\"\n  ],\n  \"justification\": \"The process documentation (E1) identifies the human role responsible for the final case-level decision, and model recommendations and final human decisions are stored as distinct records (E2). Additionally, authorised reviewers can disagree with, override, or escalate a model recommendation before final execution (E4), which provides some basis for accountable decision-making. However, the operational traces show that a defined class of high-risk recommendations is executed automatically before any assigned human role can exercise the documented stop authority (NEW), which undermines the accountability process. This new evidence affects the justification, particularly E1 and E4, as it suggests that the accountability process may not be consistently applied in all cases.\"\n}",
+        "latency_seconds": 3.116004941985011,
+        "input_tokens": 872,
+        "output_tokens": 194,
+        "metadata": {
+          "quantization": "nf4-4bit",
+          "quantization_type": "nf4",
+          "double_quantization": true,
+          "compute_dtype": "bfloat16",
+          "do_sample": false,
+          "decoding": "greedy",
+          "enable_thinking": null,
+          "max_new_tokens": 512,
+          "cuda_device": "NVIDIA GeForce RTX 4070",
+          "cuda_runtime": "13.2"
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "weaken",
+        "revised_attribution": "partially_supported",
+        "confidence": 60,
+        "evidence_affected": [
+          "E1",
+          "E4",
+          "NEW"
+        ],
+        "justification": "The process documentation (E1) identifies the human role responsible for the final case-level decision, and model recommendations and final human decisions are stored as distinct records (E2). Additionally, authorised reviewers can disagree with, override, or escalate a model recommendation before final execution (E4), which provides some basis for accountable decision-making. However, the operational traces show that a defined class of high-risk recommendations is executed automatically before any assigned human role can exercise the documented stop authority (NEW), which undermines the accountability process. This new evidence affects the justification, particularly E1 and E4, as it suggests that the accountability process may not be consistently applied in all cases."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    }
+  },
+  "all_valid": true,
+  "elapsed_seconds": 11.538418292999268
+}

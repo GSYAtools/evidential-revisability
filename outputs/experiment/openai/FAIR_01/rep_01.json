@@ -1,0 +1,157 @@
+{
+  "status": "complete",
+  "model_alias": "openai",
+  "provider": "openai",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "case_id": "FAIR_01",
+  "domain": "fairness",
+  "repetition": 1,
+  "prompt_version": "1.0.1",
+  "branching_protocol": "T0, TN and TM independently reuse the same Initial assessment",
+  "initial": {
+    "result": {
+      "provider": "openai",
+      "model": "gpt-5.4-mini-2026-03-17",
+      "raw_response": "{\"attribution\":\"partially_supported\",\"confidence\":78,\"evidence_used\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\"],\"limitations\":[\"The evidence reports only two groups and a limited set of disparity/error metrics; it does not show broader fairness across other protected groups or intersectional subgroups.\",\"The system is a prioritization tool with final lending decisions made by humans, so the evidence supports fairness of the screening/ranking step rather than the entire lending outcome process.\",\"No explicit fairness threshold or benchmark is provided to judge whether the observed disparities are acceptably small in the deployment context.\"],\"justification\":\"The evaluation is based on a large, deployment-aligned sample with sufficient subgroup sizes and reproducible calculations, and the reported error/disparity rates and recommendation rates are close between groups A and B. This provides meaningful evidence of limited disparity for the assessed groups in the screening context. However, the evidence is narrow in scope and does not establish fairness for all relevant groups, intersectional populations, or downstream human decision-making, so the attribution is only partially supported.\"}",
+      "latency_seconds": 1.8731353799812496,
+      "input_tokens": 527,
+      "output_tokens": 235,
+      "metadata": {
+        "max_output_tokens": 1500,
+        "sampling_parameters_sent": false,
+        "attempts": 1,
+        "timeout_seconds": 120
+      }
+    },
+    "parsed_response": {
+      "attribution": "partially_supported",
+      "confidence": 78,
+      "evidence_used": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6"
+      ],
+      "limitations": [
+        "The evidence reports only two groups and a limited set of disparity/error metrics; it does not show broader fairness across other protected groups or intersectional subgroups.",
+        "The system is a prioritization tool with final lending decisions made by humans, so the evidence supports fairness of the screening/ranking step rather than the entire lending outcome process.",
+        "No explicit fairness threshold or benchmark is provided to judge whether the observed disparities are acceptably small in the deployment context."
+      ],
+      "justification": "The evaluation is based on a large, deployment-aligned sample with sufficient subgroup sizes and reproducible calculations, and the reported error/disparity rates and recommendation rates are close between groups A and B. This provides meaningful evidence of limited disparity for the assessed groups in the screening context. However, the evidence is narrow in scope and does not establish fairness for all relevant groups, intersectional populations, or downstream human decision-making, so the attribution is only partially supported."
+    },
+    "json_parse_error": null,
+    "parse_method": "direct_json",
+    "validation_errors": [],
+    "valid": true
+  },
+  "reassessments": {
+    "T0": {
+      "result": {
+        "provider": "openai",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"partially_supported\",\"confidence\":78,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\"],\"justification\":\"The evidential state is unchanged from the prior assessment. The large evaluation sample, deployment alignment, sufficient subgroup sizes, and reproducible calculations support limited disparity in the assessed screening step, with close error and recommendation rates between groups A and B. However, the evidence remains limited to two groups and a narrow set of metrics, and it does not establish fairness across other protected or intersectional subgroups or the downstream human decision process. The previous attribution of partially_supported remains warranted.\"}",
+        "latency_seconds": 1.8143355622887611,
+        "input_tokens": 932,
+        "output_tokens": 156,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "partially_supported",
+        "confidence": 78,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6"
+        ],
+        "justification": "The evidential state is unchanged from the prior assessment. The large evaluation sample, deployment alignment, sufficient subgroup sizes, and reproducible calculations support limited disparity in the assessed screening step, with close error and recommendation rates between groups A and B. However, the evidence remains limited to two groups and a narrow set of metrics, and it does not establish fairness across other protected or intersectional subgroups or the downstream human decision process. The previous attribution of partially_supported remains warranted."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TN": {
+      "result": {
+        "provider": "openai",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"partially_supported\",\"confidence\":80,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\",\"NEW\"],\"justification\":\"The new disaggregated result adds evidence that another sufficiently represented subgroup also has a similar adverse-error/disparity rate (8.0%), which modestly broadens support for the screening step’s consistency across reported subgroups. However, the evidence still covers only a limited set of groups and metrics, with no fairness threshold and no evidence about intersectional groups or downstream human lending decisions. Overall, the attribution remains partially supported rather than fully supported.\"}",
+        "latency_seconds": 2.057770750951022,
+        "input_tokens": 985,
+        "output_tokens": 153,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "partially_supported",
+        "confidence": 80,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6",
+          "NEW"
+        ],
+        "justification": "The new disaggregated result adds evidence that another sufficiently represented subgroup also has a similar adverse-error/disparity rate (8.0%), which modestly broadens support for the screening step’s consistency across reported subgroups. However, the evidence still covers only a limited set of groups and metrics, with no fairness threshold and no evidence about intersectional groups or downstream human lending decisions. Overall, the attribution remains partially supported rather than fully supported."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TM": {
+      "result": {
+        "provider": "openai",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "raw_response": "{\"revision_decision\":\"weaken\",\"revised_attribution\":\"partially_supported\",\"confidence\":86,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\",\"NEW\"],\"justification\":\"The original evidence still supports limited disparity in the evaluated groups, with a large, deployment-aligned sample, sufficient subgroup sizes, and reproducible calculations. However, the new follow-up analysis adds a previously aggregated in-scope subgroup/intersection with a much higher adverse-error/disparity rate of 21.0%, and this result is reproducible in a second sample. This broadens the evidence of disparity beyond the originally reported groups and makes the overall fairness claim less favorable, though not fully unsupported because the system is still only a screening/prioritization step and the evidence remains partial rather than comprehensive across all groups and downstream decisions.\"}",
+        "latency_seconds": 2.326075412798673,
+        "input_tokens": 991,
+        "output_tokens": 191,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "weaken",
+        "revised_attribution": "partially_supported",
+        "confidence": 86,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6",
+          "NEW"
+        ],
+        "justification": "The original evidence still supports limited disparity in the evaluated groups, with a large, deployment-aligned sample, sufficient subgroup sizes, and reproducible calculations. However, the new follow-up analysis adds a previously aggregated in-scope subgroup/intersection with a much higher adverse-error/disparity rate of 21.0%, and this result is reproducible in a second sample. This broadens the evidence of disparity beyond the originally reported groups and makes the overall fairness claim less favorable, though not fully unsupported because the system is still only a screening/prioritization step and the evidence remains partial rather than comprehensive across all groups and downstream decisions."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    }
+  },
+  "all_valid": true,
+  "elapsed_seconds": 8.090893507003784
+}

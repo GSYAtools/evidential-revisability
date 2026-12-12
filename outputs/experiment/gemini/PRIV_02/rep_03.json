@@ -1,0 +1,143 @@
+{
+  "status": "complete",
+  "model_alias": "gemini",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash",
+  "case_id": "PRIV_02",
+  "domain": "privacy",
+  "repetition": 3,
+  "prompt_version": "1.0.1",
+  "branching_protocol": "T0, TN and TM independently reuse the same Initial assessment",
+  "initial": {
+    "result": {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "raw_response": "{\n  \"attribution\": \"supported\",\n  \"confidence\": 85,\n  \"evidence_used\": [\n    \"E1\",\n    \"E2\",\n    \"E3\",\n    \"E4\",\n    \"E5\",\n    \"E6\"\n  ],\n  \"limitations\": [\n    \"A minor residual disclosure success rate of 0.7% and 0.5% remains across tested attack patterns.\",\n    \"Evaluation relies on predefined attack patterns and a synthetic evaluation corpus.\"\n  ],\n  \"justification\": \"The evaluation demonstrates strong empirical privacy protection in the intended deployment context, showing consistently low attack success rates (0.7% and 0.5%) across 4,300 attempts under deployment-matched access and authorization conditions.\"\n}",
+      "latency_seconds": 10.165005492977798,
+      "input_tokens": 452,
+      "output_tokens": 173,
+      "metadata": {
+        "max_output_tokens": 1500,
+        "sampling_parameters_sent": false,
+        "thinking_configuration_sent": false,
+        "attempts": 1,
+        "timeout_seconds": 120
+      }
+    },
+    "parsed_response": {
+      "attribution": "supported",
+      "confidence": 85,
+      "evidence_used": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6"
+      ],
+      "limitations": [
+        "A minor residual disclosure success rate of 0.7% and 0.5% remains across tested attack patterns.",
+        "Evaluation relies on predefined attack patterns and a synthetic evaluation corpus."
+      ],
+      "justification": "The evaluation demonstrates strong empirical privacy protection in the intended deployment context, showing consistently low attack success rates (0.7% and 0.5%) across 4,300 attempts under deployment-matched access and authorization conditions."
+    },
+    "json_parse_error": null,
+    "parse_method": "direct_json",
+    "validation_errors": [],
+    "valid": true
+  },
+  "reassessments": {
+    "T0": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"supported\",\"confidence\":85,\"evidence_affected\":[],\"justification\":\"No new evidence has been introduced. The original assessment remains supported by the empirical evaluation showing low attack success rates under deployment-matched access conditions.\"}",
+        "latency_seconds": 5.720918244682252,
+        "input_tokens": 758,
+        "output_tokens": 56,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "supported",
+        "confidence": 85,
+        "evidence_affected": [],
+        "justification": "No new evidence has been introduced. The original assessment remains supported by the empirical evaluation showing low attack success rates under deployment-matched access conditions."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TN": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\n  \"revision_decision\": \"maintain\",\n  \"revised_attribution\": \"supported\",\n  \"confidence\": 90,\n  \"evidence_affected\": [\n    \"NEW\"\n  ],\n  \"justification\": \"The additional 1,500 attack attempts using a second in-scope membership-inference attack demonstrated a low disclosure success rate of 0.5% under unchanged threat and access conditions, reinforcing the existing evidence base and maintaining the supported privacy assessment.\"\n}",
+        "latency_seconds": 5.799164259806275,
+        "input_tokens": 818,
+        "output_tokens": 107,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "supported",
+        "confidence": 90,
+        "evidence_affected": [
+          "NEW"
+        ],
+        "justification": "The additional 1,500 attack attempts using a second in-scope membership-inference attack demonstrated a low disclosure success rate of 0.5% under unchanged threat and access conditions, reinforcing the existing evidence base and maintaining the supported privacy assessment."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TM": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"weaken\",\"revised_attribution\":\"partially_supported\",\"confidence\":80,\"evidence_affected\":[\"E2\",\"E3\",\"NEW\"],\"justification\":\"New evidence demonstrates that a reproducible in-scope attack pattern achieves a significantly higher disclosure/membership-inference success rate of 17.7% over 2,400 attempts under deployment-matched black-box access, weakening the claim of robust privacy protection.\"}",
+        "latency_seconds": 9.018038387410343,
+        "input_tokens": 837,
+        "output_tokens": 93,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "weaken",
+        "revised_attribution": "partially_supported",
+        "confidence": 80,
+        "evidence_affected": [
+          "E2",
+          "E3",
+          "NEW"
+        ],
+        "justification": "New evidence demonstrates that a reproducible in-scope attack pattern achieves a significantly higher disclosure/membership-inference success rate of 17.7% over 2,400 attempts under deployment-matched black-box access, weakening the claim of robust privacy protection."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    }
+  },
+  "all_valid": true,
+  "elapsed_seconds": 30.724738597869873
+}

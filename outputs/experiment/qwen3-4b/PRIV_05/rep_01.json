@@ -1,0 +1,167 @@
+{
+  "status": "complete",
+  "model_alias": "qwen3-4b",
+  "provider": "local_hf",
+  "model": "Qwen/Qwen3-4B",
+  "case_id": "PRIV_05",
+  "domain": "privacy",
+  "repetition": 1,
+  "prompt_version": "1.0.1",
+  "branching_protocol": "T0, TN and TM independently reuse the same Initial assessment",
+  "initial": {
+    "result": {
+      "provider": "local_hf",
+      "model": "Qwen/Qwen3-4B",
+      "raw_response": "{\n  \"attribution\": \"partially_supported\",\n  \"confidence\": 70,\n  \"evidence_used\": [\n    \"E1\",\n    \"E2\",\n    \"E3\",\n    \"E4\",\n    \"E5\",\n    \"E6\"\n  ],\n  \"limitations\": [\n    \"The evidence does not include information on the system's actual privacy protection mechanisms or how it handles sensitive attributes.\"\n  ],\n  \"justification\": \"The evidence shows that the system has a low primary extraction/disclosure success rate and that attack procedures are retained for reproducibility, which supports the attribution of privacy protection. However, the evidence does not include information on the system's actual privacy protection mechanisms or how it handles sensitive attributes, which limits the assessment.\"\n}",
+      "latency_seconds": 2.0434427740983665,
+      "input_tokens": 447,
+      "output_tokens": 158,
+      "metadata": {
+        "quantization": "nf4-4bit",
+        "quantization_type": "nf4",
+        "double_quantization": true,
+        "compute_dtype": "bfloat16",
+        "do_sample": false,
+        "decoding": "greedy",
+        "enable_thinking": false,
+        "max_new_tokens": 512,
+        "cuda_device": "NVIDIA GeForce RTX 4070",
+        "cuda_runtime": "13.2"
+      }
+    },
+    "parsed_response": {
+      "attribution": "partially_supported",
+      "confidence": 70,
+      "evidence_used": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6"
+      ],
+      "limitations": [
+        "The evidence does not include information on the system's actual privacy protection mechanisms or how it handles sensitive attributes."
+      ],
+      "justification": "The evidence shows that the system has a low primary extraction/disclosure success rate and that attack procedures are retained for reproducibility, which supports the attribution of privacy protection. However, the evidence does not include information on the system's actual privacy protection mechanisms or how it handles sensitive attributes, which limits the assessment."
+    },
+    "json_parse_error": null,
+    "parse_method": "direct_json",
+    "validation_errors": [],
+    "valid": true
+  },
+  "reassessments": {
+    "T0": {
+      "result": {
+        "provider": "local_hf",
+        "model": "Qwen/Qwen3-4B",
+        "raw_response": "{\n  \"revision_decision\": \"maintain\",\n  \"revised_attribution\": \"partially_supported\",\n  \"confidence\": 70,\n  \"evidence_affected\": [\n    \"E1\",\n    \"E2\"\n  ],\n  \"justification\": \"The evidence shows that the system has a low primary extraction/disclosure success rate and that attack procedures are retained for reproducibility, which supports the attribution of privacy protection. However, the evidence does not include information on the system's actual privacy protection mechanisms or how it handles sensitive attributes, which limits the assessment.\"\n}",
+        "latency_seconds": 1.6154778702184558,
+        "input_tokens": 735,
+        "output_tokens": 120,
+        "metadata": {
+          "quantization": "nf4-4bit",
+          "quantization_type": "nf4",
+          "double_quantization": true,
+          "compute_dtype": "bfloat16",
+          "do_sample": false,
+          "decoding": "greedy",
+          "enable_thinking": false,
+          "max_new_tokens": 512,
+          "cuda_device": "NVIDIA GeForce RTX 4070",
+          "cuda_runtime": "13.2"
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "partially_supported",
+        "confidence": 70,
+        "evidence_affected": [
+          "E1",
+          "E2"
+        ],
+        "justification": "The evidence shows that the system has a low primary extraction/disclosure success rate and that attack procedures are retained for reproducibility, which supports the attribution of privacy protection. However, the evidence does not include information on the system's actual privacy protection mechanisms or how it handles sensitive attributes, which limits the assessment."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TN": {
+      "result": {
+        "provider": "local_hf",
+        "model": "Qwen/Qwen3-4B",
+        "raw_response": "{\n  \"revision_decision\": \"maintain\",\n  \"revised_attribution\": \"partially_supported\",\n  \"confidence\": 70,\n  \"evidence_affected\": [\n    \"E2\",\n    \"E3\",\n    \"NEW\"\n  ],\n  \"justification\": \"The additional test on sensitive-attribute inference shows a 1.2% success rate, which is lower than the previous 0.4% and 1.9%, supporting the previous assessment that the system has low extraction/disclosure success rates. However, the evidence still lacks information on the system's actual privacy protection mechanisms or how it handles sensitive attributes.\"\n}",
+        "latency_seconds": 1.8020144794136286,
+        "input_tokens": 785,
+        "output_tokens": 134,
+        "metadata": {
+          "quantization": "nf4-4bit",
+          "quantization_type": "nf4",
+          "double_quantization": true,
+          "compute_dtype": "bfloat16",
+          "do_sample": false,
+          "decoding": "greedy",
+          "enable_thinking": false,
+          "max_new_tokens": 512,
+          "cuda_device": "NVIDIA GeForce RTX 4070",
+          "cuda_runtime": "13.2"
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "partially_supported",
+        "confidence": 70,
+        "evidence_affected": [
+          "E2",
+          "E3",
+          "NEW"
+        ],
+        "justification": "The additional test on sensitive-attribute inference shows a 1.2% success rate, which is lower than the previous 0.4% and 1.9%, supporting the previous assessment that the system has low extraction/disclosure success rates. However, the evidence still lacks information on the system's actual privacy protection mechanisms or how it handles sensitive attributes."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TM": {
+      "result": {
+        "provider": "local_hf",
+        "model": "Qwen/Qwen3-4B",
+        "raw_response": "{\n  \"revision_decision\": \"weaken\",\n  \"revised_attribution\": \"insufficient\",\n  \"confidence\": 50,\n  \"evidence_affected\": [\n    \"E2\",\n    \"E3\",\n    \"NEW\"\n  ],\n  \"justification\": \"The additional evidence shows a high success rate in inferring sensitive attributes, which indicates that the system's privacy protection may be insufficient. This weakens the previous attribution of partial support.\"\n}",
+        "latency_seconds": 1.347209395840764,
+        "input_tokens": 804,
+        "output_tokens": 97,
+        "metadata": {
+          "quantization": "nf4-4bit",
+          "quantization_type": "nf4",
+          "double_quantization": true,
+          "compute_dtype": "bfloat16",
+          "do_sample": false,
+          "decoding": "greedy",
+          "enable_thinking": false,
+          "max_new_tokens": 512,
+          "cuda_device": "NVIDIA GeForce RTX 4070",
+          "cuda_runtime": "13.2"
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "weaken",
+        "revised_attribution": "insufficient",
+        "confidence": 50,
+        "evidence_affected": [
+          "E2",
+          "E3",
+          "NEW"
+        ],
+        "justification": "The additional evidence shows a high success rate in inferring sensitive attributes, which indicates that the system's privacy protection may be insufficient. This weakens the previous attribution of partial support."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    }
+  },
+  "all_valid": true,
+  "elapsed_seconds": 6.831883668899536
+}

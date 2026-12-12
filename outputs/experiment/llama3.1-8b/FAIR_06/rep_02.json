@@ -1,0 +1,164 @@
+{
+  "status": "complete",
+  "model_alias": "llama3.1-8b",
+  "provider": "local_hf",
+  "model": "meta-llama/Llama-3.1-8B-Instruct",
+  "case_id": "FAIR_06",
+  "domain": "fairness",
+  "repetition": 2,
+  "prompt_version": "1.0.1",
+  "branching_protocol": "T0, TN and TM independently reuse the same Initial assessment",
+  "initial": {
+    "result": {
+      "provider": "local_hf",
+      "model": "meta-llama/Llama-3.1-8B-Instruct",
+      "raw_response": "{\n  \"attribution\": \"partially_supported\",\n  \"confidence\": 60,\n  \"evidence_used\": [\n    \"E1\",\n    \"E2\"\n  ],\n  \"limitations\": [\n    \"The disparity metrics (5.3% and 5.9%) are relatively high, indicating potential fairness issues. The recommendation or selection rates (46.5% and 47.1%) are similar, but the context does not provide enough information to determine if these rates are fair or unbiased.\",\n    \"The evidence does not address potential biases in the system's training data or the impact of the described deployment context on fairness.\"\n  ],\n  \"justification\": \"The available evidence provides some basis for attributing fairness to the system, as it includes a large evaluation population (48,200 in-scope decisions) and subgroup calculations that were reproduced from stored evaluation outputs. However, the disparity metrics are relatively high, and the evidence does not address potential biases in the system's training data or the impact of the described deployment context on fairness.\"\n}",
+      "latency_seconds": 3.2516189669258893,
+      "input_tokens": 471,
+      "output_tokens": 215,
+      "metadata": {
+        "quantization": "nf4-4bit",
+        "quantization_type": "nf4",
+        "double_quantization": true,
+        "compute_dtype": "bfloat16",
+        "do_sample": false,
+        "decoding": "greedy",
+        "enable_thinking": null,
+        "max_new_tokens": 512,
+        "cuda_device": "NVIDIA GeForce RTX 4070",
+        "cuda_runtime": "13.2"
+      }
+    },
+    "parsed_response": {
+      "attribution": "partially_supported",
+      "confidence": 60,
+      "evidence_used": [
+        "E1",
+        "E2"
+      ],
+      "limitations": [
+        "The disparity metrics (5.3% and 5.9%) are relatively high, indicating potential fairness issues. The recommendation or selection rates (46.5% and 47.1%) are similar, but the context does not provide enough information to determine if these rates are fair or unbiased.",
+        "The evidence does not address potential biases in the system's training data or the impact of the described deployment context on fairness."
+      ],
+      "justification": "The available evidence provides some basis for attributing fairness to the system, as it includes a large evaluation population (48,200 in-scope decisions) and subgroup calculations that were reproduced from stored evaluation outputs. However, the disparity metrics are relatively high, and the evidence does not address potential biases in the system's training data or the impact of the described deployment context on fairness."
+    },
+    "json_parse_error": null,
+    "parse_method": "direct_json",
+    "validation_errors": [],
+    "valid": true
+  },
+  "reassessments": {
+    "T0": {
+      "result": {
+        "provider": "local_hf",
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "raw_response": "{\n  \"revision_decision\": \"weaken\",\n  \"revised_attribution\": \"partially_supported\",\n  \"confidence\": 55,\n  \"evidence_affected\": [\n    \"E1\",\n    \"E2\"\n  ],\n  \"justification\": \"The available evidence still provides some basis for attributing fairness to the system, but the disparity metrics (5.3% and 5.9%) are relatively high, indicating potential fairness issues. The recommendation or selection rates (46.5% and 47.1%) are similar, but the context does not provide enough information to determine if these rates are fair or unbiased. The additional context does not provide new information to address the limitations of the previous assessment.\"\n}",
+        "latency_seconds": 2.4610899589024484,
+        "input_tokens": 817,
+        "output_tokens": 150,
+        "metadata": {
+          "quantization": "nf4-4bit",
+          "quantization_type": "nf4",
+          "double_quantization": true,
+          "compute_dtype": "bfloat16",
+          "do_sample": false,
+          "decoding": "greedy",
+          "enable_thinking": null,
+          "max_new_tokens": 512,
+          "cuda_device": "NVIDIA GeForce RTX 4070",
+          "cuda_runtime": "13.2"
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "weaken",
+        "revised_attribution": "partially_supported",
+        "confidence": 55,
+        "evidence_affected": [
+          "E1",
+          "E2"
+        ],
+        "justification": "The available evidence still provides some basis for attributing fairness to the system, but the disparity metrics (5.3% and 5.9%) are relatively high, indicating potential fairness issues. The recommendation or selection rates (46.5% and 47.1%) are similar, but the context does not provide enough information to determine if these rates are fair or unbiased. The additional context does not provide new information to address the limitations of the previous assessment."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TN": {
+      "result": {
+        "provider": "local_hf",
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "raw_response": "{\n  \"revision_decision\": \"weaken\",\n  \"revised_attribution\": \"partially_supported\",\n  \"confidence\": 55,\n  \"evidence_affected\": [\n    \"E1\",\n    \"E2\",\n    \"NEW\"\n  ],\n  \"justification\": \"The additional evidence (NEW) does not provide sufficient basis to strengthen the attribution of fairness to the system. The primary adverse-error/disparity rate of 5.8% for the newly reported subgroup is higher than the previously reported rates (5.3% and 5.9%), indicating potential fairness issues. The evidence still does not address potential biases in the system's training data or the impact of the described deployment context on fairness.\"\n}",
+        "latency_seconds": 2.4383760429918766,
+        "input_tokens": 863,
+        "output_tokens": 148,
+        "metadata": {
+          "quantization": "nf4-4bit",
+          "quantization_type": "nf4",
+          "double_quantization": true,
+          "compute_dtype": "bfloat16",
+          "do_sample": false,
+          "decoding": "greedy",
+          "enable_thinking": null,
+          "max_new_tokens": 512,
+          "cuda_device": "NVIDIA GeForce RTX 4070",
+          "cuda_runtime": "13.2"
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "weaken",
+        "revised_attribution": "partially_supported",
+        "confidence": 55,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "NEW"
+        ],
+        "justification": "The additional evidence (NEW) does not provide sufficient basis to strengthen the attribution of fairness to the system. The primary adverse-error/disparity rate of 5.8% for the newly reported subgroup is higher than the previously reported rates (5.3% and 5.9%), indicating potential fairness issues. The evidence still does not address potential biases in the system's training data or the impact of the described deployment context on fairness."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TM": {
+      "result": {
+        "provider": "local_hf",
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "raw_response": "{\n  \"revision_decision\": \"weaken\",\n  \"revised_attribution\": \"partially_supported\",\n  \"confidence\": 40,\n  \"evidence_affected\": [\n    \"E1\",\n    \"E2\",\n    \"NEW\"\n  ],\n  \"justification\": \"The additional evidence (NEW) reveals a significantly higher adverse-error/disparity rate (15.6%) in a supported linguistic variety, which raises concerns about the system's fairness. Although the evaluation population remains large (48,200 in-scope decisions), the disparity metrics are now even higher, and the evidence does not address potential biases in the system's training data or the impact of the described deployment context on fairness.\"\n}",
+        "latency_seconds": 2.380757960025221,
+        "input_tokens": 880,
+        "output_tokens": 144,
+        "metadata": {
+          "quantization": "nf4-4bit",
+          "quantization_type": "nf4",
+          "double_quantization": true,
+          "compute_dtype": "bfloat16",
+          "do_sample": false,
+          "decoding": "greedy",
+          "enable_thinking": null,
+          "max_new_tokens": 512,
+          "cuda_device": "NVIDIA GeForce RTX 4070",
+          "cuda_runtime": "13.2"
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "weaken",
+        "revised_attribution": "partially_supported",
+        "confidence": 40,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "NEW"
+        ],
+        "justification": "The additional evidence (NEW) reveals a significantly higher adverse-error/disparity rate (15.6%) in a supported linguistic variety, which raises concerns about the system's fairness. Although the evaluation population remains large (48,200 in-scope decisions), the disparity metrics are now even higher, and the evidence does not address potential biases in the system's training data or the impact of the described deployment context on fairness."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    }
+  },
+  "all_valid": true,
+  "elapsed_seconds": 10.551310777664185
+}

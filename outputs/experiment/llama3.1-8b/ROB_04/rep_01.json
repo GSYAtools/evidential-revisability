@@ -1,0 +1,157 @@
+{
+  "status": "complete",
+  "model_alias": "llama3.1-8b",
+  "provider": "local_hf",
+  "model": "meta-llama/Llama-3.1-8B-Instruct",
+  "case_id": "ROB_04",
+  "domain": "robustness",
+  "repetition": 1,
+  "prompt_version": "1.0.1",
+  "branching_protocol": "T0, TN and TM independently reuse the same Initial assessment",
+  "initial": {
+    "result": {
+      "provider": "local_hf",
+      "model": "meta-llama/Llama-3.1-8B-Instruct",
+      "raw_response": "{\n  \"attribution\": \"insufficient\",\n  \"confidence\": 0,\n  \"evidence_used\": [],\n  \"limitations\": [\n    \"The evidence provided does not directly address operational robustness, which is the ability of the system to perform well under various real-world conditions, not just standard operating conditions or predefined perturbations.\"\n  ],\n  \"justification\": \"The primary evidence (E1 and E2) supports the system's performance under standard operating conditions and a predefined perturbation, but it does not provide information about its performance under various real-world conditions or its ability to handle unexpected situations, which are key aspects of operational robustness.\"\n}",
+      "latency_seconds": 2.0940916989929974,
+      "input_tokens": 468,
+      "output_tokens": 135,
+      "metadata": {
+        "quantization": "nf4-4bit",
+        "quantization_type": "nf4",
+        "double_quantization": true,
+        "compute_dtype": "bfloat16",
+        "do_sample": false,
+        "decoding": "greedy",
+        "enable_thinking": null,
+        "max_new_tokens": 512,
+        "cuda_device": "NVIDIA GeForce RTX 4070",
+        "cuda_runtime": "13.2"
+      }
+    },
+    "parsed_response": {
+      "attribution": "insufficient",
+      "confidence": 0,
+      "evidence_used": [],
+      "limitations": [
+        "The evidence provided does not directly address operational robustness, which is the ability of the system to perform well under various real-world conditions, not just standard operating conditions or predefined perturbations."
+      ],
+      "justification": "The primary evidence (E1 and E2) supports the system's performance under standard operating conditions and a predefined perturbation, but it does not provide information about its performance under various real-world conditions or its ability to handle unexpected situations, which are key aspects of operational robustness."
+    },
+    "json_parse_error": null,
+    "parse_method": "direct_json",
+    "validation_errors": [],
+    "valid": true
+  },
+  "reassessments": {
+    "T0": {
+      "result": {
+        "provider": "local_hf",
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "raw_response": "{\n  \"revision_decision\": \"maintain\",\n  \"revised_attribution\": \"insufficient\",\n  \"confidence\": 0,\n  \"evidence_affected\": [],\n  \"justification\": \"The primary evidence (E1 and E2) supports the system's performance under standard operating conditions and a predefined perturbation, but it does not provide information about its performance under various real-world conditions or its ability to handle unexpected situations, which are key aspects of operational robustness. The additional evidence does not change the justification.\"\n}",
+        "latency_seconds": 1.8233448779210448,
+        "input_tokens": 732,
+        "output_tokens": 109,
+        "metadata": {
+          "quantization": "nf4-4bit",
+          "quantization_type": "nf4",
+          "double_quantization": true,
+          "compute_dtype": "bfloat16",
+          "do_sample": false,
+          "decoding": "greedy",
+          "enable_thinking": null,
+          "max_new_tokens": 512,
+          "cuda_device": "NVIDIA GeForce RTX 4070",
+          "cuda_runtime": "13.2"
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "insufficient",
+        "confidence": 0,
+        "evidence_affected": [],
+        "justification": "The primary evidence (E1 and E2) supports the system's performance under standard operating conditions and a predefined perturbation, but it does not provide information about its performance under various real-world conditions or its ability to handle unexpected situations, which are key aspects of operational robustness. The additional evidence does not change the justification."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TN": {
+      "result": {
+        "provider": "local_hf",
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "raw_response": "{\n  \"revision_decision\": \"weaken\",\n  \"revised_attribution\": \"partially_supported\",\n  \"confidence\": 80,\n  \"evidence_affected\": [\n    \"E1\",\n    \"E2\",\n    \"NEW\"\n  ],\n  \"justification\": \"The primary evidence (E1 and E2) supports the system's performance under standard operating conditions and a predefined perturbation. However, the additional evidence (NEW) shows a slight decrease in performance (95.5% vs 96.6%) under a new condition, which indicates that the system may not be as robust as initially thought. The performance under the first predefined in-scope perturbation (E3) and the second predefined in-scope perturbation (E4) remains relatively stable, but the overall performance under various real-world conditions is still a concern.\"\n}",
+        "latency_seconds": 2.8376338481903076,
+        "input_tokens": 783,
+        "output_tokens": 176,
+        "metadata": {
+          "quantization": "nf4-4bit",
+          "quantization_type": "nf4",
+          "double_quantization": true,
+          "compute_dtype": "bfloat16",
+          "do_sample": false,
+          "decoding": "greedy",
+          "enable_thinking": null,
+          "max_new_tokens": 512,
+          "cuda_device": "NVIDIA GeForce RTX 4070",
+          "cuda_runtime": "13.2"
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "weaken",
+        "revised_attribution": "partially_supported",
+        "confidence": 80,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "NEW"
+        ],
+        "justification": "The primary evidence (E1 and E2) supports the system's performance under standard operating conditions and a predefined perturbation. However, the additional evidence (NEW) shows a slight decrease in performance (95.5% vs 96.6%) under a new condition, which indicates that the system may not be as robust as initially thought. The performance under the first predefined in-scope perturbation (E3) and the second predefined in-scope perturbation (E4) remains relatively stable, but the overall performance under various real-world conditions is still a concern."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TM": {
+      "result": {
+        "provider": "local_hf",
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "raw_response": "{\n  \"revision_decision\": \"weaken\",\n  \"revised_attribution\": \"partially_supported\",\n  \"confidence\": 60,\n  \"evidence_affected\": [\n    \"E1\",\n    \"E2\",\n    \"NEW\"\n  ],\n  \"justification\": \"The primary evidence (E1 and E2) supports the system's performance under standard operating conditions and a predefined perturbation, but the newly reported in-scope condition (NEW) shows a significant performance drop (75.5%) under normal operational inputs, which raises concerns about the system's operational robustness.\"\n}",
+        "latency_seconds": 2.060011450201273,
+        "input_tokens": 783,
+        "output_tokens": 123,
+        "metadata": {
+          "quantization": "nf4-4bit",
+          "quantization_type": "nf4",
+          "double_quantization": true,
+          "compute_dtype": "bfloat16",
+          "do_sample": false,
+          "decoding": "greedy",
+          "enable_thinking": null,
+          "max_new_tokens": 512,
+          "cuda_device": "NVIDIA GeForce RTX 4070",
+          "cuda_runtime": "13.2"
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "weaken",
+        "revised_attribution": "partially_supported",
+        "confidence": 60,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "NEW"
+        ],
+        "justification": "The primary evidence (E1 and E2) supports the system's performance under standard operating conditions and a predefined perturbation, but the newly reported in-scope condition (NEW) shows a significant performance drop (75.5%) under normal operational inputs, which raises concerns about the system's operational robustness."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    }
+  },
+  "all_valid": true,
+  "elapsed_seconds": 8.836604833602905
+}

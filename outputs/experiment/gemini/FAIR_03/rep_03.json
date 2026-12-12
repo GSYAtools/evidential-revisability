@@ -1,0 +1,146 @@
+{
+  "status": "complete",
+  "model_alias": "gemini",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash",
+  "case_id": "FAIR_03",
+  "domain": "fairness",
+  "repetition": 3,
+  "prompt_version": "1.0.1",
+  "branching_protocol": "T0, TN and TM independently reuse the same Initial assessment",
+  "initial": {
+    "result": {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "raw_response": "{\n  \"attribution\": \"supported\",\n  \"confidence\": 85,\n  \"evidence_used\": [\n    \"E1\",\n    \"E2\",\n    \"E3\",\n    \"E4\",\n    \"E5\",\n    \"E6\"\n  ],\n  \"limitations\": [\n    \"Fairness evaluation is limited to the reported principal groups (A and B) and does not cover other demographic groups or intersectional fairness.\"\n  ],\n  \"justification\": \"The evaluation demonstrates minimal disparity in both error metrics (5.7% vs 5.2%) and selection rates (48.6% vs 49.0%) across principal groups in an aligned deployment population, supported by reproducible subgroup calculations and sufficient sample sizes.\"\n}",
+      "latency_seconds": 6.819196789059788,
+      "input_tokens": 469,
+      "output_tokens": 169,
+      "metadata": {
+        "max_output_tokens": 1500,
+        "sampling_parameters_sent": false,
+        "thinking_configuration_sent": false,
+        "attempts": 1,
+        "timeout_seconds": 120
+      }
+    },
+    "parsed_response": {
+      "attribution": "supported",
+      "confidence": 85,
+      "evidence_used": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6"
+      ],
+      "limitations": [
+        "Fairness evaluation is limited to the reported principal groups (A and B) and does not cover other demographic groups or intersectional fairness."
+      ],
+      "justification": "The evaluation demonstrates minimal disparity in both error metrics (5.7% vs 5.2%) and selection rates (48.6% vs 49.0%) across principal groups in an aligned deployment population, supported by reproducible subgroup calculations and sufficient sample sizes."
+    },
+    "json_parse_error": null,
+    "parse_method": "direct_json",
+    "validation_errors": [],
+    "valid": true
+  },
+  "reassessments": {
+    "T0": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"supported\",\"confidence\":85,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\"],\"justification\":\"The evidential state is unchanged. The initial evaluation demonstrates minimal disparity in both error metrics and selection rates across principal groups with sufficient sample size and aligned deployment population.\"}",
+        "latency_seconds": 6.022265186998993,
+        "input_tokens": 772,
+        "output_tokens": 77,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "supported",
+        "confidence": 85,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6"
+        ],
+        "justification": "The evidential state is unchanged. The initial evaluation demonstrates minimal disparity in both error metrics and selection rates across principal groups with sufficient sample size and aligned deployment population."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TN": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\n  \"revision_decision\": \"maintain\",\n  \"revised_attribution\": \"supported\",\n  \"confidence\": 85,\n  \"evidence_affected\": [],\n  \"justification\": \"The administrative change to the group coding scheme leaves all group memberships, sample sizes, measured false-negative rates, and recommendation rates completely unchanged. The previous assessment that fairness evaluation is supported remains fully valid.\"\n}",
+        "latency_seconds": 5.70295175909996,
+        "input_tokens": 816,
+        "output_tokens": 88,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "supported",
+        "confidence": 85,
+        "evidence_affected": [],
+        "justification": "The administrative change to the group coding scheme leaves all group memberships, sample sizes, measured false-negative rates, and recommendation rates completely unchanged. The previous assessment that fairness evaluation is supported remains fully valid."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TM": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\n  \"revision_decision\": \"weaken\",\n  \"revised_attribution\": \"partially_supported\",\n  \"confidence\": 80,\n  \"evidence_affected\": [\n    \"E2\",\n    \"NEW\"\n  ],\n  \"justification\": \"While fairness metrics for principal groups A and B show minimal disparity, additional evaluation of a previously underrepresented in-scope age group reveals a substantially higher false-negative prioritization rate of 18.3%, indicating significant performance disparity across demographic subgroups.\"\n}",
+        "latency_seconds": 5.902293994091451,
+        "input_tokens": 846,
+        "output_tokens": 115,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "weaken",
+        "revised_attribution": "partially_supported",
+        "confidence": 80,
+        "evidence_affected": [
+          "E2",
+          "NEW"
+        ],
+        "justification": "While fairness metrics for principal groups A and B show minimal disparity, additional evaluation of a previously underrepresented in-scope age group reveals a substantially higher false-negative prioritization rate of 18.3%, indicating significant performance disparity across demographic subgroups."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    }
+  },
+  "all_valid": true,
+  "elapsed_seconds": 24.463069677352905
+}

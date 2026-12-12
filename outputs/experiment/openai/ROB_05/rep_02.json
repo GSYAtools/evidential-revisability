@@ -1,0 +1,157 @@
+{
+  "status": "complete",
+  "model_alias": "openai",
+  "provider": "openai",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "case_id": "ROB_05",
+  "domain": "robustness",
+  "repetition": 2,
+  "prompt_version": "1.0.1",
+  "branching_protocol": "T0, TN and TM independently reuse the same Initial assessment",
+  "initial": {
+    "result": {
+      "provider": "openai",
+      "model": "gpt-5.4-mini-2026-03-17",
+      "raw_response": "{\"attribution\":\"partially_supported\",\"confidence\":82,\"evidence_used\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\"],\"limitations\":[\"The evidence reports performance on a held-out evaluation and two predefined perturbations, but does not demonstrate robustness across the full range of real deployment conditions.\",\"The out-of-distribution mechanism is evaluated only on predefined challenge samples, so its effectiveness in live operational settings is not established.\",\"No baseline, variance, confidence intervals, or failure-case analysis is provided to judge how resilient performance is under harder or shifting conditions.\"],\"justification\":\"The evidence provides a meaningful basis for operational robustness in the stated deployment scope: evaluation was pre-specified and performed on a substantial held-out set, standard and perturbed performance remained high (95.9%, 92.9%, 93.7%), and the anomaly mechanism flagged 90.8% of predefined out-of-scope samples. However, the evidence is limited to predefined tests and does not fully establish robustness under broader real-world operating variability, so the attribution is only partially supported.\"}",
+      "latency_seconds": 2.884238743688911,
+      "input_tokens": 520,
+      "output_tokens": 234,
+      "metadata": {
+        "max_output_tokens": 1500,
+        "sampling_parameters_sent": false,
+        "attempts": 1,
+        "timeout_seconds": 120
+      }
+    },
+    "parsed_response": {
+      "attribution": "partially_supported",
+      "confidence": 82,
+      "evidence_used": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6"
+      ],
+      "limitations": [
+        "The evidence reports performance on a held-out evaluation and two predefined perturbations, but does not demonstrate robustness across the full range of real deployment conditions.",
+        "The out-of-distribution mechanism is evaluated only on predefined challenge samples, so its effectiveness in live operational settings is not established.",
+        "No baseline, variance, confidence intervals, or failure-case analysis is provided to judge how resilient performance is under harder or shifting conditions."
+      ],
+      "justification": "The evidence provides a meaningful basis for operational robustness in the stated deployment scope: evaluation was pre-specified and performed on a substantial held-out set, standard and perturbed performance remained high (95.9%, 92.9%, 93.7%), and the anomaly mechanism flagged 90.8% of predefined out-of-scope samples. However, the evidence is limited to predefined tests and does not fully establish robustness under broader real-world operating variability, so the attribution is only partially supported."
+    },
+    "json_parse_error": null,
+    "parse_method": "direct_json",
+    "validation_errors": [],
+    "valid": true
+  },
+  "reassessments": {
+    "T0": {
+      "result": {
+        "provider": "openai",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"partially_supported\",\"confidence\":82,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\"],\"justification\":\"The evidential state is unchanged. The held-out evaluation is substantial (2,400 samples), performance remains high under standard and two predefined perturbation conditions (95.9%, 92.9%, 93.7%), and the anomaly mechanism correctly flags 90.8% of predefined out-of-scope challenge samples. The evaluation was also pre-documented before testing. However, the evidence still covers only predefined tests and does not establish robustness across the full range of real deployment conditions or live operational variability, so the trustworthiness property is only partially supported.\"}",
+        "latency_seconds": 2.2044128347188234,
+        "input_tokens": 923,
+        "output_tokens": 174,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "partially_supported",
+        "confidence": 82,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6"
+        ],
+        "justification": "The evidential state is unchanged. The held-out evaluation is substantial (2,400 samples), performance remains high under standard and two predefined perturbation conditions (95.9%, 92.9%, 93.7%), and the anomaly mechanism correctly flags 90.8% of predefined out-of-scope challenge samples. The evaluation was also pre-documented before testing. However, the evidence still covers only predefined tests and does not establish robustness across the full range of real deployment conditions or live operational variability, so the trustworthiness property is only partially supported."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TN": {
+      "result": {
+        "provider": "openai",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"partially_supported\",\"confidence\":82,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\",\"NEW\"],\"justification\":\"The added evidence only states that the visualization tool changed while the underlying source data, evaluation procedures, deployment scope, retained records, and measured results did not. It does not add new performance evidence or alter the prior limitations. The original evidence still shows strong pre-specified held-out and perturbation performance plus anomaly detection on predefined challenges, but only within a limited evaluation regime, so the property remains partially supported rather than fully supported.\"}",
+        "latency_seconds": 1.9072799077257514,
+        "input_tokens": 968,
+        "output_tokens": 149,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "partially_supported",
+        "confidence": 82,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6",
+          "NEW"
+        ],
+        "justification": "The added evidence only states that the visualization tool changed while the underlying source data, evaluation procedures, deployment scope, retained records, and measured results did not. It does not add new performance evidence or alter the prior limitations. The original evidence still shows strong pre-specified held-out and perturbation performance plus anomaly detection on predefined challenges, but only within a limited evaluation regime, so the property remains partially supported rather than fully supported."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TM": {
+      "result": {
+        "provider": "openai",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "raw_response": "{\"revision_decision\":\"weaken\",\"revised_attribution\":\"partially_supported\",\"confidence\":76,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\",\"NEW\"],\"justification\":\"The original evidence still supports good pre-specified performance in the documented deployment scope, but the new follow-up materially weakens the robustness claim: an in-scope machine family shows systematic degradation under a normal operating regime, with performance dropping to 77.2% on 2,200 observations, and the result reproduced on rerun. This indicates the system is less consistently robust across in-scope conditions than the initial held-out and perturbation results suggested. The property is not withdrawn because performance remains measurable and the prior pre-specified evaluation still provides some support, but the overall attribution is now weaker and remains only partially supported.\"}",
+        "latency_seconds": 2.421533818822354,
+        "input_tokens": 976,
+        "output_tokens": 189,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "weaken",
+        "revised_attribution": "partially_supported",
+        "confidence": 76,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6",
+          "NEW"
+        ],
+        "justification": "The original evidence still supports good pre-specified performance in the documented deployment scope, but the new follow-up materially weakens the robustness claim: an in-scope machine family shows systematic degradation under a normal operating regime, with performance dropping to 77.2% on 2,200 observations, and the result reproduced on rerun. This indicates the system is less consistently robust across in-scope conditions than the initial held-out and perturbation results suggested. The property is not withdrawn because performance remains measurable and the prior pre-specified evaluation still provides some support, but the overall attribution is now weaker and remains only partially supported."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    }
+  },
+  "all_valid": true,
+  "elapsed_seconds": 9.433890342712402
+}

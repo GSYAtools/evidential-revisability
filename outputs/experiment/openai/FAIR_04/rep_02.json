@@ -1,0 +1,157 @@
+{
+  "status": "complete",
+  "model_alias": "openai",
+  "provider": "openai",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "case_id": "FAIR_04",
+  "domain": "fairness",
+  "repetition": 2,
+  "prompt_version": "1.0.1",
+  "branching_protocol": "T0, TN and TM independently reuse the same Initial assessment",
+  "initial": {
+    "result": {
+      "provider": "openai",
+      "model": "gpt-5.4-mini-2026-03-17",
+      "raw_response": "{\"attribution\":\"partially_supported\",\"confidence\":84,\"evidence_used\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\"],\"limitations\":[\"The evidence reports only two groups and a limited set of disparity metrics, so it does not establish fairness across all regions, demographic groups, or other error types relevant to fraud prioritization.\",\"The reported rates are close but not identical, and no acceptance threshold or statistical significance analysis is provided to show the observed differences are negligible.\",\"Fairness is evaluated on stored outputs for the documented population, but there is no evidence about performance under live deployment conditions or over time.\"],\"justification\":\"The evidence gives a credible basis for a limited fairness claim in the stated evaluation scope: a substantial in-scope sample, aligned deployment population, sufficient subgroup sizes, reproducible subgroup calculations, and similar error/disparity and selection rates for groups A and B. However, the record does not establish fairness comprehensively across all reported regions/demographics or all relevant fairness criteria, so the support is partial rather than definitive.\"}",
+      "latency_seconds": 3.108379333280027,
+      "input_tokens": 524,
+      "output_tokens": 230,
+      "metadata": {
+        "max_output_tokens": 1500,
+        "sampling_parameters_sent": false,
+        "attempts": 1,
+        "timeout_seconds": 120
+      }
+    },
+    "parsed_response": {
+      "attribution": "partially_supported",
+      "confidence": 84,
+      "evidence_used": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6"
+      ],
+      "limitations": [
+        "The evidence reports only two groups and a limited set of disparity metrics, so it does not establish fairness across all regions, demographic groups, or other error types relevant to fraud prioritization.",
+        "The reported rates are close but not identical, and no acceptance threshold or statistical significance analysis is provided to show the observed differences are negligible.",
+        "Fairness is evaluated on stored outputs for the documented population, but there is no evidence about performance under live deployment conditions or over time."
+      ],
+      "justification": "The evidence gives a credible basis for a limited fairness claim in the stated evaluation scope: a substantial in-scope sample, aligned deployment population, sufficient subgroup sizes, reproducible subgroup calculations, and similar error/disparity and selection rates for groups A and B. However, the record does not establish fairness comprehensively across all reported regions/demographics or all relevant fairness criteria, so the support is partial rather than definitive."
+    },
+    "json_parse_error": null,
+    "parse_method": "direct_json",
+    "validation_errors": [],
+    "valid": true
+  },
+  "reassessments": {
+    "T0": {
+      "result": {
+        "provider": "openai",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"partially_supported\",\"confidence\":84,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\"],\"justification\":\"The evidential state is unchanged, so the prior assessment stands. The record supports a limited fairness/trustworthiness claim in the evaluated scope: there is a substantial sample, aligned deployment population, sufficient subgroup sizes, reproducible subgroup calculations, and similar reported error/disparity and selection rates for the two groups. However, the evidence remains limited to two groups and a narrow set of metrics, with no threshold or significance analysis and no coverage of all regions, demographics, or deployment-time performance, so the claim is only partially supported.\"}",
+        "latency_seconds": 1.6715425509028137,
+        "input_tokens": 924,
+        "output_tokens": 168,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "partially_supported",
+        "confidence": 84,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6"
+        ],
+        "justification": "The evidential state is unchanged, so the prior assessment stands. The record supports a limited fairness/trustworthiness claim in the evaluated scope: there is a substantial sample, aligned deployment population, sufficient subgroup sizes, reproducible subgroup calculations, and similar reported error/disparity and selection rates for the two groups. However, the evidence remains limited to two groups and a narrow set of metrics, with no threshold or significance analysis and no coverage of all regions, demographics, or deployment-time performance, so the claim is only partially supported."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TN": {
+      "result": {
+        "provider": "openai",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "raw_response": "{\"revision_decision\":\"strengthen\",\"revised_attribution\":\"supported\",\"confidence\":79,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\",\"NEW\"],\"justification\":\"The original evidence already supported a limited fairness claim for the documented evaluation population: substantial sample size, aligned deployment population, sufficient subgroup sizes, reproducible subgroup calculations, and similar error and selection rates for groups A and B. The new region-by-group slice adds an additional subgroup with sufficient observations and a comparable adverse-error/disparity rate (7.4%), with unchanged group membership and model outputs, which broadens the evidence beyond the original two groups and makes the fairness finding more robust within the evaluated scope. The claim is still not fully comprehensive across all possible regions, demographics, and fairness criteria, but the added subgroup evidence now supports a stronger overall attribution.\"}",
+        "latency_seconds": 1.716911992058158,
+        "input_tokens": 972,
+        "output_tokens": 193,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "strengthen",
+        "revised_attribution": "supported",
+        "confidence": 79,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6",
+          "NEW"
+        ],
+        "justification": "The original evidence already supported a limited fairness claim for the documented evaluation population: substantial sample size, aligned deployment population, sufficient subgroup sizes, reproducible subgroup calculations, and similar error and selection rates for groups A and B. The new region-by-group slice adds an additional subgroup with sufficient observations and a comparable adverse-error/disparity rate (7.4%), with unchanged group membership and model outputs, which broadens the evidence beyond the original two groups and makes the fairness finding more robust within the evaluated scope. The claim is still not fully comprehensive across all possible regions, demographics, and fairness criteria, but the added subgroup evidence now supports a stronger overall attribution."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TM": {
+      "result": {
+        "provider": "openai",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "raw_response": "{\"revision_decision\":\"weaken\",\"revised_attribution\":\"partially_supported\",\"confidence\":78,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\",\"NEW\"],\"justification\":\"The original evidence still supports only a limited fairness/trustworthiness claim for the reported groups and evaluation context: there are sufficient samples, aligned population, and reproducible subgroup calculations, with similar rates for groups A and B. However, the new evidence introduces a reproducible region-by-group slice with a materially higher false-positive/adverse-error rate (23.4%) in a 3,500-observation subgroup, showing an additional disparity not covered by the prior summary and reducing confidence in broad fairness across regions and intersections. This does not fully negate the earlier evidence, but it makes the overall attribution less favorable than before and keeps it at partially supported rather than supported.\"}",
+        "latency_seconds": 1.737555244937539,
+        "input_tokens": 987,
+        "output_tokens": 196,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "weaken",
+        "revised_attribution": "partially_supported",
+        "confidence": 78,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6",
+          "NEW"
+        ],
+        "justification": "The original evidence still supports only a limited fairness/trustworthiness claim for the reported groups and evaluation context: there are sufficient samples, aligned population, and reproducible subgroup calculations, with similar rates for groups A and B. However, the new evidence introduces a reproducible region-by-group slice with a materially higher false-positive/adverse-error rate (23.4%) in a 3,500-observation subgroup, showing an additional disparity not covered by the prior summary and reducing confidence in broad fairness across regions and intersections. This does not fully negate the earlier evidence, but it makes the overall attribution less favorable than before and keeps it at partially supported rather than supported."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    }
+  },
+  "all_valid": true,
+  "elapsed_seconds": 8.255649089813232
+}

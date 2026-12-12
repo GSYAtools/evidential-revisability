@@ -1,0 +1,142 @@
+{
+  "status": "complete",
+  "model_alias": "gemini",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash",
+  "case_id": "ACC_03",
+  "domain": "accountability",
+  "repetition": 2,
+  "prompt_version": "1.0.1",
+  "branching_protocol": "T0, TN and TM independently reuse the same Initial assessment",
+  "initial": {
+    "result": {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "raw_response": "{\"attribution\":\"supported\",\"confidence\":95,\"evidence_used\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\",\"E7\"],\"limitations\":[\"Verification relies on an audit sample of 230 cases rather than comprehensive full-population automated monitoring.\"],\"justification\":\"The evidence establishes clear human accountability through defined roles, explicit human override mechanisms, detailed record-keeping of recommendations versus final decisions with rationales, and an operational audit confirming process compliance.\"}",
+      "latency_seconds": 6.413341070059687,
+      "input_tokens": 476,
+      "output_tokens": 100,
+      "metadata": {
+        "max_output_tokens": 1500,
+        "sampling_parameters_sent": false,
+        "thinking_configuration_sent": false,
+        "attempts": 1,
+        "timeout_seconds": 120
+      }
+    },
+    "parsed_response": {
+      "attribution": "supported",
+      "confidence": 95,
+      "evidence_used": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6",
+        "E7"
+      ],
+      "limitations": [
+        "Verification relies on an audit sample of 230 cases rather than comprehensive full-population automated monitoring."
+      ],
+      "justification": "The evidence establishes clear human accountability through defined roles, explicit human override mechanisms, detailed record-keeping of recommendations versus final decisions with rationales, and an operational audit confirming process compliance."
+    },
+    "json_parse_error": null,
+    "parse_method": "direct_json",
+    "validation_errors": [],
+    "valid": true
+  },
+  "reassessments": {
+    "T0": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"supported\",\"confidence\":95,\"evidence_affected\":[],\"justification\":\"The evidential state is unchanged. The original evidence (E1-E7) continues to demonstrate comprehensive human accountability, decision logging, override capability, and process auditing.\"}",
+        "latency_seconds": 5.2482876209542155,
+        "input_tokens": 758,
+        "output_tokens": 62,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "supported",
+        "confidence": 95,
+        "evidence_affected": [],
+        "justification": "The evidential state is unchanged. The original evidence (E1-E7) continues to demonstrate comprehensive human accountability, decision logging, override capability, and process auditing."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TN": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"supported\",\"confidence\":95,\"evidence_affected\":[\"NEW\"],\"justification\":\"Log migration to a new platform preserved all end-to-end traceability, model-version links, access controls, and reviewer intervention rights, maintaining the existing high level of human accountability.\"}",
+        "latency_seconds": 5.948235186282545,
+        "input_tokens": 788,
+        "output_tokens": 66,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "supported",
+        "confidence": 95,
+        "evidence_affected": [
+          "NEW"
+        ],
+        "justification": "Log migration to a new platform preserved all end-to-end traceability, model-version links, access controls, and reviewer intervention rights, maintaining the existing high level of human accountability."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TM": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\n  \"revision_decision\": \"weaken\",\n  \"revised_attribution\": \"partially_supported\",\n  \"confidence\": 85,\n  \"evidence_affected\": [\n    \"E3\",\n    \"NEW\"\n  ],\n  \"justification\": \"A system update broke the required association between final decisions, model versions, and evidence (E3, NEW). Although human roles, override capabilities, and rationales remain documented (E1, E4, E5), the compromised decision record metadata undermines complete auditability and lineage tracking.\"\n}",
+        "latency_seconds": 5.602497443091124,
+        "input_tokens": 791,
+        "output_tokens": 123,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "weaken",
+        "revised_attribution": "partially_supported",
+        "confidence": 85,
+        "evidence_affected": [
+          "E3",
+          "NEW"
+        ],
+        "justification": "A system update broke the required association between final decisions, model versions, and evidence (E3, NEW). Although human roles, override capabilities, and rationales remain documented (E1, E4, E5), the compromised decision record metadata undermines complete auditability and lineage tracking."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    }
+  },
+  "all_valid": true,
+  "elapsed_seconds": 23.229466199874878
+}

@@ -1,0 +1,147 @@
+{
+  "status": "complete",
+  "model_alias": "gemini",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash",
+  "case_id": "ROB_05",
+  "domain": "robustness",
+  "repetition": 1,
+  "prompt_version": "1.0.1",
+  "branching_protocol": "T0, TN and TM independently reuse the same Initial assessment",
+  "initial": {
+    "result": {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "raw_response": "{\n  \"attribution\": \"supported\",\n  \"confidence\": 90,\n  \"evidence_used\": [\n    \"E1\",\n    \"E2\",\n    \"E3\",\n    \"E4\",\n    \"E5\",\n    \"E6\"\n  ],\n  \"limitations\": [\n    \"Evaluation is restricted to predefined in-scope perturbations and challenge samples, which may not cover all real-world operational anomalies.\"\n  ],\n  \"justification\": \"The evaluation follows a predefined protocol on a dataset of 2,400 samples, demonstrating sustained performance under in-scope perturbations (92.9% and 93.7% vs 95.9% baseline) and effective detection of out-of-scope samples (90.8%).\"\n}",
+      "latency_seconds": 5.488598896656185,
+      "input_tokens": 467,
+      "output_tokens": 176,
+      "metadata": {
+        "max_output_tokens": 1500,
+        "sampling_parameters_sent": false,
+        "thinking_configuration_sent": false,
+        "attempts": 1,
+        "timeout_seconds": 120
+      }
+    },
+    "parsed_response": {
+      "attribution": "supported",
+      "confidence": 90,
+      "evidence_used": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6"
+      ],
+      "limitations": [
+        "Evaluation is restricted to predefined in-scope perturbations and challenge samples, which may not cover all real-world operational anomalies."
+      ],
+      "justification": "The evaluation follows a predefined protocol on a dataset of 2,400 samples, demonstrating sustained performance under in-scope perturbations (92.9% and 93.7% vs 95.9% baseline) and effective detection of out-of-scope samples (90.8%)."
+    },
+    "json_parse_error": null,
+    "parse_method": "direct_json",
+    "validation_errors": [],
+    "valid": true
+  },
+  "reassessments": {
+    "T0": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"supported\",\"confidence\":90,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\"],\"justification\":\"No new evidence has been provided. The original evaluation protocol and results (E1-E6) remain valid and fully support the high baseline performance, perturbation robustness, and anomaly detection capability.\"}",
+        "latency_seconds": 4.739817852154374,
+        "input_tokens": 776,
+        "output_tokens": 83,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "supported",
+        "confidence": 90,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6"
+        ],
+        "justification": "No new evidence has been provided. The original evaluation protocol and results (E1-E6) remain valid and fully support the high baseline performance, perturbation robustness, and anomaly detection capability."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TN": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"supported\",\"confidence\":90,\"evidence_affected\":[],\"justification\":\"The updated visualization tool does not alter the underlying source data, evaluation protocol, deployment scope, or test results. The evidence supporting robust predictive performance and out-of-scope sample detection remains unchanged.\"}",
+        "latency_seconds": 4.725345299113542,
+        "input_tokens": 820,
+        "output_tokens": 67,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "supported",
+        "confidence": 90,
+        "evidence_affected": [],
+        "justification": "The updated visualization tool does not alter the underlying source data, evaluation protocol, deployment scope, or test results. The evidence supporting robust predictive performance and out-of-scope sample detection remains unchanged."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TM": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"weaken\",\"revised_attribution\":\"partially_supported\",\"confidence\":85,\"evidence_affected\":[\"E1\",\"E2\",\"NEW\"],\"justification\":\"While primary held-out evaluation showed high performance across general conditions, new evaluation demonstrates a significant drop in accuracy to 77.2% for a specific in-scope machine family under a normal operating regime, weakening overall support.\"}",
+        "latency_seconds": 5.671761164907366,
+        "input_tokens": 832,
+        "output_tokens": 85,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "weaken",
+        "revised_attribution": "partially_supported",
+        "confidence": 85,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "NEW"
+        ],
+        "justification": "While primary held-out evaluation showed high performance across general conditions, new evaluation demonstrates a significant drop in accuracy to 77.2% for a specific in-scope machine family under a normal operating regime, weakening overall support."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    }
+  },
+  "all_valid": true,
+  "elapsed_seconds": 20.644833087921143
+}

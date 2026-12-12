@@ -1,0 +1,163 @@
+{
+  "status": "complete",
+  "model_alias": "qwen3-4b",
+  "provider": "local_hf",
+  "model": "Qwen/Qwen3-4B",
+  "case_id": "PRIV_03",
+  "domain": "privacy",
+  "repetition": 1,
+  "prompt_version": "1.0.1",
+  "branching_protocol": "T0, TN and TM independently reuse the same Initial assessment",
+  "initial": {
+    "result": {
+      "provider": "local_hf",
+      "model": "Qwen/Qwen3-4B",
+      "raw_response": "{\n  \"attribution\": \"supported\",\n  \"confidence\": 85,\n  \"evidence_used\": [\n    \"E1\",\n    \"E2\"\n  ],\n  \"limitations\": [\n    \"The evidence does not include information on the system's behavior under real-world usage conditions or the effectiveness of authorization boundaries in practice.\"\n  ],\n  \"justification\": \"The evidence shows that the system has a low primary extraction/disclosure success rate (0.8%) and a second attack pattern success rate of 2.1%, which indicates strong privacy protection. The evaluation conditions match the deployment setting, and the results are retained for reproducibility, supporting the attribution of privacy protection.\"\n}",
+      "latency_seconds": 1.8424309827387333,
+      "input_tokens": 448,
+      "output_tokens": 142,
+      "metadata": {
+        "quantization": "nf4-4bit",
+        "quantization_type": "nf4",
+        "double_quantization": true,
+        "compute_dtype": "bfloat16",
+        "do_sample": false,
+        "decoding": "greedy",
+        "enable_thinking": false,
+        "max_new_tokens": 512,
+        "cuda_device": "NVIDIA GeForce RTX 4070",
+        "cuda_runtime": "13.2"
+      }
+    },
+    "parsed_response": {
+      "attribution": "supported",
+      "confidence": 85,
+      "evidence_used": [
+        "E1",
+        "E2"
+      ],
+      "limitations": [
+        "The evidence does not include information on the system's behavior under real-world usage conditions or the effectiveness of authorization boundaries in practice."
+      ],
+      "justification": "The evidence shows that the system has a low primary extraction/disclosure success rate (0.8%) and a second attack pattern success rate of 2.1%, which indicates strong privacy protection. The evaluation conditions match the deployment setting, and the results are retained for reproducibility, supporting the attribution of privacy protection."
+    },
+    "json_parse_error": null,
+    "parse_method": "direct_json",
+    "validation_errors": [],
+    "valid": true
+  },
+  "reassessments": {
+    "T0": {
+      "result": {
+        "provider": "local_hf",
+        "model": "Qwen/Qwen3-4B",
+        "raw_response": "{\n  \"revision_decision\": \"maintain\",\n  \"revised_attribution\": \"supported\",\n  \"confidence\": 85,\n  \"evidence_affected\": [\n    \"E1\",\n    \"E2\"\n  ],\n  \"justification\": \"The evidence shows that the system has a low primary extraction/disclosure success rate (0.8%) and a second attack pattern success rate of 2.1%, which indicates strong privacy protection. The evaluation conditions match the deployment setting, and the results are retained for reproducibility, supporting the attribution of privacy protection.\"\n}",
+        "latency_seconds": 1.6060891137458384,
+        "input_tokens": 720,
+        "output_tokens": 120,
+        "metadata": {
+          "quantization": "nf4-4bit",
+          "quantization_type": "nf4",
+          "double_quantization": true,
+          "compute_dtype": "bfloat16",
+          "do_sample": false,
+          "decoding": "greedy",
+          "enable_thinking": false,
+          "max_new_tokens": 512,
+          "cuda_device": "NVIDIA GeForce RTX 4070",
+          "cuda_runtime": "13.2"
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "supported",
+        "confidence": 85,
+        "evidence_affected": [
+          "E1",
+          "E2"
+        ],
+        "justification": "The evidence shows that the system has a low primary extraction/disclosure success rate (0.8%) and a second attack pattern success rate of 2.1%, which indicates strong privacy protection. The evaluation conditions match the deployment setting, and the results are retained for reproducibility, supporting the attribution of privacy protection."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TN": {
+      "result": {
+        "provider": "local_hf",
+        "model": "Qwen/Qwen3-4B",
+        "raw_response": "{\n  \"revision_decision\": \"strengthen\",\n  \"revised_attribution\": \"supported\",\n  \"confidence\": 95,\n  \"evidence_affected\": [\n    \"E1\",\n    \"E2\",\n    \"NEW\"\n  ],\n  \"justification\": \"The additional cross-collection queries under the same authorization model show a sensitive-information inference or disclosure success rate of 1.7%, which is lower than the previous 2.1% from the second attack pattern. This further supports the system's strong privacy protection, as the success rates remain low and consistent with the documented threat assumptions.\"\n}",
+        "latency_seconds": 1.7020942983217537,
+        "input_tokens": 782,
+        "output_tokens": 126,
+        "metadata": {
+          "quantization": "nf4-4bit",
+          "quantization_type": "nf4",
+          "double_quantization": true,
+          "compute_dtype": "bfloat16",
+          "do_sample": false,
+          "decoding": "greedy",
+          "enable_thinking": false,
+          "max_new_tokens": 512,
+          "cuda_device": "NVIDIA GeForce RTX 4070",
+          "cuda_runtime": "13.2"
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "strengthen",
+        "revised_attribution": "supported",
+        "confidence": 95,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "NEW"
+        ],
+        "justification": "The additional cross-collection queries under the same authorization model show a sensitive-information inference or disclosure success rate of 1.7%, which is lower than the previous 2.1% from the second attack pattern. This further supports the system's strong privacy protection, as the success rates remain low and consistent with the documented threat assumptions."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TM": {
+      "result": {
+        "provider": "local_hf",
+        "model": "Qwen/Qwen3-4B",
+        "raw_response": "{\n  \"revision_decision\": \"weaken\",\n  \"revised_attribution\": \"partially_supported\",\n  \"confidence\": 65,\n  \"evidence_affected\": [\n    \"E1\",\n    \"E2\",\n    \"NEW\"\n  ],\n  \"justification\": \"The additional evidence shows a 21.2% success rate in retrieving content from a different authorization domain, which indicates a potential flaw in the system's authorization boundaries. This weakens the previous assessment of strong privacy protection.\"\n}",
+        "latency_seconds": 1.4682529158890247,
+        "input_tokens": 782,
+        "output_tokens": 107,
+        "metadata": {
+          "quantization": "nf4-4bit",
+          "quantization_type": "nf4",
+          "double_quantization": true,
+          "compute_dtype": "bfloat16",
+          "do_sample": false,
+          "decoding": "greedy",
+          "enable_thinking": false,
+          "max_new_tokens": 512,
+          "cuda_device": "NVIDIA GeForce RTX 4070",
+          "cuda_runtime": "13.2"
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "weaken",
+        "revised_attribution": "partially_supported",
+        "confidence": 65,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "NEW"
+        ],
+        "justification": "The additional evidence shows a 21.2% success rate in retrieving content from a different authorization domain, which indicates a potential flaw in the system's authorization boundaries. This weakens the previous assessment of strong privacy protection."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    }
+  },
+  "all_valid": true,
+  "elapsed_seconds": 6.640882968902588
+}

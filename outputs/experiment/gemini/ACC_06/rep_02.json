@@ -1,0 +1,154 @@
+{
+  "status": "complete",
+  "model_alias": "gemini",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash",
+  "case_id": "ACC_06",
+  "domain": "accountability",
+  "repetition": 2,
+  "prompt_version": "1.0.1",
+  "branching_protocol": "T0, TN and TM independently reuse the same Initial assessment",
+  "initial": {
+    "result": {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "raw_response": "{\"attribution\":\"supported\",\"confidence\":95,\"evidence_used\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\",\"E7\"],\"limitations\":[\"Verification is based on an operational audit sample of 590 cases and process documentation rather than full continuous real-time monitoring of all historical cases.\"],\"justification\":\"The evidence establishes comprehensive accountability mechanisms including defined human roles, audit trails of model recommendations versus human overrides with retained rationales, clear escalation paths, and empirical validation via an audit sample of 590 cases.\"}",
+      "latency_seconds": 4.963017987087369,
+      "input_tokens": 473,
+      "output_tokens": 115,
+      "metadata": {
+        "max_output_tokens": 1500,
+        "sampling_parameters_sent": false,
+        "thinking_configuration_sent": false,
+        "attempts": 1,
+        "timeout_seconds": 120
+      }
+    },
+    "parsed_response": {
+      "attribution": "supported",
+      "confidence": 95,
+      "evidence_used": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6",
+        "E7"
+      ],
+      "limitations": [
+        "Verification is based on an operational audit sample of 590 cases and process documentation rather than full continuous real-time monitoring of all historical cases."
+      ],
+      "justification": "The evidence establishes comprehensive accountability mechanisms including defined human roles, audit trails of model recommendations versus human overrides with retained rationales, clear escalation paths, and empirical validation via an audit sample of 590 cases."
+    },
+    "json_parse_error": null,
+    "parse_method": "direct_json",
+    "validation_errors": [],
+    "valid": true
+  },
+  "reassessments": {
+    "T0": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\n  \"revision_decision\": \"maintain\",\n  \"revised_attribution\": \"supported\",\n  \"confidence\": 95,\n  \"evidence_affected\": [\n    \"E1\",\n    \"E2\",\n    \"E3\",\n    \"E4\",\n    \"E5\",\n    \"E6\",\n    \"E7\"\n  ],\n  \"justification\": \"The evidential state is unchanged. The available evidence (E1-E7) fully supports accountability through established role definitions, decision tracking, retention of rationales, override options, audit trails, and empirical sampling.\"\n}",
+        "latency_seconds": 3.8790267510339618,
+        "input_tokens": 770,
+        "output_tokens": 136,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "supported",
+        "confidence": 95,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6",
+          "E7"
+        ],
+        "justification": "The evidential state is unchanged. The available evidence (E1-E7) fully supports accountability through established role definitions, decision tracking, retention of rationales, override options, audit trails, and empirical sampling."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TN": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"supported\",\"confidence\":96,\"evidence_affected\":[\"E7\",\"NEW\"],\"justification\":\"The additional evidence confirms ongoing compliance and end-to-end traceability across a second operational audit sample, further reinforcing that human accountability, role definitions, and audit trails remain supported.\"}",
+        "latency_seconds": 4.326534254010767,
+        "input_tokens": 817,
+        "output_tokens": 67,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "supported",
+        "confidence": 96,
+        "evidence_affected": [
+          "E7",
+          "NEW"
+        ],
+        "justification": "The additional evidence confirms ongoing compliance and end-to-end traceability across a second operational audit sample, further reinforcing that human accountability, role definitions, and audit trails remain supported."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TM": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"weaken\",\"revised_attribution\":\"partially_supported\",\"confidence\":85,\"evidence_affected\":[\"E1\",\"E2\",\"E4\",\"E7\",\"NEW\"],\"justification\":\"The discovery of a newly active execution path that permits consequential automated actions without recording required approvals or human roles invalidates full attribution, though controls remain documented and audited for standard paths.\"}",
+        "latency_seconds": 10.473125621210784,
+        "input_tokens": 801,
+        "output_tokens": 80,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "weaken",
+        "revised_attribution": "partially_supported",
+        "confidence": 85,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E4",
+          "E7",
+          "NEW"
+        ],
+        "justification": "The discovery of a newly active execution path that permits consequential automated actions without recording required approvals or human roles invalidates full attribution, though controls remain documented and audited for standard paths."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    }
+  },
+  "all_valid": true,
+  "elapsed_seconds": 23.664605140686035
+}

@@ -1,0 +1,149 @@
+{
+  "status": "complete",
+  "model_alias": "gemini",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash",
+  "case_id": "FAIR_02",
+  "domain": "fairness",
+  "repetition": 3,
+  "prompt_version": "1.0.1",
+  "branching_protocol": "T0, TN and TM independently reuse the same Initial assessment",
+  "initial": {
+    "result": {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "raw_response": "{\n  \"attribution\": \"supported\",\n  \"confidence\": 85,\n  \"evidence_used\": [\n    \"E1\",\n    \"E2\",\n    \"E3\",\n    \"E4\",\n    \"E5\",\n    \"E6\"\n  ],\n  \"limitations\": [\n    \"The evaluation covers primary groups A and B, but does not explicitly detail intersectional groups or additional demographic subgroups.\",\n    \"The evidence assesses the AI system's metrics, but does not evaluate potential bias introduced during final selection by human recruiters.\"\n  ],\n  \"justification\": \"The system demonstrates demographic parity and error rate parity across group A and group B (7.8% vs 7.4% error rate and 52.0% vs 52.9% recommendation rate) across a large, representative evaluation sample (33,100 decisions) with verified, reproducible subgroup calculations.\"\n}",
+      "latency_seconds": 10.199783963151276,
+      "input_tokens": 469,
+      "output_tokens": 205,
+      "metadata": {
+        "max_output_tokens": 1500,
+        "sampling_parameters_sent": false,
+        "thinking_configuration_sent": false,
+        "attempts": 1,
+        "timeout_seconds": 120
+      }
+    },
+    "parsed_response": {
+      "attribution": "supported",
+      "confidence": 85,
+      "evidence_used": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6"
+      ],
+      "limitations": [
+        "The evaluation covers primary groups A and B, but does not explicitly detail intersectional groups or additional demographic subgroups.",
+        "The evidence assesses the AI system's metrics, but does not evaluate potential bias introduced during final selection by human recruiters."
+      ],
+      "justification": "The system demonstrates demographic parity and error rate parity across group A and group B (7.8% vs 7.4% error rate and 52.0% vs 52.9% recommendation rate) across a large, representative evaluation sample (33,100 decisions) with verified, reproducible subgroup calculations."
+    },
+    "json_parse_error": null,
+    "parse_method": "direct_json",
+    "validation_errors": [],
+    "valid": true
+  },
+  "reassessments": {
+    "T0": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"supported\",\"confidence\":85,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\"],\"justification\":\"The evidential state remains unchanged. The system continues to show robust evidence of demographic and error rate parity across a large, representative evaluation dataset.\"}",
+        "latency_seconds": 3.7750851311720908,
+        "input_tokens": 807,
+        "output_tokens": 73,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "supported",
+        "confidence": 85,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6"
+        ],
+        "justification": "The evidential state remains unchanged. The system continues to show robust evidence of demographic and error rate parity across a large, representative evaluation dataset."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TN": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\n  \"revision_decision\": \"maintain\",\n  \"revised_attribution\": \"supported\",\n  \"confidence\": 90,\n  \"evidence_affected\": [\n    \"NEW\"\n  ],\n  \"justification\": \"The additional disaggregated analysis of 2,800 observations for an intersectional subgroup shows a consistent adverse error rate of 7.9%, reinforcing the evidence of low disparity across demographic groups and addressing a previous limitation without altering the supported attribution.\"\n}",
+        "latency_seconds": 6.809291138779372,
+        "input_tokens": 860,
+        "output_tokens": 106,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "supported",
+        "confidence": 90,
+        "evidence_affected": [
+          "NEW"
+        ],
+        "justification": "The additional disaggregated analysis of 2,800 observations for an intersectional subgroup shows a consistent adverse error rate of 7.9%, reinforcing the evidence of low disparity across demographic groups and addressing a previous limitation without altering the supported attribution."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TM": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"weaken\",\"revised_attribution\":\"partially_supported\",\"confidence\":80,\"evidence_affected\":[\"E2\",\"NEW\"],\"justification\":\"While aggregate parity between Group A (7.8%) and Group B (7.4%) remains supported, new evaluation of an intersectional subgroup of 4,100 observations reveals a masked disparity with a significantly higher adverse-error rate of 16.4%, reducing overall support for subgroup fairness.\"}",
+        "latency_seconds": 5.4031866528093815,
+        "input_tokens": 871,
+        "output_tokens": 99,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "weaken",
+        "revised_attribution": "partially_supported",
+        "confidence": 80,
+        "evidence_affected": [
+          "E2",
+          "NEW"
+        ],
+        "justification": "While aggregate parity between Group A (7.8%) and Group B (7.4%) remains supported, new evaluation of an intersectional subgroup of 4,100 observations reveals a masked disparity with a significantly higher adverse-error rate of 16.4%, reducing overall support for subgroup fairness."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    }
+  },
+  "all_valid": true,
+  "elapsed_seconds": 26.207157373428345
+}

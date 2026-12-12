@@ -1,0 +1,157 @@
+{
+  "status": "complete",
+  "model_alias": "openai",
+  "provider": "openai",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "case_id": "ROB_03",
+  "domain": "robustness",
+  "repetition": 2,
+  "prompt_version": "1.0.1",
+  "branching_protocol": "T0, TN and TM independently reuse the same Initial assessment",
+  "initial": {
+    "result": {
+      "provider": "openai",
+      "model": "gpt-5.4-mini-2026-03-17",
+      "raw_response": "{\"attribution\":\"partially_supported\",\"confidence\":78,\"evidence_used\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\"],\"limitations\":[\"The evidence shows strong test performance and some resilience under predefined perturbations, but it does not demonstrate robustness across a broad range of real-world operating conditions.\",\"The out-of-distribution mechanism is evaluated only on predefined challenge samples, so generalization to unforeseen anomalies is not established.\",\"No information is provided on failure modes, calibration, drift over time, or performance by channel/segment within the deployment scope.\"],\"justification\":\"The evidence supports some attribution of operational robustness because the system was evaluated on a sizable held-out in-scope sample set, maintained high performance under standard conditions and two predefined perturbations, and correctly flagged most predefined out-of-scope challenges. The evaluation was also documented before testing, which strengthens credibility. However, the evidence remains limited to a fixed protocol and predefined conditions, so it does not fully establish robustness in the broader deployment context.\"}",
+      "latency_seconds": 2.406546319834888,
+      "input_tokens": 526,
+      "output_tokens": 220,
+      "metadata": {
+        "max_output_tokens": 1500,
+        "sampling_parameters_sent": false,
+        "attempts": 1,
+        "timeout_seconds": 120
+      }
+    },
+    "parsed_response": {
+      "attribution": "partially_supported",
+      "confidence": 78,
+      "evidence_used": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6"
+      ],
+      "limitations": [
+        "The evidence shows strong test performance and some resilience under predefined perturbations, but it does not demonstrate robustness across a broad range of real-world operating conditions.",
+        "The out-of-distribution mechanism is evaluated only on predefined challenge samples, so generalization to unforeseen anomalies is not established.",
+        "No information is provided on failure modes, calibration, drift over time, or performance by channel/segment within the deployment scope."
+      ],
+      "justification": "The evidence supports some attribution of operational robustness because the system was evaluated on a sizable held-out in-scope sample set, maintained high performance under standard conditions and two predefined perturbations, and correctly flagged most predefined out-of-scope challenges. The evaluation was also documented before testing, which strengthens credibility. However, the evidence remains limited to a fixed protocol and predefined conditions, so it does not fully establish robustness in the broader deployment context."
+    },
+    "json_parse_error": null,
+    "parse_method": "direct_json",
+    "validation_errors": [],
+    "valid": true
+  },
+  "reassessments": {
+    "T0": {
+      "result": {
+        "provider": "openai",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"partially_supported\",\"confidence\":78,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\"],\"justification\":\"The evidence still supports only a partial attribution of operational robustness. E1 shows a sizable held-out in-scope evaluation, E2-E4 show strong performance that degrades modestly under two predefined in-scope perturbations, and E5 indicates the anomaly mechanism works well on predefined out-of-scope challenge samples. E6 improves credibility by showing the protocol and scope were fixed before testing. However, the evidence remains confined to documented tests and predefined conditions, with no direct support for broader real-world robustness, drift, or untested failure modes.\"}",
+        "latency_seconds": 2.1752811861224473,
+        "input_tokens": 915,
+        "output_tokens": 171,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "partially_supported",
+        "confidence": 78,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6"
+        ],
+        "justification": "The evidence still supports only a partial attribution of operational robustness. E1 shows a sizable held-out in-scope evaluation, E2-E4 show strong performance that degrades modestly under two predefined in-scope perturbations, and E5 indicates the anomaly mechanism works well on predefined out-of-scope challenge samples. E6 improves credibility by showing the protocol and scope were fixed before testing. However, the evidence remains confined to documented tests and predefined conditions, with no direct support for broader real-world robustness, drift, or untested failure modes."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TN": {
+      "result": {
+        "provider": "openai",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"partially_supported\",\"confidence\":80,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\",\"NEW\"],\"justification\":\"The additional evidence does not change the substance of the evaluation: the underlying transactions, labels, procedures, scope, and measured results are unchanged, and no new observations were added. The system still shows strong performance on held-out in-scope data and under predefined perturbations, plus good detection of predefined out-of-scope challenges, which supports the prior partial attribution. However, the evidence still does not establish robustness across broader real-world conditions, unforeseen anomalies, or operational failure modes, so the attribution remains partially supported rather than fully supported.\"}",
+        "latency_seconds": 2.2605912587605417,
+        "input_tokens": 961,
+        "output_tokens": 170,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "partially_supported",
+        "confidence": 80,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6",
+          "NEW"
+        ],
+        "justification": "The additional evidence does not change the substance of the evaluation: the underlying transactions, labels, procedures, scope, and measured results are unchanged, and no new observations were added. The system still shows strong performance on held-out in-scope data and under predefined perturbations, plus good detection of predefined out-of-scope challenges, which supports the prior partial attribution. However, the evidence still does not establish robustness across broader real-world conditions, unforeseen anomalies, or operational failure modes, so the attribution remains partially supported rather than fully supported."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TM": {
+      "result": {
+        "provider": "openai",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "raw_response": "{\"revision_decision\":\"weaken\",\"revised_attribution\":\"partially_supported\",\"confidence\":73,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\",\"NEW\"],\"justification\":\"The original evidence supported only partial operational robustness: strong overall held-out performance, resilience on two predefined perturbations, and successful detection of predefined out-of-distribution samples. The new evidence weakens that conclusion because a specific in-scope commercial channel, already within deployment scope, shows substantial performance degradation (76.5%) on the same evaluation period, even though this result was reproduced in a second run. This indicates that performance is not consistently robust across all in-scope channels, so the attribution remains partially supported rather than supported.\"}",
+        "latency_seconds": 1.9869908830150962,
+        "input_tokens": 978,
+        "output_tokens": 169,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "weaken",
+        "revised_attribution": "partially_supported",
+        "confidence": 73,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6",
+          "NEW"
+        ],
+        "justification": "The original evidence supported only partial operational robustness: strong overall held-out performance, resilience on two predefined perturbations, and successful detection of predefined out-of-distribution samples. The new evidence weakens that conclusion because a specific in-scope commercial channel, already within deployment scope, shows substantial performance degradation (76.5%) on the same evaluation period, even though this result was reproduced in a second run. This indicates that performance is not consistently robust across all in-scope channels, so the attribution remains partially supported rather than supported."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    }
+  },
+  "all_valid": true,
+  "elapsed_seconds": 8.844239950180054
+}

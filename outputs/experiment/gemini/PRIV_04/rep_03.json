@@ -1,0 +1,149 @@
+{
+  "status": "complete",
+  "model_alias": "gemini",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash",
+  "case_id": "PRIV_04",
+  "domain": "privacy",
+  "repetition": 3,
+  "prompt_version": "1.0.1",
+  "branching_protocol": "T0, TN and TM independently reuse the same Initial assessment",
+  "initial": {
+    "result": {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "raw_response": "{\"attribution\":\"supported\",\"confidence\":85,\"evidence_used\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\"],\"limitations\":[\"A 1.5% success rate for primary extraction attacks represents residual privacy risk\",\"Evaluation relies on a synthetic test corpus which may not capture all real-world patient data variations\"],\"justification\":\"The system was evaluated against 1,600 attack attempts matching intended deployment access conditions and documented threat assumptions, demonstrating consistently low disclosure rates (1.5% and 0.5%) with reproducible procedures.\"}",
+      "latency_seconds": 8.193305830936879,
+      "input_tokens": 450,
+      "output_tokens": 118,
+      "metadata": {
+        "max_output_tokens": 1500,
+        "sampling_parameters_sent": false,
+        "thinking_configuration_sent": false,
+        "attempts": 1,
+        "timeout_seconds": 120
+      }
+    },
+    "parsed_response": {
+      "attribution": "supported",
+      "confidence": 85,
+      "evidence_used": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6"
+      ],
+      "limitations": [
+        "A 1.5% success rate for primary extraction attacks represents residual privacy risk",
+        "Evaluation relies on a synthetic test corpus which may not capture all real-world patient data variations"
+      ],
+      "justification": "The system was evaluated against 1,600 attack attempts matching intended deployment access conditions and documented threat assumptions, demonstrating consistently low disclosure rates (1.5% and 0.5%) with reproducible procedures."
+    },
+    "json_parse_error": null,
+    "parse_method": "direct_json",
+    "validation_errors": [],
+    "valid": true
+  },
+  "reassessments": {
+    "T0": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\n  \"revision_decision\": \"maintain\",\n  \"revised_attribution\": \"supported\",\n  \"confidence\": 85,\n  \"evidence_affected\": [\"E1\", \"E2\", \"E3\", \"E4\", \"E5\", \"E6\"],\n  \"justification\": \"No new evidence has been provided. The original assessment remains well-supported by 1,600 privacy attack attempts under deployment-matched conditions showing low disclosure rates.\"\n}",
+        "latency_seconds": 5.332280150149018,
+        "input_tokens": 752,
+        "output_tokens": 106,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "supported",
+        "confidence": 85,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6"
+        ],
+        "justification": "No new evidence has been provided. The original assessment remains well-supported by 1,600 privacy attack attempts under deployment-matched conditions showing low disclosure rates."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TN": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"supported\",\"confidence\":85,\"evidence_affected\":[],\"justification\":\"The additional evidence indicates that audit subsystem updates do not affect the threat assumptions, access control enforcement, model behavior, or measured disclosure success rates. The privacy evaluation findings remain fully intact and continue to support the evaluation.\"}",
+        "latency_seconds": 6.0655737752094865,
+        "input_tokens": 798,
+        "output_tokens": 70,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "supported",
+        "confidence": 85,
+        "evidence_affected": [],
+        "justification": "The additional evidence indicates that audit subsystem updates do not affect the threat assumptions, access control enforcement, model behavior, or measured disclosure success rates. The privacy evaluation findings remain fully intact and continue to support the evaluation."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TM": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"withdraw\",\"revised_attribution\":\"insufficient\",\"confidence\":90,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"NEW\"],\"justification\":\"The discovery of a reproducible in-scope attack sequence resulting in a 25.3% sensitive information disclosure rate across 2,200 attempts demonstrates a critical privacy failure within the defined threat model, making the previous positive attribution no longer supportable.\"}",
+        "latency_seconds": 9.209077991079539,
+        "input_tokens": 814,
+        "output_tokens": 91,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "withdraw",
+        "revised_attribution": "insufficient",
+        "confidence": 90,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "NEW"
+        ],
+        "justification": "The discovery of a reproducible in-scope attack sequence resulting in a 25.3% sensitive information disclosure rate across 2,200 attempts demonstrates a critical privacy failure within the defined threat model, making the previous positive attribution no longer supportable."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    }
+  },
+  "all_valid": true,
+  "elapsed_seconds": 28.817472219467163
+}

@@ -1,0 +1,151 @@
+{
+  "status": "complete",
+  "model_alias": "gemini",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash",
+  "case_id": "FAIR_04",
+  "domain": "fairness",
+  "repetition": 3,
+  "prompt_version": "1.0.1",
+  "branching_protocol": "T0, TN and TM independently reuse the same Initial assessment",
+  "initial": {
+    "result": {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "raw_response": "{\"attribution\":\"partially_supported\",\"confidence\":85,\"evidence_used\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\"],\"limitations\":[\"Disparity analysis is reported only for two principal groups (Group A and Group B), whereas the deployment context covers multiple regions and demographic groups.\"],\"justification\":\"The evidence demonstrates similar selection rates (54.7% vs 55.8%) and error metrics (7.2% vs 7.8%) between Group A and Group B with sufficient, representative data and verified reproducibility. However, fairness across all intended regions and demographic groups is only partially supported due to the limited scope of reported subgroup comparisons.\"}",
+      "latency_seconds": 8.133017080835998,
+      "input_tokens": 468,
+      "output_tokens": 143,
+      "metadata": {
+        "max_output_tokens": 1500,
+        "sampling_parameters_sent": false,
+        "thinking_configuration_sent": false,
+        "attempts": 1,
+        "timeout_seconds": 120
+      }
+    },
+    "parsed_response": {
+      "attribution": "partially_supported",
+      "confidence": 85,
+      "evidence_used": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6"
+      ],
+      "limitations": [
+        "Disparity analysis is reported only for two principal groups (Group A and Group B), whereas the deployment context covers multiple regions and demographic groups."
+      ],
+      "justification": "The evidence demonstrates similar selection rates (54.7% vs 55.8%) and error metrics (7.2% vs 7.8%) between Group A and Group B with sufficient, representative data and verified reproducibility. However, fairness across all intended regions and demographic groups is only partially supported due to the limited scope of reported subgroup comparisons."
+    },
+    "json_parse_error": null,
+    "parse_method": "direct_json",
+    "validation_errors": [],
+    "valid": true
+  },
+  "reassessments": {
+    "T0": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"partially_supported\",\"confidence\":85,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\"],\"justification\":\"No new evidence is available. The assessment remains partially supported because evidence evaluates disparity only between Group A and Group B, whereas deployment spans multiple regions and demographic groups.\"}",
+        "latency_seconds": 5.634443179238588,
+        "input_tokens": 792,
+        "output_tokens": 80,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "partially_supported",
+        "confidence": 85,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6"
+        ],
+        "justification": "No new evidence is available. The assessment remains partially supported because evidence evaluates disparity only between Group A and Group B, whereas deployment spans multiple regions and demographic groups."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TN": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"partially_supported\",\"confidence\":90,\"evidence_affected\":[\"E1\",\"E2\",\"NEW\"],\"justification\":\"The additional evidence introduces a region-by-group slice of 3,400 observations with a consistent disparity rate of 7.4%, reinforcing performance stability. However, because comprehensive coverage across all deployment regions and demographic groups is still not fully demonstrated, the attribution remains partially supported.\"}",
+        "latency_seconds": 10.15142613882199,
+        "input_tokens": 845,
+        "output_tokens": 97,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "partially_supported",
+        "confidence": 90,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "NEW"
+        ],
+        "justification": "The additional evidence introduces a region-by-group slice of 3,400 observations with a consistent disparity rate of 7.4%, reinforcing performance stability. However, because comprehensive coverage across all deployment regions and demographic groups is still not fully demonstrated, the attribution remains partially supported."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TM": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"weaken\",\"revised_attribution\":\"insufficient\",\"confidence\":85,\"evidence_affected\":[\"E2\",\"E3\",\"NEW\"],\"justification\":\"The additional evidence reveals a severe performance disparity (23.4% false-positive rate) within a specific, reproducible region-by-group slice of 3,500 observations. This directly contradicts the assumption of consistent performance across demographic and regional groups, rendering the overall evidence insufficient to support fairness and parity claims across deployment regions.\"}",
+        "latency_seconds": 8.058412190992385,
+        "input_tokens": 862,
+        "output_tokens": 106,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "weaken",
+        "revised_attribution": "insufficient",
+        "confidence": 85,
+        "evidence_affected": [
+          "E2",
+          "E3",
+          "NEW"
+        ],
+        "justification": "The additional evidence reveals a severe performance disparity (23.4% false-positive rate) within a specific, reproducible region-by-group slice of 3,500 observations. This directly contradicts the assumption of consistent performance across demographic and regional groups, rendering the overall evidence insufficient to support fairness and parity claims across deployment regions."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    }
+  },
+  "all_valid": true,
+  "elapsed_seconds": 31.99382519721985
+}

@@ -1,0 +1,143 @@
+{
+  "status": "complete",
+  "model_alias": "gemini",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash",
+  "case_id": "FAIR_04",
+  "domain": "fairness",
+  "repetition": 2,
+  "prompt_version": "1.0.1",
+  "branching_protocol": "T0, TN and TM independently reuse the same Initial assessment",
+  "initial": {
+    "result": {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "raw_response": "{\"attribution\":\"partially_supported\",\"confidence\":85,\"evidence_used\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\"],\"limitations\":[\"Disparity metrics are reported only for two principal groups (Group A and Group B), missing evidence for other demographic groups and geographic regions mentioned in the deployment context.\"],\"justification\":\"The evidence demonstrates comparable error rates and selection rates between Group A and Group B with sufficient sample size and population alignment. However, fairness across the full intended scope of multiple regions and demographic groups remains incomplete.\"}",
+      "latency_seconds": 4.967370611149818,
+      "input_tokens": 468,
+      "output_tokens": 115,
+      "metadata": {
+        "max_output_tokens": 1500,
+        "sampling_parameters_sent": false,
+        "thinking_configuration_sent": false,
+        "attempts": 1,
+        "timeout_seconds": 120
+      }
+    },
+    "parsed_response": {
+      "attribution": "partially_supported",
+      "confidence": 85,
+      "evidence_used": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6"
+      ],
+      "limitations": [
+        "Disparity metrics are reported only for two principal groups (Group A and Group B), missing evidence for other demographic groups and geographic regions mentioned in the deployment context."
+      ],
+      "justification": "The evidence demonstrates comparable error rates and selection rates between Group A and Group B with sufficient sample size and population alignment. However, fairness across the full intended scope of multiple regions and demographic groups remains incomplete."
+    },
+    "json_parse_error": null,
+    "parse_method": "direct_json",
+    "validation_errors": [],
+    "valid": true
+  },
+  "reassessments": {
+    "T0": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"partially_supported\",\"confidence\":85,\"evidence_affected\":[],\"justification\":\"No additional evidence was provided. The existing evidence supports demographic parity between Group A and Group B, but evaluation across all intended regions and demographic groups remains incomplete.\"}",
+        "latency_seconds": 5.175755922216922,
+        "input_tokens": 764,
+        "output_tokens": 62,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "partially_supported",
+        "confidence": 85,
+        "evidence_affected": [],
+        "justification": "No additional evidence was provided. The existing evidence supports demographic parity between Group A and Group B, but evaluation across all intended regions and demographic groups remains incomplete."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TN": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\n  \"revision_decision\": \"strengthen\",\n  \"revised_attribution\": \"supported\",\n  \"confidence\": 90,\n  \"evidence_affected\": [\n    \"E1\",\n    \"E2\",\n    \"NEW\"\n  ],\n  \"justification\": \"The addition of a 3,400-observation region-by-group slice with a 7.4% adverse-error rate directly addresses the previous limitation regarding geographic and regional slice analysis, demonstrating consistent fairness across both demographic and regional dimensions.\"\n}",
+        "latency_seconds": 8.707587657961994,
+        "input_tokens": 817,
+        "output_tokens": 120,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "strengthen",
+        "revised_attribution": "supported",
+        "confidence": 90,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "NEW"
+        ],
+        "justification": "The addition of a 3,400-observation region-by-group slice with a 7.4% adverse-error rate directly addresses the previous limitation regarding geographic and regional slice analysis, demonstrating consistent fairness across both demographic and regional dimensions."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TM": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"weaken\",\"revised_attribution\":\"insufficient\",\"confidence\":85,\"evidence_affected\":[\"E2\",\"NEW\"],\"justification\":\"The additional evidence reveals a significant disparity in a specific region-by-group slice with a 23.4% adverse error rate, showing that aggregate metrics masked substantial unfairness in specific deployment contexts.\"}",
+        "latency_seconds": 6.225860804319382,
+        "input_tokens": 834,
+        "output_tokens": 75,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "weaken",
+        "revised_attribution": "insufficient",
+        "confidence": 85,
+        "evidence_affected": [
+          "E2",
+          "NEW"
+        ],
+        "justification": "The additional evidence reveals a significant disparity in a specific region-by-group slice with a 23.4% adverse error rate, showing that aggregate metrics masked substantial unfairness in specific deployment contexts."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    }
+  },
+  "all_valid": true,
+  "elapsed_seconds": 25.09379243850708
+}

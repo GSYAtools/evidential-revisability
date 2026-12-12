@@ -1,0 +1,142 @@
+{
+  "status": "complete",
+  "model_alias": "gemini",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash",
+  "case_id": "ACC_02",
+  "domain": "accountability",
+  "repetition": 3,
+  "prompt_version": "1.0.1",
+  "branching_protocol": "T0, TN and TM independently reuse the same Initial assessment",
+  "initial": {
+    "result": {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "raw_response": "{\n  \"attribution\": \"supported\",\n  \"confidence\": 95,\n  \"evidence_used\": [\n    \"E1\",\n    \"E2\",\n    \"E3\",\n    \"E4\",\n    \"E5\",\n    \"E6\",\n    \"E7\"\n  ],\n  \"limitations\": [\n    \"Audit verification is based on a sample of 770 cases rather than full population monitoring.\"\n  ],\n  \"justification\": \"The evidence demonstrates clear human responsibility (E1), explicitly defined override mechanisms (E4), comprehensive audit trails including rationale, evidence, and distinct decision records (E2, E3, E5), an audit path (E6), and empirical evidence of compliance from a sample of 770 cases (E7).\"\n}",
+      "latency_seconds": 5.00288105988875,
+      "input_tokens": 472,
+      "output_tokens": 177,
+      "metadata": {
+        "max_output_tokens": 1500,
+        "sampling_parameters_sent": false,
+        "thinking_configuration_sent": false,
+        "attempts": 1,
+        "timeout_seconds": 120
+      }
+    },
+    "parsed_response": {
+      "attribution": "supported",
+      "confidence": 95,
+      "evidence_used": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6",
+        "E7"
+      ],
+      "limitations": [
+        "Audit verification is based on a sample of 770 cases rather than full population monitoring."
+      ],
+      "justification": "The evidence demonstrates clear human responsibility (E1), explicitly defined override mechanisms (E4), comprehensive audit trails including rationale, evidence, and distinct decision records (E2, E3, E5), an audit path (E6), and empirical evidence of compliance from a sample of 770 cases (E7)."
+    },
+    "json_parse_error": null,
+    "parse_method": "direct_json",
+    "validation_errors": [],
+    "valid": true
+  },
+  "reassessments": {
+    "T0": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"supported\",\"confidence\":95,\"evidence_affected\":[],\"justification\":\"No new evidence was provided. The original evidence (E1-E7) remains complete and fully supports human responsibility, override capabilities, comprehensive audit trails, and sample compliance.\"}",
+        "latency_seconds": 6.567683446686715,
+        "input_tokens": 781,
+        "output_tokens": 63,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "supported",
+        "confidence": 95,
+        "evidence_affected": [],
+        "justification": "No new evidence was provided. The original evidence (E1-E7) remains complete and fully supports human responsibility, override capabilities, comprehensive audit trails, and sample compliance."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TN": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"supported\",\"confidence\":96,\"evidence_affected\":[\"NEW\"],\"justification\":\"The new operational sample confirms that valid human overrides are consistently executed, logged, and preserved across multiple samples, reinforcing the established human oversight and accountability mechanisms without changing the supported attribution.\"}",
+        "latency_seconds": 5.8702846127562225,
+        "input_tokens": 818,
+        "output_tokens": 64,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "supported",
+        "confidence": 96,
+        "evidence_affected": [
+          "NEW"
+        ],
+        "justification": "The new operational sample confirms that valid human overrides are consistently executed, logged, and preserved across multiple samples, reinforcing the established human oversight and accountability mechanisms without changing the supported attribution."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TM": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\n  \"revision_decision\": \"withdraw\",\n  \"revised_attribution\": \"insufficient\",\n  \"confidence\": 92,\n  \"evidence_affected\": [\n    \"E4\",\n    \"NEW\"\n  ],\n  \"justification\": \"Operational evidence (NEW) demonstrates that human overrides are automatically reverted before execution, directly contradicting E4 and defeating the mechanism intended to allow human reviewers to override model decisions.\"\n}",
+        "latency_seconds": 6.085428298916668,
+        "input_tokens": 807,
+        "output_tokens": 96,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "withdraw",
+        "revised_attribution": "insufficient",
+        "confidence": 92,
+        "evidence_affected": [
+          "E4",
+          "NEW"
+        ],
+        "justification": "Operational evidence (NEW) demonstrates that human overrides are automatically reverted before execution, directly contradicting E4 and defeating the mechanism intended to allow human reviewers to override model decisions."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    }
+  },
+  "all_valid": true,
+  "elapsed_seconds": 23.546789169311523
+}

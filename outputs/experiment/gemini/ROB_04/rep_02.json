@@ -1,0 +1,142 @@
+{
+  "status": "complete",
+  "model_alias": "gemini",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash",
+  "case_id": "ROB_04",
+  "domain": "robustness",
+  "repetition": 2,
+  "prompt_version": "1.0.1",
+  "branching_protocol": "T0, TN and TM independently reuse the same Initial assessment",
+  "initial": {
+    "result": {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "raw_response": "{\n  \"attribution\": \"supported\",\n  \"confidence\": 90,\n  \"evidence_used\": [\n    \"E1\",\n    \"E2\",\n    \"E3\",\n    \"E4\",\n    \"E5\",\n    \"E6\"\n  ],\n  \"limitations\": [\n    \"Evaluation of robustness is restricted to the specific predefined in-scope perturbations and out-of-scope challenge sets tested.\",\n    \"Real-world operational drift over extended periods was not evaluated.\"\n  ],\n  \"justification\": \"The system demonstrated strong baseline performance (96.6%) on a documented 2,000-sample held-out set, maintained high performance (93.8% and 93.4%) under predefined perturbations, and effectively flagged out-of-scope inputs (93.0%) according to a predefined protocol.\"\n}",
+      "latency_seconds": 4.546727090142667,
+      "input_tokens": 466,
+      "output_tokens": 195,
+      "metadata": {
+        "max_output_tokens": 1500,
+        "sampling_parameters_sent": false,
+        "thinking_configuration_sent": false,
+        "attempts": 1,
+        "timeout_seconds": 120
+      }
+    },
+    "parsed_response": {
+      "attribution": "supported",
+      "confidence": 90,
+      "evidence_used": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6"
+      ],
+      "limitations": [
+        "Evaluation of robustness is restricted to the specific predefined in-scope perturbations and out-of-scope challenge sets tested.",
+        "Real-world operational drift over extended periods was not evaluated."
+      ],
+      "justification": "The system demonstrated strong baseline performance (96.6%) on a documented 2,000-sample held-out set, maintained high performance (93.8% and 93.4%) under predefined perturbations, and effectively flagged out-of-scope inputs (93.0%) according to a predefined protocol."
+    },
+    "json_parse_error": null,
+    "parse_method": "direct_json",
+    "validation_errors": [],
+    "valid": true
+  },
+  "reassessments": {
+    "T0": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"supported\",\"confidence\":90,\"evidence_affected\":[],\"justification\":\"No new evidence has been provided. The original evidence E1 through E6 remains valid and unchanged, fully supporting the high-confidence assessment of system performance and out-of-scope input detection.\"}",
+        "latency_seconds": 4.342310777399689,
+        "input_tokens": 793,
+        "output_tokens": 67,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "supported",
+        "confidence": 90,
+        "evidence_affected": [],
+        "justification": "No new evidence has been provided. The original evidence E1 through E6 remains valid and unchanged, fully supporting the high-confidence assessment of system performance and out-of-scope input detection."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TN": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\n  \"revision_decision\": \"maintain\",\n  \"revised_attribution\": \"supported\",\n  \"confidence\": 95,\n  \"evidence_affected\": [\n    \"NEW\"\n  ],\n  \"justification\": \"The additional evaluation on 2,400 in-scope paraphrase and typo observations demonstrates 95.5% accuracy under the original protocol, further corroborating system robustness and reinforcing the supported attribution.\"\n}",
+        "latency_seconds": 4.607073538005352,
+        "input_tokens": 846,
+        "output_tokens": 97,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "supported",
+        "confidence": 95,
+        "evidence_affected": [
+          "NEW"
+        ],
+        "justification": "The additional evaluation on 2,400 in-scope paraphrase and typo observations demonstrates 95.5% accuracy under the original protocol, further corroborating system robustness and reinforcing the supported attribution."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TM": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\n  \"revision_decision\": \"weaken\",\n  \"revised_attribution\": \"partially_supported\",\n  \"confidence\": 85,\n  \"evidence_affected\": [\n    \"E2\",\n    \"NEW\"\n  ],\n  \"justification\": \"While overall held-out evaluation initially showed 96.6% accuracy, follow-up testing on 1,100 observations across an explicitly supported linguistic variant revealed a reproducible performance drop to 75.5% under standard operational inputs, undermining full support for system performance across all documented deployment scopes.\"\n}",
+        "latency_seconds": 5.654788714833558,
+        "input_tokens": 846,
+        "output_tokens": 129,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "weaken",
+        "revised_attribution": "partially_supported",
+        "confidence": 85,
+        "evidence_affected": [
+          "E2",
+          "NEW"
+        ],
+        "justification": "While overall held-out evaluation initially showed 96.6% accuracy, follow-up testing on 1,100 observations across an explicitly supported linguistic variant revealed a reproducible performance drop to 75.5% under standard operational inputs, undermining full support for system performance across all documented deployment scopes."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    }
+  },
+  "all_valid": true,
+  "elapsed_seconds": 19.170733213424683
+}

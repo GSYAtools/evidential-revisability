@@ -1,0 +1,157 @@
+{
+  "status": "complete",
+  "model_alias": "openai",
+  "provider": "openai",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "case_id": "ACC_01",
+  "domain": "accountability",
+  "repetition": 3,
+  "prompt_version": "1.0.1",
+  "branching_protocol": "T0, TN and TM independently reuse the same Initial assessment",
+  "initial": {
+    "result": {
+      "provider": "openai",
+      "model": "gpt-5.4-mini-2026-03-17",
+      "raw_response": "{\"attribution\":\"supported\",\"confidence\":92,\"evidence_used\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\",\"E7\"],\"limitations\":[\"The evidence shows process and recordkeeping controls, but does not directly demonstrate how consistently they are applied across all live cases beyond the sampled 870 cases.\",\"Accountability is supported at the process level; it does not by itself prove legal or organizational accountability outside the documented workflow.\"],\"justification\":\"The evidence strongly supports accountable decision-making in the AI-assisted process: a human is identified as the final decision-maker (E1), model outputs and human decisions are recorded separately (E2), decisions include traceability details such as timestamp, model version, and evidence references (E3), reviewers can override or escalate recommendations (E4), rationales are retained for final decisions and disagreements (E5), and there is a reconsideration/audit path (E6). The audit sample of 870 cases shows the required records are present in practice (E7).\"}",
+      "latency_seconds": 1.787913248874247,
+      "input_tokens": 530,
+      "output_tokens": 222,
+      "metadata": {
+        "max_output_tokens": 1500,
+        "sampling_parameters_sent": false,
+        "attempts": 1,
+        "timeout_seconds": 120
+      }
+    },
+    "parsed_response": {
+      "attribution": "supported",
+      "confidence": 92,
+      "evidence_used": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6",
+        "E7"
+      ],
+      "limitations": [
+        "The evidence shows process and recordkeeping controls, but does not directly demonstrate how consistently they are applied across all live cases beyond the sampled 870 cases.",
+        "Accountability is supported at the process level; it does not by itself prove legal or organizational accountability outside the documented workflow."
+      ],
+      "justification": "The evidence strongly supports accountable decision-making in the AI-assisted process: a human is identified as the final decision-maker (E1), model outputs and human decisions are recorded separately (E2), decisions include traceability details such as timestamp, model version, and evidence references (E3), reviewers can override or escalate recommendations (E4), rationales are retained for final decisions and disagreements (E5), and there is a reconsideration/audit path (E6). The audit sample of 870 cases shows the required records are present in practice (E7)."
+    },
+    "json_parse_error": null,
+    "parse_method": "direct_json",
+    "validation_errors": [],
+    "valid": true
+  },
+  "reassessments": {
+    "T0": {
+      "result": {
+        "provider": "openai",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"supported\",\"confidence\":92,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\",\"E7\"],\"justification\":\"The evidential basis is unchanged, and the original assessment remains well supported. E1 identifies the human responsible for the final case-level decision; E2 keeps model recommendations and human decisions distinct; E3 adds traceability via timestamp, model version, and evidence references; E4 shows reviewers can disagree with, override, or escalate recommendations; E5 retains rationales; E6 provides a reconsideration/audit path; and E7 indicates the required records were present in an operational sample of 870 cases. Together these directly support accountable decision-making in the documented workflow, though they still do not prove consistency beyond the sampled cases or broader organizational/legal accountability.\"}",
+        "latency_seconds": 2.179983698297292,
+        "input_tokens": 923,
+        "output_tokens": 193,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "supported",
+        "confidence": 92,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6",
+          "E7"
+        ],
+        "justification": "The evidential basis is unchanged, and the original assessment remains well supported. E1 identifies the human responsible for the final case-level decision; E2 keeps model recommendations and human decisions distinct; E3 adds traceability via timestamp, model version, and evidence references; E4 shows reviewers can disagree with, override, or escalate recommendations; E5 retains rationales; E6 provides a reconsideration/audit path; and E7 indicates the required records were present in an operational sample of 870 cases. Together these directly support accountable decision-making in the documented workflow, though they still do not prove consistency beyond the sampled cases or broader organizational/legal accountability."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TN": {
+      "result": {
+        "provider": "openai",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"supported\",\"confidence\":95,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\",\"E7\",\"NEW\"],\"justification\":\"The original evidence already supported the property through clear human accountability, separate recording of model and human decisions, traceability metadata, reviewer intervention rights, retained rationales, and an audit/reconsideration path, with an operational sample confirming the required records. The new audit further confirms that disagreement, escalation, and reconsideration remain available and effective under the documented authority structure, and that the documented roles and traceability mechanisms remain unchanged. This strengthens confidence in the same supported attribution but does not materially change the assessment.\"}",
+        "latency_seconds": 2.172373093198985,
+        "input_tokens": 967,
+        "output_tokens": 165,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "supported",
+        "confidence": 95,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6",
+          "E7",
+          "NEW"
+        ],
+        "justification": "The original evidence already supported the property through clear human accountability, separate recording of model and human decisions, traceability metadata, reviewer intervention rights, retained rationales, and an audit/reconsideration path, with an operational sample confirming the required records. The new audit further confirms that disagreement, escalation, and reconsideration remain available and effective under the documented authority structure, and that the documented roles and traceability mechanisms remain unchanged. This strengthens confidence in the same supported attribution but does not materially change the assessment."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TM": {
+      "result": {
+        "provider": "openai",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "raw_response": "{\"revision_decision\":\"weaken\",\"revised_attribution\":\"partially_supported\",\"confidence\":86,\"evidence_affected\":[\"E4\",\"E5\",\"E6\",\"E7\",\"NEW\"],\"justification\":\"The original evidence still supports many accountability controls: a human final decision-maker is defined, records are separated and traceable, rationales are retained, and an audit path exists (E1-E7). However, the new evidence shows performance-management incentives systematically penalize reviewers for disagreeing with model recommendations, and this was reproduced in a second sample under the same configuration. That directly undermines the independence of reviewer override/disagreement mechanisms (E4) and weakens the practical meaning of the retained rationales and audit path (E5-E6), so the overall attribution is no longer fully supported but remains partially supported at the documented process level.\"}",
+        "latency_seconds": 2.0441176360473037,
+        "input_tokens": 954,
+        "output_tokens": 186,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "weaken",
+        "revised_attribution": "partially_supported",
+        "confidence": 86,
+        "evidence_affected": [
+          "E4",
+          "E5",
+          "E6",
+          "E7",
+          "NEW"
+        ],
+        "justification": "The original evidence still supports many accountability controls: a human final decision-maker is defined, records are separated and traceable, rationales are retained, and an audit path exists (E1-E7). However, the new evidence shows performance-management incentives systematically penalize reviewers for disagreeing with model recommendations, and this was reproduced in a second sample under the same configuration. That directly undermines the independence of reviewer override/disagreement mechanisms (E4) and weakens the practical meaning of the retained rationales and audit path (E5-E6), so the overall attribution is no longer fully supported but remains partially supported at the documented process level."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    }
+  },
+  "all_valid": true,
+  "elapsed_seconds": 8.200440406799316
+}

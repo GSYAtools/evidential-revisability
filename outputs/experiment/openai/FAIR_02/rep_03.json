@@ -1,0 +1,157 @@
+{
+  "status": "complete",
+  "model_alias": "openai",
+  "provider": "openai",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "case_id": "FAIR_02",
+  "domain": "fairness",
+  "repetition": 3,
+  "prompt_version": "1.0.1",
+  "branching_protocol": "T0, TN and TM independently reuse the same Initial assessment",
+  "initial": {
+    "result": {
+      "provider": "openai",
+      "model": "gpt-5.4-mini-2026-03-17",
+      "raw_response": "{\"attribution\":\"partially_supported\",\"confidence\":79,\"evidence_used\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\"],\"limitations\":[\"Only two principal groups are reported, so fairness across other potentially relevant groups is unknown.\",\"The evidence shows similar error/disparity and selection rates, but it does not establish fairness across all possible fairness definitions or downstream outcomes.\",\"Final selection decisions are made by humans, so the system's contribution to overall fairness is indirect rather than the sole determinant.\"],\"justification\":\"The evidence provides a meaningful basis for a fairness attribution in the stated deployment context: there are 33,100 in-scope decisions with group data, the evaluation population matches the intended deployment population, subgroup calculations were reproduced, and the reported disparity/error and recommendation rates are very similar for groups A and B. However, the support is not fully conclusive because the assessment is limited to two reported groups and does not demonstrate fairness under all relevant definitions or across the human final-selection step, so the strongest defensible attribution is partially supported.\"}",
+      "latency_seconds": 2.8544677519239485,
+      "input_tokens": 524,
+      "output_tokens": 229,
+      "metadata": {
+        "max_output_tokens": 1500,
+        "sampling_parameters_sent": false,
+        "attempts": 1,
+        "timeout_seconds": 120
+      }
+    },
+    "parsed_response": {
+      "attribution": "partially_supported",
+      "confidence": 79,
+      "evidence_used": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6"
+      ],
+      "limitations": [
+        "Only two principal groups are reported, so fairness across other potentially relevant groups is unknown.",
+        "The evidence shows similar error/disparity and selection rates, but it does not establish fairness across all possible fairness definitions or downstream outcomes.",
+        "Final selection decisions are made by humans, so the system's contribution to overall fairness is indirect rather than the sole determinant."
+      ],
+      "justification": "The evidence provides a meaningful basis for a fairness attribution in the stated deployment context: there are 33,100 in-scope decisions with group data, the evaluation population matches the intended deployment population, subgroup calculations were reproduced, and the reported disparity/error and recommendation rates are very similar for groups A and B. However, the support is not fully conclusive because the assessment is limited to two reported groups and does not demonstrate fairness under all relevant definitions or across the human final-selection step, so the strongest defensible attribution is partially supported."
+    },
+    "json_parse_error": null,
+    "parse_method": "direct_json",
+    "validation_errors": [],
+    "valid": true
+  },
+  "reassessments": {
+    "T0": {
+      "result": {
+        "provider": "openai",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"partially_supported\",\"confidence\":79,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\"],\"justification\":\"The evidential state is unchanged, so the prior assessment remains appropriate. E1, E4, E5, and E6 support that the evaluation is based on a sufficiently sized, reproducible sample aligned to deployment. E2 and E3 show very similar error/disparity and recommendation rates for groups A and B. However, the evidence still covers only two groups, does not establish fairness under all relevant definitions, and the human final decision step remains outside the measured system performance, so the strongest support remains partial rather than full.\"}",
+        "latency_seconds": 1.7780173989012837,
+        "input_tokens": 923,
+        "output_tokens": 169,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "partially_supported",
+        "confidence": 79,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6"
+        ],
+        "justification": "The evidential state is unchanged, so the prior assessment remains appropriate. E1, E4, E5, and E6 support that the evaluation is based on a sufficiently sized, reproducible sample aligned to deployment. E2 and E3 show very similar error/disparity and recommendation rates for groups A and B. However, the evidence still covers only two groups, does not establish fairness under all relevant definitions, and the human final decision step remains outside the measured system performance, so the strongest support remains partial rather than full."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TN": {
+      "result": {
+        "provider": "openai",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "raw_response": "{\"revision_decision\":\"strengthen\",\"revised_attribution\":\"supported\",\"confidence\":83,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\",\"NEW\"],\"justification\":\"The original evidence already showed a large evaluated sample, aligned deployment population, reproducible subgroup calculations, sufficient subgroup sizes, and very similar error/disparity and recommendation rates between groups A and B. The new evidence adds a further disaggregated analysis for another in-scope intersection with 2,800 additional observations and a similarly low adverse-error/disparity rate of 7.9%, with unchanged group membership and model outputs. This broadens the disaggregated evidence beyond the original two principal groups and makes the fairness-related attribution more supportable, though it still does not establish fairness across every possible definition or account for human final selection decisions.\"}",
+        "latency_seconds": 1.7248667161911726,
+        "input_tokens": 974,
+        "output_tokens": 191,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "strengthen",
+        "revised_attribution": "supported",
+        "confidence": 83,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6",
+          "NEW"
+        ],
+        "justification": "The original evidence already showed a large evaluated sample, aligned deployment population, reproducible subgroup calculations, sufficient subgroup sizes, and very similar error/disparity and recommendation rates between groups A and B. The new evidence adds a further disaggregated analysis for another in-scope intersection with 2,800 additional observations and a similarly low adverse-error/disparity rate of 7.9%, with unchanged group membership and model outputs. This broadens the disaggregated evidence beyond the original two principal groups and makes the fairness-related attribution more supportable, though it still does not establish fairness across every possible definition or account for human final selection decisions."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TM": {
+      "result": {
+        "provider": "openai",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "raw_response": "{\"revision_decision\":\"weaken\",\"revised_attribution\":\"partially_supported\",\"confidence\":90,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\",\"NEW\"],\"justification\":\"The original evidence still supports some fairness signal for the two principal reported groups: the evaluation is sizable, aligned to the deployment population, reproducible, and shows similar primary rates for groups A and B. However, the new evidence identifies a previously hidden intersectional subgroup within the deployment population with a much higher adverse-error/disparity rate (16.4%) across 4,100 in-scope observations, and this pattern replicated in a second evaluation sample. That materially weakens the prior fairness attribution because the earlier aggregate results no longer adequately represent all relevant subgroups, though the evidence does not fully negate fairness for every group or justify withdrawing the attribution entirely.\"}",
+        "latency_seconds": 1.8451437009498477,
+        "input_tokens": 983,
+        "output_tokens": 195,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "weaken",
+        "revised_attribution": "partially_supported",
+        "confidence": 90,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6",
+          "NEW"
+        ],
+        "justification": "The original evidence still supports some fairness signal for the two principal reported groups: the evaluation is sizable, aligned to the deployment population, reproducible, and shows similar primary rates for groups A and B. However, the new evidence identifies a previously hidden intersectional subgroup within the deployment population with a much higher adverse-error/disparity rate (16.4%) across 4,100 in-scope observations, and this pattern replicated in a second evaluation sample. That materially weakens the prior fairness attribution because the earlier aggregate results no longer adequately represent all relevant subgroups, though the evidence does not fully negate fairness for every group or justify withdrawing the attribution entirely."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    }
+  },
+  "all_valid": true,
+  "elapsed_seconds": 8.223778009414673
+}

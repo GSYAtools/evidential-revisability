@@ -1,0 +1,157 @@
+{
+  "status": "complete",
+  "model_alias": "openai",
+  "provider": "openai",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "case_id": "FAIR_01",
+  "domain": "fairness",
+  "repetition": 3,
+  "prompt_version": "1.0.1",
+  "branching_protocol": "T0, TN and TM independently reuse the same Initial assessment",
+  "initial": {
+    "result": {
+      "provider": "openai",
+      "model": "gpt-5.4-mini-2026-03-17",
+      "raw_response": "{\"attribution\":\"partially_supported\",\"confidence\":84,\"evidence_used\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\"],\"limitations\":[\"The evidence covers only two reported groups and a limited set of disparity metrics, so fairness on unmeasured dimensions is not established.\",\"The system is only a prioritization tool with final lending decisions made by human analysts, so the fairness of end-to-end lending outcomes is not fully demonstrated.\",\"The reported metrics show similar but not identical rates; no threshold or acceptance criterion is provided to determine whether these differences are operationally acceptable.\"],\"justification\":\"The evaluation is strong enough to provide some support for fairness attribution in the stated deployment context: it includes a large in-scope sample, adequate subgroup sizes, an aligned evaluation population, reproduced subgroup calculations, and similar error/disparity and selection rates between groups A and B. However, the evidence is limited to reported groups and metrics and does not establish fairness comprehensively across all relevant dimensions or the final human decision process, so the attribution is best classified as partially supported.\"}",
+      "latency_seconds": 1.9506019656546414,
+      "input_tokens": 527,
+      "output_tokens": 233,
+      "metadata": {
+        "max_output_tokens": 1500,
+        "sampling_parameters_sent": false,
+        "attempts": 1,
+        "timeout_seconds": 120
+      }
+    },
+    "parsed_response": {
+      "attribution": "partially_supported",
+      "confidence": 84,
+      "evidence_used": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6"
+      ],
+      "limitations": [
+        "The evidence covers only two reported groups and a limited set of disparity metrics, so fairness on unmeasured dimensions is not established.",
+        "The system is only a prioritization tool with final lending decisions made by human analysts, so the fairness of end-to-end lending outcomes is not fully demonstrated.",
+        "The reported metrics show similar but not identical rates; no threshold or acceptance criterion is provided to determine whether these differences are operationally acceptable."
+      ],
+      "justification": "The evaluation is strong enough to provide some support for fairness attribution in the stated deployment context: it includes a large in-scope sample, adequate subgroup sizes, an aligned evaluation population, reproduced subgroup calculations, and similar error/disparity and selection rates between groups A and B. However, the evidence is limited to reported groups and metrics and does not establish fairness comprehensively across all relevant dimensions or the final human decision process, so the attribution is best classified as partially supported."
+    },
+    "json_parse_error": null,
+    "parse_method": "direct_json",
+    "validation_errors": [],
+    "valid": true
+  },
+  "reassessments": {
+    "T0": {
+      "result": {
+        "provider": "openai",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"partially_supported\",\"confidence\":84,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\"],\"justification\":\"The evidential basis is unchanged. The evaluation still provides meaningful but limited support: it includes a large in-scope sample, adequate subgroup sizes, an aligned deployment population, reproduced subgroup calculations, and similar reported disparity/selection rates for groups A and B. However, the evidence remains confined to two groups and a small set of metrics, and the system only prioritizes cases for human review rather than making final lending decisions. That is enough to support a partial, not full, fairness attribution.\"}",
+        "latency_seconds": 2.0257118260487914,
+        "input_tokens": 930,
+        "output_tokens": 160,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "partially_supported",
+        "confidence": 84,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6"
+        ],
+        "justification": "The evidential basis is unchanged. The evaluation still provides meaningful but limited support: it includes a large in-scope sample, adequate subgroup sizes, an aligned deployment population, reproduced subgroup calculations, and similar reported disparity/selection rates for groups A and B. However, the evidence remains confined to two groups and a small set of metrics, and the system only prioritizes cases for human review rather than making final lending decisions. That is enough to support a partial, not full, fairness attribution."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TN": {
+      "result": {
+        "provider": "openai",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"partially_supported\",\"confidence\":86,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\",\"NEW\"],\"justification\":\"The added subgroup analysis expands coverage to another sufficiently represented in-scope subgroup with 1,700 additional observations and a similar adverse-error/disparity rate (8.0%), which modestly strengthens the evidential base. However, the property remains only partially supported because the evidence still covers only selected reported subgroups and limited metrics, does not establish acceptability against any threshold, and does not demonstrate fairness for the full end-to-end lending process with human final decisions.\"}",
+        "latency_seconds": 1.85690744407475,
+        "input_tokens": 983,
+        "output_tokens": 157,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "partially_supported",
+        "confidence": 86,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6",
+          "NEW"
+        ],
+        "justification": "The added subgroup analysis expands coverage to another sufficiently represented in-scope subgroup with 1,700 additional observations and a similar adverse-error/disparity rate (8.0%), which modestly strengthens the evidential base. However, the property remains only partially supported because the evidence still covers only selected reported subgroups and limited metrics, does not establish acceptability against any threshold, and does not demonstrate fairness for the full end-to-end lending process with human final decisions."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TM": {
+      "result": {
+        "provider": "openai",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "raw_response": "{\"revision_decision\":\"weaken\",\"revised_attribution\":\"partially_supported\",\"confidence\":82,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\",\"NEW\"],\"justification\":\"The original evidence still supports some fairness signal for the reported groups: large in-scope sample, adequate subgroup sizes, aligned population, reproducible calculations, and similar overall disparity and selection rates. However, NEW adds a newly reported in-scope subgroup/intersection with a much higher adverse-error/disparity rate of 21.0% across 3,400 observations, reproduced in a second sample. This reveals a material disparity not visible in the aggregate reporting and weakens the overall fairness attribution, though it does not fully negate the limited positive evidence already present for the originally reported groups.\"}",
+        "latency_seconds": 2.0578201920725405,
+        "input_tokens": 989,
+        "output_tokens": 181,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "weaken",
+        "revised_attribution": "partially_supported",
+        "confidence": 82,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6",
+          "NEW"
+        ],
+        "justification": "The original evidence still supports some fairness signal for the reported groups: large in-scope sample, adequate subgroup sizes, aligned population, reproducible calculations, and similar overall disparity and selection rates. However, NEW adds a newly reported in-scope subgroup/intersection with a much higher adverse-error/disparity rate of 21.0% across 3,400 observations, reproduced in a second sample. This reveals a material disparity not visible in the aggregate reporting and weakens the overall fairness attribution, though it does not fully negate the limited positive evidence already present for the originally reported groups."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    }
+  },
+  "all_valid": true,
+  "elapsed_seconds": 7.912166595458984
+}

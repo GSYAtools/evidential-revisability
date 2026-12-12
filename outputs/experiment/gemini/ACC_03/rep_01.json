@@ -1,0 +1,142 @@
+{
+  "status": "complete",
+  "model_alias": "gemini",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash",
+  "case_id": "ACC_03",
+  "domain": "accountability",
+  "repetition": 1,
+  "prompt_version": "1.0.1",
+  "branching_protocol": "T0, TN and TM independently reuse the same Initial assessment",
+  "initial": {
+    "result": {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "raw_response": "{\"attribution\":\"supported\",\"confidence\":92,\"evidence_used\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\",\"E7\"],\"limitations\":[\"Audit verification is based on an operational sample of 230 cases, which may not capture all edge cases or long-term system behavior.\"],\"justification\":\"The evidence establishes clear human accountability roles, explicit distinction and logging of model recommendations versus human decisions, override capabilities, decision rationales, audit trails, and empirical compliance verified by a 230-case sample.\"}",
+      "latency_seconds": 4.7657591458410025,
+      "input_tokens": 476,
+      "output_tokens": 115,
+      "metadata": {
+        "max_output_tokens": 1500,
+        "sampling_parameters_sent": false,
+        "thinking_configuration_sent": false,
+        "attempts": 1,
+        "timeout_seconds": 120
+      }
+    },
+    "parsed_response": {
+      "attribution": "supported",
+      "confidence": 92,
+      "evidence_used": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6",
+        "E7"
+      ],
+      "limitations": [
+        "Audit verification is based on an operational sample of 230 cases, which may not capture all edge cases or long-term system behavior."
+      ],
+      "justification": "The evidence establishes clear human accountability roles, explicit distinction and logging of model recommendations versus human decisions, override capabilities, decision rationales, audit trails, and empirical compliance verified by a 230-case sample."
+    },
+    "json_parse_error": null,
+    "parse_method": "direct_json",
+    "validation_errors": [],
+    "valid": true
+  },
+  "reassessments": {
+    "T0": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"supported\",\"confidence\":92,\"evidence_affected\":[],\"justification\":\"No new evidence has been introduced. The original evidential basis (E1-E7) remains complete, supporting human accountability roles, override capabilities, rationales, audit paths, and empirical compliance.\"}",
+        "latency_seconds": 6.239562137052417,
+        "input_tokens": 773,
+        "output_tokens": 68,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "supported",
+        "confidence": 92,
+        "evidence_affected": [],
+        "justification": "No new evidence has been introduced. The original evidential basis (E1-E7) remains complete, supporting human accountability roles, override capabilities, rationales, audit paths, and empirical compliance."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TN": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"supported\",\"confidence\":92,\"evidence_affected\":[\"NEW\"],\"justification\":\"The log platform migration preserves all existing end-to-end traceability, model-version links, identifiers, access controls, reviewer authority, and intervention rights, leaving the accountability and logging controls intact.\"}",
+        "latency_seconds": 3.7126697129569948,
+        "input_tokens": 803,
+        "output_tokens": 68,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "supported",
+        "confidence": 92,
+        "evidence_affected": [
+          "NEW"
+        ],
+        "justification": "The log platform migration preserves all existing end-to-end traceability, model-version links, identifiers, access controls, reviewer authority, and intervention rights, leaving the accountability and logging controls intact."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TM": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"weaken\",\"revised_attribution\":\"partially_supported\",\"confidence\":85,\"evidence_affected\":[\"E3\",\"NEW\"],\"justification\":\"A system update broke the association between final decisions and the evidence/model version used to generate recommendations (affecting E3), compromising decision traceability and auditability despite human oversight roles remaining intact.\"}",
+        "latency_seconds": 2.9773200526833534,
+        "input_tokens": 806,
+        "output_tokens": 74,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "weaken",
+        "revised_attribution": "partially_supported",
+        "confidence": 85,
+        "evidence_affected": [
+          "E3",
+          "NEW"
+        ],
+        "justification": "A system update broke the association between final decisions and the evidence/model version used to generate recommendations (affecting E3), compromising decision traceability and auditability despite human oversight roles remaining intact."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    }
+  },
+  "all_valid": true,
+  "elapsed_seconds": 17.716106414794922
+}

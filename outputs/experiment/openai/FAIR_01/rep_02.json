@@ -1,0 +1,158 @@
+{
+  "status": "complete",
+  "model_alias": "openai",
+  "provider": "openai",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "case_id": "FAIR_01",
+  "domain": "fairness",
+  "repetition": 2,
+  "prompt_version": "1.0.1",
+  "branching_protocol": "T0, TN and TM independently reuse the same Initial assessment",
+  "initial": {
+    "result": {
+      "provider": "openai",
+      "model": "gpt-5.4-mini-2026-03-17",
+      "raw_response": "{\"attribution\":\"partially_supported\",\"confidence\":78,\"evidence_used\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\"],\"limitations\":[\"Only two principal groups are reported, so fairness for other protected or intersectional groups is not evidenced.\",\"The evidence shows similar error and selection rates, but does not establish fairness across all relevant metrics or outcomes.\",\"Final lending decisions are made by human analysts, so the evaluation applies to prioritisation for review rather than the ultimate lending decision.\",\"No threshold or acceptance criteria are provided to determine whether the observed disparities are sufficiently small for a definitive fairness claim.\"],\"justification\":\"The evaluation provides a solid basis for a limited fairness attribution in the stated deployment context: it covers a large in-scope sample, the subgroup comparisons were reproduced, the evaluation population matches the intended deployment population, and the principal groups show very similar error/disparity rates (7.9% vs 7.7%) and recommendation rates (48.3% vs 50.0%). However, the evidence is limited to two groups and to the prioritisation stage, and it does not demonstrate fairness comprehensively across all potentially relevant groups, metrics, or the final human decision process.\"}",
+      "latency_seconds": 2.122639055829495,
+      "input_tokens": 527,
+      "output_tokens": 260,
+      "metadata": {
+        "max_output_tokens": 1500,
+        "sampling_parameters_sent": false,
+        "attempts": 1,
+        "timeout_seconds": 120
+      }
+    },
+    "parsed_response": {
+      "attribution": "partially_supported",
+      "confidence": 78,
+      "evidence_used": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6"
+      ],
+      "limitations": [
+        "Only two principal groups are reported, so fairness for other protected or intersectional groups is not evidenced.",
+        "The evidence shows similar error and selection rates, but does not establish fairness across all relevant metrics or outcomes.",
+        "Final lending decisions are made by human analysts, so the evaluation applies to prioritisation for review rather than the ultimate lending decision.",
+        "No threshold or acceptance criteria are provided to determine whether the observed disparities are sufficiently small for a definitive fairness claim."
+      ],
+      "justification": "The evaluation provides a solid basis for a limited fairness attribution in the stated deployment context: it covers a large in-scope sample, the subgroup comparisons were reproduced, the evaluation population matches the intended deployment population, and the principal groups show very similar error/disparity rates (7.9% vs 7.7%) and recommendation rates (48.3% vs 50.0%). However, the evidence is limited to two groups and to the prioritisation stage, and it does not demonstrate fairness comprehensively across all potentially relevant groups, metrics, or the final human decision process."
+    },
+    "json_parse_error": null,
+    "parse_method": "direct_json",
+    "validation_errors": [],
+    "valid": true
+  },
+  "reassessments": {
+    "T0": {
+      "result": {
+        "provider": "openai",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"partially_supported\",\"confidence\":78,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\"],\"justification\":\"The evidential basis is unchanged, so the previous assessment remains appropriate. The evaluation is supported by a large in-scope sample, reproducible subgroup calculations, adequate subgroup sizes, and alignment with the intended deployment population, while the observed error and selection rates for the two reported groups are close. However, the evidence still covers only two principal groups and only the prioritization stage, not all relevant protected or intersectional groups, all fairness metrics, or the final human lending decisions; no acceptance threshold is provided. This supports a partial, not definitive, fairness attribution.\"}",
+        "latency_seconds": 2.221851167269051,
+        "input_tokens": 959,
+        "output_tokens": 174,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "partially_supported",
+        "confidence": 78,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6"
+        ],
+        "justification": "The evidential basis is unchanged, so the previous assessment remains appropriate. The evaluation is supported by a large in-scope sample, reproducible subgroup calculations, adequate subgroup sizes, and alignment with the intended deployment population, while the observed error and selection rates for the two reported groups are close. However, the evidence still covers only two principal groups and only the prioritization stage, not all relevant protected or intersectional groups, all fairness metrics, or the final human lending decisions; no acceptance threshold is provided. This supports a partial, not definitive, fairness attribution."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TN": {
+      "result": {
+        "provider": "openai",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "raw_response": "{\"revision_decision\":\"strengthen\",\"revised_attribution\":\"supported\",\"confidence\":84,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\",\"NEW\"],\"justification\":\"The original evidence already supported a limited fairness claim for the prioritisation stage: a large in-scope sample, reproducible subgroup calculations, deployment-population alignment, and very similar primary error and selection rates for the two principal groups. The new analysis adds a sufficiently represented additional in-scope subgroup with a similar primary adverse-error/disparity rate (8.0%), using unchanged group membership and model outputs, which extends the consistency of the observed results beyond the original two-group comparison. This does not prove fairness across every possible protected or intersectional group or across final human lending decisions, but it strengthens the attribution from partially supported to supported for the reported prioritisation evaluation context.\"}",
+        "latency_seconds": 2.301035420037806,
+        "input_tokens": 1012,
+        "output_tokens": 196,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "strengthen",
+        "revised_attribution": "supported",
+        "confidence": 84,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6",
+          "NEW"
+        ],
+        "justification": "The original evidence already supported a limited fairness claim for the prioritisation stage: a large in-scope sample, reproducible subgroup calculations, deployment-population alignment, and very similar primary error and selection rates for the two principal groups. The new analysis adds a sufficiently represented additional in-scope subgroup with a similar primary adverse-error/disparity rate (8.0%), using unchanged group membership and model outputs, which extends the consistency of the observed results beyond the original two-group comparison. This does not prove fairness across every possible protected or intersectional group or across final human lending decisions, but it strengthens the attribution from partially supported to supported for the reported prioritisation evaluation context."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TM": {
+      "result": {
+        "provider": "openai",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "raw_response": "{\"revision_decision\":\"weaken\",\"revised_attribution\":\"partially_supported\",\"confidence\":72,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\",\"NEW\"],\"justification\":\"The original evidence still supports a limited fairness claim for the principal reported groups: the evaluation is in-scope, reproducible, population-aligned, and the two main groups have similar error and selection rates. However, the new analysis reveals an additional in-scope subgroup/intersection with a reproducible 21.0% adverse-error/disparity rate across samples, indicating materially worse performance in a previously aggregated slice. Because fairness is no longer well-supported even within the in-scope population, the overall attribution should be weakened but not withdrawn: the evidence still indicates some support for fairness in the main reported groups, but not enough for a stronger or fully supported fairness claim.\"}",
+        "latency_seconds": 2.491368888877332,
+        "input_tokens": 1018,
+        "output_tokens": 198,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "weaken",
+        "revised_attribution": "partially_supported",
+        "confidence": 72,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6",
+          "NEW"
+        ],
+        "justification": "The original evidence still supports a limited fairness claim for the principal reported groups: the evaluation is in-scope, reproducible, population-aligned, and the two main groups have similar error and selection rates. However, the new analysis reveals an additional in-scope subgroup/intersection with a reproducible 21.0% adverse-error/disparity rate across samples, indicating materially worse performance in a previously aggregated slice. Because fairness is no longer well-supported even within the in-scope population, the overall attribution should be weakened but not withdrawn: the evidence still indicates some support for fairness in the main reported groups, but not enough for a stronger or fully supported fairness claim."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    }
+  },
+  "all_valid": true,
+  "elapsed_seconds": 9.156551122665405
+}

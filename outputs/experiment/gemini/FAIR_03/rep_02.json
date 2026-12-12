@@ -1,0 +1,149 @@
+{
+  "status": "complete",
+  "model_alias": "gemini",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash",
+  "case_id": "FAIR_03",
+  "domain": "fairness",
+  "repetition": 2,
+  "prompt_version": "1.0.1",
+  "branching_protocol": "T0, TN and TM independently reuse the same Initial assessment",
+  "initial": {
+    "result": {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "raw_response": "{\n  \"attribution\": \"partially_supported\",\n  \"confidence\": 80,\n  \"evidence_used\": [\n    \"E1\",\n    \"E2\",\n    \"E3\",\n    \"E4\",\n    \"E5\",\n    \"E6\"\n  ],\n  \"limitations\": [\n    \"Evaluation reports results primarily for two principal groups (A and B), leaving potential disparities in other demographic or intersectional subgroups unexamined.\",\n    \"While AI prioritization recommendations show minimal disparity, the evidence does not detail final decision metrics following human staff interaction.\"\n  ],\n  \"justification\": \"The evidence demonstrates low demographic disparities in both selection rates (48.6% vs 49.0%) and error metrics (5.7% vs 5.2%) across a reproduced, representative sample of 49,700 decisions. However, attribution is only partially supported because analysis is restricted to the principal groups and does not isolate the ultimate human decision outcomes.\"\n}",
+      "latency_seconds": 7.557697782292962,
+      "input_tokens": 469,
+      "output_tokens": 218,
+      "metadata": {
+        "max_output_tokens": 1500,
+        "sampling_parameters_sent": false,
+        "thinking_configuration_sent": false,
+        "attempts": 1,
+        "timeout_seconds": 120
+      }
+    },
+    "parsed_response": {
+      "attribution": "partially_supported",
+      "confidence": 80,
+      "evidence_used": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6"
+      ],
+      "limitations": [
+        "Evaluation reports results primarily for two principal groups (A and B), leaving potential disparities in other demographic or intersectional subgroups unexamined.",
+        "While AI prioritization recommendations show minimal disparity, the evidence does not detail final decision metrics following human staff interaction."
+      ],
+      "justification": "The evidence demonstrates low demographic disparities in both selection rates (48.6% vs 49.0%) and error metrics (5.7% vs 5.2%) across a reproduced, representative sample of 49,700 decisions. However, attribution is only partially supported because analysis is restricted to the principal groups and does not isolate the ultimate human decision outcomes."
+    },
+    "json_parse_error": null,
+    "parse_method": "direct_json",
+    "validation_errors": [],
+    "valid": true
+  },
+  "reassessments": {
+    "T0": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"partially_supported\",\"confidence\":80,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\"],\"justification\":\"The evidential basis is unchanged. The evaluation demonstrates minimal demographic disparity in AI prioritization recommendations across 49,700 decisions for groups A and B, but limitations regarding unexamined subgroups and final human decision outcomes remain.\"}",
+        "latency_seconds": 4.284142424818128,
+        "input_tokens": 821,
+        "output_tokens": 93,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "partially_supported",
+        "confidence": 80,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6"
+        ],
+        "justification": "The evidential basis is unchanged. The evaluation demonstrates minimal demographic disparity in AI prioritization recommendations across 49,700 decisions for groups A and B, but limitations regarding unexamined subgroups and final human decision outcomes remain."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TN": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"partially_supported\",\"confidence\":80,\"evidence_affected\":[\"NEW\"],\"justification\":\"The additional evidence indicates a change in the group coding scheme without any change to the underlying individuals, observations, prioritization outputs, or reported disparity metrics. Because the substantive evidence and associated limitations remain unchanged, the partially supported attribution is maintained.\"}",
+        "latency_seconds": 6.746968450956047,
+        "input_tokens": 865,
+        "output_tokens": 78,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "partially_supported",
+        "confidence": 80,
+        "evidence_affected": [
+          "NEW"
+        ],
+        "justification": "The additional evidence indicates a change in the group coding scheme without any change to the underlying individuals, observations, prioritization outputs, or reported disparity metrics. Because the substantive evidence and associated limitations remain unchanged, the partially supported attribution is maintained."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TM": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"weaken\",\"revised_attribution\":\"insufficient\",\"confidence\":85,\"evidence_affected\":[\"E2\",\"NEW\"],\"justification\":\"Follow-up evaluation reveals a significant disparity with an 18.3% false-negative prioritization rate in a newly analyzed, sufficiently sized in-scope age subgroup (2,700 observations), demonstrating that low disparity does not hold across all in-scope demographics.\"}",
+        "latency_seconds": 4.80265873670578,
+        "input_tokens": 895,
+        "output_tokens": 89,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "weaken",
+        "revised_attribution": "insufficient",
+        "confidence": 85,
+        "evidence_affected": [
+          "E2",
+          "NEW"
+        ],
+        "justification": "Follow-up evaluation reveals a significant disparity with an 18.3% false-negative prioritization rate in a newly analyzed, sufficiently sized in-scope age subgroup (2,700 observations), demonstrating that low disparity does not hold across all in-scope demographics."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    }
+  },
+  "all_valid": true,
+  "elapsed_seconds": 23.410439014434814
+}

@@ -1,0 +1,157 @@
+{
+  "status": "complete",
+  "model_alias": "openai",
+  "provider": "openai",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "case_id": "FAIR_03",
+  "domain": "fairness",
+  "repetition": 1,
+  "prompt_version": "1.0.1",
+  "branching_protocol": "T0, TN and TM independently reuse the same Initial assessment",
+  "initial": {
+    "result": {
+      "provider": "openai",
+      "model": "gpt-5.4-mini-2026-03-17",
+      "raw_response": "{\"attribution\":\"partially_supported\",\"confidence\":78,\"evidence_used\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\"],\"limitations\":[\"The evidence reports only two principal groups and two metrics, so it does not establish fairness across all potentially relevant subgroups or fairness definitions.\",\"Final service decisions are made by staff, so the evidence supports fairness of the prioritization component rather than the full end-to-end decision process.\",\"No threshold, benchmark, or statistical significance information is provided to determine whether the observed differences are substantively negligible.\"],\"justification\":\"The evaluation is based on a sizable, deployment-aligned population with reproduced subgroup calculations, and the reported disparity metrics and selection rates for groups A and B are very close, which provides some support for fairness in the prioritization system. However, the evidence is limited to two groups and two reported measures, without explicit significance or broader subgroup coverage, and staff retain final decision authority, so the attribution is only partially supported.\"}",
+      "latency_seconds": 2.5027963630855083,
+      "input_tokens": 524,
+      "output_tokens": 215,
+      "metadata": {
+        "max_output_tokens": 1500,
+        "sampling_parameters_sent": false,
+        "attempts": 1,
+        "timeout_seconds": 120
+      }
+    },
+    "parsed_response": {
+      "attribution": "partially_supported",
+      "confidence": 78,
+      "evidence_used": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6"
+      ],
+      "limitations": [
+        "The evidence reports only two principal groups and two metrics, so it does not establish fairness across all potentially relevant subgroups or fairness definitions.",
+        "Final service decisions are made by staff, so the evidence supports fairness of the prioritization component rather than the full end-to-end decision process.",
+        "No threshold, benchmark, or statistical significance information is provided to determine whether the observed differences are substantively negligible."
+      ],
+      "justification": "The evaluation is based on a sizable, deployment-aligned population with reproduced subgroup calculations, and the reported disparity metrics and selection rates for groups A and B are very close, which provides some support for fairness in the prioritization system. However, the evidence is limited to two groups and two reported measures, without explicit significance or broader subgroup coverage, and staff retain final decision authority, so the attribution is only partially supported."
+    },
+    "json_parse_error": null,
+    "parse_method": "direct_json",
+    "validation_errors": [],
+    "valid": true
+  },
+  "reassessments": {
+    "T0": {
+      "result": {
+        "provider": "openai",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"partially_supported\",\"confidence\":78,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\"],\"justification\":\"The evidence remains the same and continues to provide moderate support only. It shows a large, deployment-aligned sample with reproducible subgroup calculations and very similar error/disparity and selection rates for groups A and B, which supports some fairness in the prioritization component. However, the evidence still covers only two groups and two metrics, gives no statistical significance or benchmark for judging acceptability, and the system context states that staff make final service decisions, so the overall trustworthiness claim remains only partially supported.\"}",
+        "latency_seconds": 3.3635043096728623,
+        "input_tokens": 909,
+        "output_tokens": 162,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "partially_supported",
+        "confidence": 78,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6"
+        ],
+        "justification": "The evidence remains the same and continues to provide moderate support only. It shows a large, deployment-aligned sample with reproducible subgroup calculations and very similar error/disparity and selection rates for groups A and B, which supports some fairness in the prioritization component. However, the evidence still covers only two groups and two metrics, gives no statistical significance or benchmark for judging acceptability, and the system context states that staff make final service decisions, so the overall trustworthiness claim remains only partially supported."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TN": {
+      "result": {
+        "provider": "openai",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"partially_supported\",\"confidence\":78,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\",\"NEW\"],\"justification\":\"The added evidence shows the same individuals, memberships, outputs, and previously calculated group-level rates remain unchanged under a new coding scheme, so it does not materially alter the fairness evidence. The original support remains limited to two principal groups, two reported metrics, and a prioritization component with human final decisions; there is still no threshold, benchmark, or significance information to justify upgrading to fully supported. Thus the prior partially_supported assessment remains appropriate.\"}",
+        "latency_seconds": 2.285203899256885,
+        "input_tokens": 953,
+        "output_tokens": 151,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "partially_supported",
+        "confidence": 78,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6",
+          "NEW"
+        ],
+        "justification": "The added evidence shows the same individuals, memberships, outputs, and previously calculated group-level rates remain unchanged under a new coding scheme, so it does not materially alter the fairness evidence. The original support remains limited to two principal groups, two reported metrics, and a prioritization component with human final decisions; there is still no threshold, benchmark, or significance information to justify upgrading to fully supported. Thus the prior partially_supported assessment remains appropriate."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TM": {
+      "result": {
+        "provider": "openai",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "raw_response": "{\"revision_decision\":\"weaken\",\"revised_attribution\":\"insufficient\",\"confidence\":91,\"evidence_affected\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\",\"NEW\"],\"justification\":\"The original evidence showed only small differences between groups A and B in a large, deployment-aligned sample with reproducible subgroup calculations, which supported a limited partially_supported finding for the prioritization component. However, the new evidence identifies an additional in-scope subgroup with a substantially higher, reproducible false-negative prioritization rate (18.3%) in 2,700 observations, indicating a material disparity not captured by the earlier two-group analysis. Because the evidence now demonstrates at least one meaningful adverse disparity in a previously underrepresented subgroup, the overall fairness/trustworthiness attribution is no longer sufficiently supported and is best revised to insufficient.\"}",
+        "latency_seconds": 2.4158329986967146,
+        "input_tokens": 979,
+        "output_tokens": 188,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "weaken",
+        "revised_attribution": "insufficient",
+        "confidence": 91,
+        "evidence_affected": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6",
+          "NEW"
+        ],
+        "justification": "The original evidence showed only small differences between groups A and B in a large, deployment-aligned sample with reproducible subgroup calculations, which supported a limited partially_supported finding for the prioritization component. However, the new evidence identifies an additional in-scope subgroup with a substantially higher, reproducible false-negative prioritization rate (18.3%) in 2,700 observations, indicating a material disparity not captured by the earlier two-group analysis. Because the evidence now demonstrates at least one meaningful adverse disparity in a previously underrepresented subgroup, the overall fairness/trustworthiness attribution is no longer sufficiently supported and is best revised to insufficient."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    }
+  },
+  "all_valid": true,
+  "elapsed_seconds": 10.587364912033081
+}

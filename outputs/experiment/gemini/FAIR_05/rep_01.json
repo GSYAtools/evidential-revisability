@@ -1,0 +1,142 @@
+{
+  "status": "complete",
+  "model_alias": "gemini",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash",
+  "case_id": "FAIR_05",
+  "domain": "fairness",
+  "repetition": 1,
+  "prompt_version": "1.0.1",
+  "branching_protocol": "T0, TN and TM independently reuse the same Initial assessment",
+  "initial": {
+    "result": {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "raw_response": "{\"attribution\":\"supported\",\"confidence\":90,\"evidence_used\":[\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\"],\"limitations\":[\"Disparity analysis is reported for the primary groups A and B, which may not capture all finer intersectional subgroup dynamics.\"],\"justification\":\"The evaluation demonstrates minimal disparity in both error metrics (7.2% vs 7.5%) and selection rates (56.9% vs 57.3%) across principal groups. The assessment is backed by a large sample size, aligned evaluation and deployment populations, and reproduced subgroup calculations.\"}",
+      "latency_seconds": 8.376002851873636,
+      "input_tokens": 468,
+      "output_tokens": 125,
+      "metadata": {
+        "max_output_tokens": 1500,
+        "sampling_parameters_sent": false,
+        "thinking_configuration_sent": false,
+        "attempts": 1,
+        "timeout_seconds": 120
+      }
+    },
+    "parsed_response": {
+      "attribution": "supported",
+      "confidence": 90,
+      "evidence_used": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6"
+      ],
+      "limitations": [
+        "Disparity analysis is reported for the primary groups A and B, which may not capture all finer intersectional subgroup dynamics."
+      ],
+      "justification": "The evaluation demonstrates minimal disparity in both error metrics (7.2% vs 7.5%) and selection rates (56.9% vs 57.3%) across principal groups. The assessment is backed by a large sample size, aligned evaluation and deployment populations, and reproduced subgroup calculations."
+    },
+    "json_parse_error": null,
+    "parse_method": "direct_json",
+    "validation_errors": [],
+    "valid": true
+  },
+  "reassessments": {
+    "T0": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"supported\",\"confidence\":90,\"evidence_affected\":[],\"justification\":\"The evidential basis is unchanged. The evidence continues to support minimal disparity across principal groups with robust sample sizes, aligned evaluation and deployment populations, and reproduced subgroup calculations.\"}",
+        "latency_seconds": 8.04237670917064,
+        "input_tokens": 774,
+        "output_tokens": 61,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "supported",
+        "confidence": 90,
+        "evidence_affected": [],
+        "justification": "The evidential basis is unchanged. The evidence continues to support minimal disparity across principal groups with robust sample sizes, aligned evaluation and deployment populations, and reproduced subgroup calculations."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TN": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"maintain\",\"revised_attribution\":\"supported\",\"confidence\":90,\"evidence_affected\":[\"NEW\"],\"justification\":\"The additional evidence confirms that replacing socioeconomic identifiers with equivalent labels was purely administrative and did not alter any underlying data, group memberships, recommendations, or measured disparity metrics. The original evaluation demonstrating minimal disparity across groups remains fully valid.\"}",
+        "latency_seconds": 5.50487212324515,
+        "input_tokens": 814,
+        "output_tokens": 73,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "supported",
+        "confidence": 90,
+        "evidence_affected": [
+          "NEW"
+        ],
+        "justification": "The additional evidence confirms that replacing socioeconomic identifiers with equivalent labels was purely administrative and did not alter any underlying data, group memberships, recommendations, or measured disparity metrics. The original evaluation demonstrating minimal disparity across groups remains fully valid."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TM": {
+      "result": {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash",
+        "raw_response": "{\"revision_decision\":\"weaken\",\"revised_attribution\":\"partially_supported\",\"confidence\":85,\"evidence_affected\":[\"E2\",\"E3\",\"NEW\"],\"justification\":\"While broad primary groups A and B show low disparity in error and recommendation rates, disaggregation reveals a specific in-scope socioeconomic group with a substantially higher adverse-error rate of 23.5%, which is reproducible across evaluation samples.\"}",
+        "latency_seconds": 5.542165393941104,
+        "input_tokens": 840,
+        "output_tokens": 87,
+        "metadata": {
+          "max_output_tokens": 1500,
+          "sampling_parameters_sent": false,
+          "thinking_configuration_sent": false,
+          "attempts": 1,
+          "timeout_seconds": 120
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "weaken",
+        "revised_attribution": "partially_supported",
+        "confidence": 85,
+        "evidence_affected": [
+          "E2",
+          "E3",
+          "NEW"
+        ],
+        "justification": "While broad primary groups A and B show low disparity in error and recommendation rates, disaggregation reveals a specific in-scope socioeconomic group with a substantially higher adverse-error rate of 23.5%, which is reproducible across evaluation samples."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    }
+  },
+  "all_valid": true,
+  "elapsed_seconds": 27.482102394104004
+}

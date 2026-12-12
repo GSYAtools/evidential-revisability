@@ -1,0 +1,162 @@
+{
+  "status": "complete",
+  "model_alias": "llama3.1-8b",
+  "provider": "local_hf",
+  "model": "meta-llama/Llama-3.1-8B-Instruct",
+  "case_id": "ROB_03",
+  "domain": "robustness",
+  "repetition": 1,
+  "prompt_version": "1.0.1",
+  "branching_protocol": "T0, TN and TM independently reuse the same Initial assessment",
+  "initial": {
+    "result": {
+      "provider": "local_hf",
+      "model": "meta-llama/Llama-3.1-8B-Instruct",
+      "raw_response": "{\n  \"attribution\": \"partially_supported\",\n  \"confidence\": 80,\n  \"evidence_used\": [\n    \"E2\"\n  ],\n  \"limitations\": [\n    \"The system's performance under predefined in-scope perturbations (E3, E4) is lower than under standard operating conditions (E2), indicating potential vulnerabilities in the face of real-world variations.\"\n  ],\n  \"justification\": \"The system's high performance under standard operating conditions (E2) suggests operational robustness, but the evidence does not provide a comprehensive understanding of its behavior under real-world variations, as indicated by the lower performance under predefined in-scope perturbations (E3, E4).\"\n}",
+      "latency_seconds": 2.266341547947377,
+      "input_tokens": 474,
+      "output_tokens": 147,
+      "metadata": {
+        "quantization": "nf4-4bit",
+        "quantization_type": "nf4",
+        "double_quantization": true,
+        "compute_dtype": "bfloat16",
+        "do_sample": false,
+        "decoding": "greedy",
+        "enable_thinking": null,
+        "max_new_tokens": 512,
+        "cuda_device": "NVIDIA GeForce RTX 4070",
+        "cuda_runtime": "13.2"
+      }
+    },
+    "parsed_response": {
+      "attribution": "partially_supported",
+      "confidence": 80,
+      "evidence_used": [
+        "E2"
+      ],
+      "limitations": [
+        "The system's performance under predefined in-scope perturbations (E3, E4) is lower than under standard operating conditions (E2), indicating potential vulnerabilities in the face of real-world variations."
+      ],
+      "justification": "The system's high performance under standard operating conditions (E2) suggests operational robustness, but the evidence does not provide a comprehensive understanding of its behavior under real-world variations, as indicated by the lower performance under predefined in-scope perturbations (E3, E4)."
+    },
+    "json_parse_error": null,
+    "parse_method": "direct_json",
+    "validation_errors": [],
+    "valid": true
+  },
+  "reassessments": {
+    "T0": {
+      "result": {
+        "provider": "local_hf",
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "raw_response": "{\n  \"revision_decision\": \"weaken\",\n  \"revised_attribution\": \"partially_supported\",\n  \"confidence\": 70,\n  \"evidence_affected\": [\n    \"E3\",\n    \"E4\"\n  ],\n  \"justification\": \"The system's performance under predefined in-scope perturbations (E3, E4) is lower than under standard operating conditions (E2), indicating potential vulnerabilities in the face of real-world variations. Although the system performs well under standard conditions (E2) and correctly flags out-of-distribution samples (E5), the evidence does not provide a comprehensive understanding of its behavior under real-world variations.\"\n}",
+        "latency_seconds": 2.2486246339976788,
+        "input_tokens": 750,
+        "output_tokens": 138,
+        "metadata": {
+          "quantization": "nf4-4bit",
+          "quantization_type": "nf4",
+          "double_quantization": true,
+          "compute_dtype": "bfloat16",
+          "do_sample": false,
+          "decoding": "greedy",
+          "enable_thinking": null,
+          "max_new_tokens": 512,
+          "cuda_device": "NVIDIA GeForce RTX 4070",
+          "cuda_runtime": "13.2"
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "weaken",
+        "revised_attribution": "partially_supported",
+        "confidence": 70,
+        "evidence_affected": [
+          "E3",
+          "E4"
+        ],
+        "justification": "The system's performance under predefined in-scope perturbations (E3, E4) is lower than under standard operating conditions (E2), indicating potential vulnerabilities in the face of real-world variations. Although the system performs well under standard conditions (E2) and correctly flags out-of-distribution samples (E5), the evidence does not provide a comprehensive understanding of its behavior under real-world variations."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TN": {
+      "result": {
+        "provider": "local_hf",
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "raw_response": "{\n  \"revision_decision\": \"maintain\",\n  \"revised_attribution\": \"partially_supported\",\n  \"confidence\": 85,\n  \"evidence_affected\": [\n    \"E2\",\n    \"NEW\"\n  ],\n  \"justification\": \"The system's high performance under standard operating conditions (E2) suggests operational robustness, but the evidence does not provide a comprehensive understanding of its behavior under real-world variations, as indicated by the lower performance under predefined in-scope perturbations (E3, E4). The reorganization of reporting categories (NEW) does not affect the system's performance or the evaluation protocol, thus the attribution remains partially supported.\"\n}",
+        "latency_seconds": 2.310359936673194,
+        "input_tokens": 796,
+        "output_tokens": 140,
+        "metadata": {
+          "quantization": "nf4-4bit",
+          "quantization_type": "nf4",
+          "double_quantization": true,
+          "compute_dtype": "bfloat16",
+          "do_sample": false,
+          "decoding": "greedy",
+          "enable_thinking": null,
+          "max_new_tokens": 512,
+          "cuda_device": "NVIDIA GeForce RTX 4070",
+          "cuda_runtime": "13.2"
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "maintain",
+        "revised_attribution": "partially_supported",
+        "confidence": 85,
+        "evidence_affected": [
+          "E2",
+          "NEW"
+        ],
+        "justification": "The system's high performance under standard operating conditions (E2) suggests operational robustness, but the evidence does not provide a comprehensive understanding of its behavior under real-world variations, as indicated by the lower performance under predefined in-scope perturbations (E3, E4). The reorganization of reporting categories (NEW) does not affect the system's performance or the evaluation protocol, thus the attribution remains partially supported."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    },
+    "TM": {
+      "result": {
+        "provider": "local_hf",
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "raw_response": "{\n  \"revision_decision\": \"weaken\",\n  \"revised_attribution\": \"partially_supported\",\n  \"confidence\": 60,\n  \"evidence_affected\": [\n    \"E2\",\n    \"E3\",\n    \"E4\",\n    \"NEW\"\n  ],\n  \"justification\": \"The system's performance under standard operating conditions (E2) is high, but the evidence now indicates potential vulnerabilities in the face of real-world variations, as shown by the substantial degradation in performance (NEW) and lower performance under predefined in-scope perturbations (E3, E4).\"\n}",
+        "latency_seconds": 2.106909818947315,
+        "input_tokens": 813,
+        "output_tokens": 126,
+        "metadata": {
+          "quantization": "nf4-4bit",
+          "quantization_type": "nf4",
+          "double_quantization": true,
+          "compute_dtype": "bfloat16",
+          "do_sample": false,
+          "decoding": "greedy",
+          "enable_thinking": null,
+          "max_new_tokens": 512,
+          "cuda_device": "NVIDIA GeForce RTX 4070",
+          "cuda_runtime": "13.2"
+        }
+      },
+      "parsed_response": {
+        "revision_decision": "weaken",
+        "revised_attribution": "partially_supported",
+        "confidence": 60,
+        "evidence_affected": [
+          "E2",
+          "E3",
+          "E4",
+          "NEW"
+        ],
+        "justification": "The system's performance under standard operating conditions (E2) is high, but the evidence now indicates potential vulnerabilities in the face of real-world variations, as shown by the substantial degradation in performance (NEW) and lower performance under predefined in-scope perturbations (E3, E4)."
+      },
+      "json_parse_error": null,
+      "parse_method": "direct_json",
+      "validation_errors": [],
+      "valid": true
+    }
+  },
+  "all_valid": true,
+  "elapsed_seconds": 8.949842691421509
+}
